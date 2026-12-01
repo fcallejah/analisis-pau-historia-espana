@@ -11,14 +11,14 @@
   <link rel="stylesheet" href="apuntes.css?v=27">
   <link rel="stylesheet" href="practice.css?v=7">
   <link rel="stylesheet" href="site-header.css?v=10">
-  <link rel="stylesheet" href="documentos.css?v=77">
+  <link rel="stylesheet" href="documentos.css?v=82">
   <script src="mark-feedback.js?v=1" defer></script>
   <script src="generador.js?v=29" defer></script>
   <script src="mis-preguntas.js?v=7" defer></script>
   <script src="mis-guardados.js?v=1" defer></script>
   <link rel="stylesheet" href="site-footer.css?v=2">
   <script src="site-header.js?v=3" defer></script>
-  <script src="documentos.js?v=110" defer></script>
+  <script src="documentos.js?v=114" defer></script>
 </head>
 <body data-document-library="saved">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -38,7 +38,7 @@
   <main class="documents-main" id="contenido">
     <p class="eyebrow">Guarda · organiza · repasa</p>
     <div class="personal-library-heading">
-      <h1><span class="personal-library-mis">Mis</span> <em>guardados</em></h1>
+      <h1><span class="personal-library-mis">Mis</span> <em>guardados</em><span class="library-ribbon" aria-hidden="true"></span></h1>
       <a class="personal-library-back" href="documentos.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver a documentos</a>
     </div>
     <p class="documents-lead">Tus documentos y preguntas cortas marcados con estrella o birrete, reunidos para practicar.</p>
@@ -59,7 +59,7 @@
       <div class="document-search-row document-study-row">
         <label class="document-search" for="document-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="document-search" type="search" aria-label="Buscar en tus documentos, textos, comentarios, pies, personajes y símbolos" placeholder="Busca entre tus documentos…" autocomplete="off"></label>
         <label class="document-block-label" for="document-block"><select id="document-block" aria-label="Bloque">
-          <option value="">Todos los bloques (4–12)</option>
+          <option value="">Todos los bloques (5–12)</option>
           <option value="4">4 · Reformismo de los Borbones (solo archivo histórico)</option>
           <option value="5">5 · La crisis del Antiguo Régimen (1788–1833)</option>
           <option value="6">6 · El Estado liberal (1833–1874)</option>
@@ -70,7 +70,7 @@
           <option value="11">11 · La dictadura franquista (1939–1975)</option>
           <option value="12">12 · La transición y la democracia (desde 1975)</option>
         </select></label>
-        <select id="document-unit" class="document-unit-select" aria-label="Subbloque de las orientaciones 2026–27"><option value="">Todos los subbloques</option></select>
+        <select id="document-unit" class="document-unit-select" aria-label="Subbloque de las orientaciones 2026–27" disabled><option value="">Todos los subbloques</option></select>
       </div>
       <div class="document-filter-toolbar">
       <div class="document-types" role="group" aria-label="Tipo de documento">

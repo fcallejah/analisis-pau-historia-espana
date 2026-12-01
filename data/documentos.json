@@ -5544,8 +5544,7 @@
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
           "sourceImages": [
             181
-          ],
-          "imageReviewNote": "PDF de lectura reconstruido con texto vectorial y la maqueta de 2001–02 a partir de las páginas 1–2 del escaneo. El recuadro superior de instrucciones también es texto vectorial seleccionable, maquetado según «2002. Examen 4.pdf». La página 3 reproduce los criterios específicos comunes de 2001–02; «Ver PDF de origen» abre el compuesto de fuentes."
+          ]
         }
       ],
       "image": {
@@ -19050,8 +19049,8 @@
       ],
       "image": {
         "src": "assets/documentos/maximo-democrata-aportada.png",
-        "width": 1600,
-        "height": 1256,
+        "width": 1597,
+        "height": 1250,
         "alt": "Viñeta de Máximo: dos hombres ante un sol radiante; uno dice «Pues va a haber que hacerse demócrata».",
         "originalSrc": "assets/documentos/pdf-2005-4-4.png",
         "sourceUrl": "https://drive.google.com/file/d/1YZ3TwLbZYGtVX1rgblNOGBhPg5ab2IV_/view"
@@ -20436,18 +20435,16 @@
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
           "sourceImages": [
             180
-          ],
-          "imageReviewNote": "PDF de lectura reconstruido con texto vectorial y la maqueta de 2001–02 a partir de las páginas 1–2 del escaneo. El recuadro superior de instrucciones también es texto vectorial seleccionable, maquetado según «2002. Examen 4.pdf». La página 3 reproduce los criterios específicos comunes de 2001–02; «Ver PDF de origen» abre el compuesto de fuentes."
+          ]
         }
       ],
       "image": {
         "src": "assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",
         "width": 1800,
-        "height": 1380,
+        "height": 1130,
         "selectable": true,
         "openVector": true,
         "alt": "Mapa vectorial de la construcción de ferrocarriles, con tres periodos entre 1848 y 1868 y las localidades del mapa de examen. Los trazados son esquemáticos.",
-        "reproductionNote": "Redibujo vectorial del mapa de examen, no un facsímil. Conserva su periodización; las líneas no son itinerarios exactos.",
         "originalSrc": "assets/documentos/pdf-2007-2-1.jpeg",
         "attribution": {
           "text": "Elaboración propia a partir del mapa de PAU 2007, examen 2. Geografía: INE / geoBoundaries y Natural Earth.",
@@ -21150,8 +21147,7 @@
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
-          "sourceImages": [],
-          "imageReviewNote": "PDF de lectura reconstruido con texto vectorial y la maqueta de 2001–02 a partir de las páginas 1–2 del escaneo. El recuadro superior de instrucciones también es texto vectorial seleccionable, maquetado según «2002. Examen 4.pdf». La página 3 reproduce los criterios específicos comunes de 2001–02; «Ver PDF de origen» abre el compuesto de fuentes."
+          "sourceImages": []
         }
       ],
       "attributionParagraphs": 1
@@ -21797,8 +21793,7 @@
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
-          "sourceImages": [],
-          "imageReviewNote": "PDF de lectura reconstruido con texto vectorial y la maqueta de 2001–02 a partir de las páginas 1–2 del escaneo. El recuadro superior de instrucciones también es texto vectorial seleccionable, maquetado según «2002. Examen 4.pdf». La página 3 reproduce los criterios específicos comunes de 2001–02; «Ver PDF de origen» abre el compuesto de fuentes."
+          "sourceImages": []
         }
       ],
       "text": [
@@ -23458,21 +23453,23 @@
       "type": "imagen",
       "blocks": [7],
       "tags": ["Cánovas del Castillo", "Práxedes Mateo Sagasta", "Turnismo", "Pacto de El Pardo", "Fraude electoral"],
-      "date": "Restauración; fecha de la lámina pendiente de identificación.",
-      "sourceCaption": "Caricatura de Cánovas del Castillo y Sagasta, firmada por J. Alaminos.",
+      "date": "1882",
+      "sourceCaption": "Caricatura de Cánovas y Sagasta publicada en la revista satírica El Loro (1882), de autor desconocido. Línea central eliminada y palabra del pie reconstruida digitalmente.",
       "dataSourceUrl": "https://www.congreso.es/cem/restauracion",
       "origin": "propio",
       "appearances": [],
       "image": {
-        "src": "assets/documentos/canovas-sagasta-afectisimo.png",
+        "src": "assets/documentos/canovas-sagasta-restaurada.png",
+        "corpusSrc": "assets/documentos/canovas-sagasta-afectisimo.png",
+        "corpusLabel": "Ver imagen sin restaurar",
         "width": 1089,
         "height": 613,
         "alt": "Cánovas, a la izquierda, y Sagasta, a la derecha, se estrechan la mano e inclinan la cabeza. El pie dice «Soy de V. afectísimo, D. Antonio».",
-        "examCaption": {"text": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio». J. Alaminos."},
+        "examCaption": {"text": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio». Caricatura de la revista satírica El Loro (1882).", "emphasis": ["El Loro"]},
         "annotations": {
           "layout": "margins",
-          "note": "La frase se lee en el pie de la caricatura. Su relación con El Pardo es contextual: la imagen no documenta por sí sola el pacto de 1885.",
-          "context": "«Soy de V. [usted] afectísimo, D. Antonio». La fórmula combina respeto formal con una expresión de afecto. En la viñeta, Sagasta se dirige a Cánovas: la cortesía satiriza el entendimiento entre adversarios dinásticos. Permite explicar la continuidad del turnismo durante la regencia y el llamado Pacto de El Pardo (1885), vinculado a la estabilidad de la monarquía y la Constitución de 1876. La alternancia se sostuvo mediante el encasillado, el caciquismo y el fraude electoral. No es una carta auténtica ni una prueba de amistad personal.",
+          "note": "La frase se lee en el pie de la caricatura de 1882. Es anterior al Pacto de El Pardo de 1885 y no lo documenta.",
+          "context": "«Soy de V. [usted] afectísimo, D. Antonio». La fórmula combina respeto formal con una expresión de afecto. En la viñeta, Sagasta se dirige a Cánovas: la cortesía satiriza el entendimiento entre adversarios dinásticos. Permite explicar la continuidad del turnismo durante la regencia y el llamado Pacto de El Pardo (1885), vinculado a la estabilidad de la monarquía y la Constitución de 1876. La alternancia se sostuvo mediante el encasillado, el caciquismo y el fraude electoral. No es una carta auténtica ni una prueba de amistad personal, sino conveniencia y maquiavelismo político.",
           "sources": [{"title": "Congreso de los Diputados: la Restauración", "url": "https://www.congreso.es/cem/restauracion"}],
           "people": [
             {"name": "Antonio Cánovas del Castillo", "role": "Líder del Partido Conservador y principal artífice del sistema de la Restauración.", "position": "A la izquierda, inclinado para saludar.", "x": 0.39, "y": 0.225, "side": "left"},
@@ -23517,13 +23514,14 @@
       "blocks": [9],
       "tags": ["Jacinto Guerrero", "Primo de Rivera", "Guerra de Marruecos", "Militarismo", "Canciones", "La bola negra"],
       "date": "1927; versión cinematográfica: 2026.",
-      "sourceCaption": "Fragmento de Soldadito español, con música de Jacinto Guerrero (1927), aportado por el usuario. Versionado en La bola negra (2026).",
+      "sourceCaption": "Fragmento de Soldadito español, con música de Jacinto Guerrero (1927). Versionado en la película La bola negra (2026).",
       "dataSourceUrl": "https://bibliotecavirtualmadrid.comunidad.madrid/bvmadrid_publicacion/es/consulta/registro.do?id=493742",
+      "audioUrl": "https://youtu.be/BCi33K4kum8",
       "origin": "propio",
       "appearances": [],
       "text": [
         "Soldadito español\nSoldadito valiente\nEl orgullo del sol\nEs besarte la frente\nLa victoria fue tuya\nPorque así lo esperaba\nCuando muerta de pena\nA la virgen rezaba\nTu novia morena",
-        "Soldadito español. Música de Jacinto Guerrero (1927); fragmento aportado por el usuario. Versionado en La bola negra (2026)."
+        "Soldadito español. Música de Jacinto Guerrero (1927). Versionado en la película La bola negra (2026)."
       ],
       "attributionParagraphs": 1,
       "attributionEmphasis": ["Soldadito español", "La bola negra"],
@@ -23539,7 +23537,7 @@
       "blocks": [5],
       "tags": ["Tratado de Fontainebleau", "Portugal", "Napoleón", "Manuel Godoy", "Carlos IV", "Lusitania Septentrional"],
       "date": "27 de octubre de 1807",
-      "sourceCaption": "Proyecto de partición de Portugal según el Tratado de Fontainebleau. Mapa vectorial de Furfur (2021).",
+      "sourceCaption": "Proyecto de partición de Portugal según el Tratado de Fontainebleau. Mapa vectorial de Furfur (2021), con colores adaptados.",
       "dataSourceUrl": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
       "origin": "propio",
       "appearances": [],
@@ -23552,7 +23550,7 @@
         "alt": "Tres zonas proyectadas: Lusitania Septentrional en Entre Duero y Miño; las provincias centrales, reservadas hasta la paz; y el Principado de los Algarves, con Alentejo y Algarve, para Godoy.",
         "examCaption": {"text": "Proyecto de partición de Portugal acordado en Fontainebleau (1807); no llegó a constituirse en los tres Estados previstos."},
         "attribution": {
-          "text": "Furfur · Wikimedia Commons · original vectorial en español (2021), sin cambios gráficos",
+          "text": "Furfur · Wikimedia Commons · original vectorial en español (2021), con colores adaptados",
           "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"

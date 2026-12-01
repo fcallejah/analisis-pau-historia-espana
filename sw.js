@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v626";
+const CACHE = "pau-he-v643";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -47,6 +47,7 @@ const CORE = [
   "./assets/documentos/maximo-democrata-aportada.png",
   "./assets/documentos/pucherazo-aportada.png",
   "./assets/documentos/canovas-sagasta-afectisimo.png",
+  "./assets/documentos/canovas-sagasta-restaurada.png",
   "./assets/documentos/pronunciamiento-riego-1820.png",
   "./assets/documentos/tratado-fontainebleau-1807.svg",
   "./assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",

@@ -35,6 +35,42 @@ def image_dimensions(path):
 
 
 class DocumentCorpusTests(unittest.TestCase):
+    def test_map_layouts_preserve_routes_and_nested_legend(self):
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        spec = importlib.util.spec_from_file_location(
+            "railway_map", ROOT / "scripts/vectorizar-mapa-ferrocarriles.py")
+        railway = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(railway)
+        self.assertIn(["Palencia", "Santander"], railway.ROUTES["late"])
+        self.assertIn(["Lérida", "Tarragona", "Nudo Barcelona"], railway.ROUTES["late"])
+        self.assertIn(["Albacete", "Murcia", "Cartagena"], railway.ROUTES["late"])
+        self.assertIn(["Nudo andaluz", "Granada"], railway.ROUTES["late"])
+        self.assertIn(["Nudo Sevilla", "Morón"], railway.ROUTES["late"])
+        self.assertIn(["Valladolid", "Palencia", "Burgos"], railway.ROUTES["middle"])
+        self.assertIn(["Gijón", "Sama de Langreo"], railway.ROUTES["early"])
+        self.assertIn(["Gijón", "Oviedo", "Sama de Langreo"], railway.ROUTES["late"])
+        root = ET.parse(ROOT / "assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg").getroot()
+        geography = root.find("s:g[@id='geography']", ns)
+        for country in ("Andorra", "Morocco", "Algeria"):
+            self.assertEqual(geography.find(f"s:path[@data-country='{country}']", ns).get("fill"), "#e5e3d8")
+        self.assertEqual(geography.find("s:path[@data-country='Menorca']", ns).get("fill"), "#f4efe0")
+        self.assertIsNotNone(geography.find("s:g[@mask='url(#sea-mask)']", ns))
+        paths = root.find("s:g[@id='railways']", ns).findall("s:path", ns)
+        expected = [railway.route_path(route) for routes in railway.ROUTES.values() for route in routes]
+        self.assertEqual([path.get("d") for path in paths if path.get("class")], expected)
+        self.assertGreater(sum(" Q" in path for path in expected), 20)
+        svg_text = "".join(root.itertext())
+        self.assertNotIn("Periodización del documento original;", svg_text)
+        self.assertNotIn("Fuente: PAU 2007, examen 2", svg_text)
+        self.assertNotIn("Redibujo del mapa de examen · trazados esquemáticos", svg_text)
+
+        root = ET.parse(ROOT / "assets/documentos/2001-mendizabal-mapa-vector.svg").getroot()
+        legend = root.find("s:g[@id='legend']", ns)
+        boxes = legend.findall("s:rect", ns)
+        self.assertEqual([int(box.get("data-reference")) for box in boxes], [400, 300, 200, 100, 50, 10, 5, 1])
+        self.assertEqual(len({round(float(box.get("x")) + float(box.get("width")), 2) for box in boxes}), 1)
+        self.assertEqual(len({round(float(box.get("y")) + float(box.get("height")), 2) for box in boxes}), 1)
+
     def test_electoral_study_materials_do_not_enter_exam_corpus(self):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         own = json.loads((ROOT / "data/documentos-propios.json").read_text())["documents"]

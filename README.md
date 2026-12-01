@@ -20,9 +20,9 @@ La guía «¿Cómo hacer un comentario histórico de 10?» está enlazada desde 
 
 La guía se destaca como botón en el banco, «Mis documentos» y las claves de cada ficha. Los accesos a las orientaciones 2026–27 abren la copia de Drive facilitada por el usuario, incluido el almacén.
 
-«Deberes para casa», en `documentos.html#deberes`, propone inicialmente el texto de la Constitución de 1812. Desde cada ficha se pueden añadir más documentos, marcarlos como hechos y quitarlos. La selección se guarda en `pau-he.documents.homework.v1` solo en ese navegador; no se envía al profesor ni se sincroniza entre dispositivos. Los fallos de lectura o escritura se notifican sin sobrescribir datos inválidos.
+«Deberes para casa», en `documentos.html#deberes`, muestra las tareas propuestas por el profesor; la primera es el comentario de la Constitución de 1812. La lista se configura en `assignedHomework` en `documentos.js`, no la modifica el alumnado. La marca de «Hecho» se guarda en `pau-he.documents.homework.v1` solo en ese navegador; no se envía al profesor ni se sincroniza entre dispositivos. Se conservan las marcas anteriores y se notifican los fallos sin sobrescribir datos inválidos.
 
-El comité de huelga de 1917 añade «Revelar personajes». Se sustituyen las reproducciones de la viñeta de Máximo y del pucherazo por los adjuntos autorizados; los recortes anteriores de examen se conservan. Se añaden como práctica, sin sumar apariciones, la caricatura de Cánovas y Sagasta, el pronunciamiento de Riego, el fragmento aportado de *Soldadito español* y el mapa vectorial del proyecto de reparto de Portugal. La caricatura no se presenta como una carta auténtica ni como prueba documental del Pacto de El Pardo. El mapa de Furfur se conserva bajo CC BY-SA 4.0, con las dimensiones declaradas normalizadas, sin cambios gráficos; las claves distinguen el proyecto de reparto de la invasión efectiva y no afirman una anexión definitiva de la zona central.
+El comité de huelga de 1917 añade «Revelar personajes». Se sustituyen las reproducciones de la viñeta de Máximo y del pucherazo por los adjuntos autorizados; los recortes anteriores de examen se conservan. Se añaden como práctica, sin sumar apariciones, la caricatura de Cánovas y Sagasta, el pronunciamiento de Riego, el fragmento aportado de *Soldadito español* y el mapa vectorial del proyecto de reparto de Portugal. La caricatura no se presenta como una carta auténtica ni como prueba documental del Pacto de El Pardo. El mapa de Furfur se adapta bajo CC BY-SA 4.0, con las dimensiones declaradas normalizadas y los colores modificados; las claves distinguen el proyecto de reparto de la invasión efectiva y no afirman una anexión definitiva de la zona central.
 
 El esquema de monarquía absoluta aparece en los filtros de los bloques 4 y 5 y en los subbloques de Carlos IV y Fernando VII como antecedente. No se duplica su aparición en los totales generales. Las fichas de Goya y de los miembros de las Cortes muestran una sola reproducción —la mayor y el gráfico en color, respectivamente—; los escaneos anteriores se conservan en `image.archivedImages`, sin mostrarse como pareja.
 
@@ -30,7 +30,7 @@ El mapa ferroviario se redibuja con `python3 scripts/vectorizar-mapa-ferrocarril
 
 El simulacro admite los gráficos que tienen una imagen —incluidos los mapas vectoriales— y los textos de práctica identificados como elaboración propia, sin exigirles una aparición previa. No inventa frecuencias ni convierte las tablas sin imagen en documentos imprimibles.
 
-El almacén reserva los cursos 1993–94 a 1998–99 para los exámenes LOGSE pendientes de localizar. No inventa convocatorias, PDF ni apariciones; para los cursos anteriores al distrito único conserva la advertencia sobre la unificación de las pruebas.
+El almacén reserva los cursos 1993–94 a 1998–99 para los exámenes LOGSE pendientes de localizar, con seis huecos orientativos por curso. No inventa convocatorias, PDF ni apariciones; para los cursos anteriores al distrito único conserva la advertencia sobre la unificación de las pruebas.
 
 ### Enlaces con miniatura por documento
 

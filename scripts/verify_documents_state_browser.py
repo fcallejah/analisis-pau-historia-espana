@@ -276,6 +276,7 @@ def check_filter_panel(browser, options=None):
             chips = page.locator("#document-active-filters")
             unit = page.locator("#document-unit")
             assert unit.is_visible()
+            assert unit.is_disabled()
             assert not page.locator("#document-topics").is_visible()
             if path == "documentos.html":
                 favorite = page.get_by_role("button", name="Favoritos", exact=True)
@@ -301,6 +302,7 @@ def check_filter_panel(browser, options=None):
             assert not chips.is_visible()
             page.select_option("#document-year", "2010")
             page.select_option("#document-exam", "extraordinaria reserva a")
+            page.select_option("#document-block", "7")
             unit.select_option("ii-10")
             more.click()
             assert page.locator("#document-topics").is_visible()
@@ -308,7 +310,7 @@ def check_filter_panel(browser, options=None):
             page.locator("#document-search").fill("sin resultados " + "x" * 100)
             assert page.locator("#document-empty").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-            names = ["Búsqueda", "Año", "Examen", "Subbloque"]
+            names = ["Búsqueda", "Bloque", "Año", "Examen", "Subbloque"]
             assert chips.locator("button").evaluate_all("nodes => nodes.map(n => n.dataset.filter)") == names
             exam_chip = chips.get_by_role("button", name="Quitar filtro: Examen: Reserva A extraordinaria", exact=True)
             assert exam_chip.is_visible()
@@ -327,6 +329,7 @@ def check_filter_panel(browser, options=None):
             assert page.input_value("#document-unit") == "ii-10"
             chips.locator('[data-filter="Subbloque"]').click()
             chips.locator('[data-filter="Búsqueda"]').click()
+            chips.locator('[data-filter="Bloque"]').click()
             assert not chips.is_visible()
             assert page.locator("#document-reset").evaluate("n => n === document.activeElement")
             assert page.locator("#document-frequency-sort").get_attribute("aria-pressed") == "true"

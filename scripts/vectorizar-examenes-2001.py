@@ -143,15 +143,16 @@ def mapa():
            **{"class": "symbol", "data-province": name})
         dx, dy = LABEL_OFFSETS.get(name, (0, 2))
         el(labels, "text", name, x=f"{x+dx:.2f}", y=f"{y+dy:.2f}", text_anchor="middle", **{"class": "province"})
-    legend = el(root, "g", id="legend", transform="translate(945 438)")
+    legend = el(root, "g", id="legend", transform="translate(930 450)")
     el(legend, "text", "Millones de reales", x=0, y=0, **{"class": "legend", "font-weight": "700"})
-    el(legend, "text", "Símbolos reducidos", x=0, y=20, **{"class": "legend-note"})
-    for i, (amount, (color, size)) in enumerate(STYLES.items()):
-        y = 43 + i * 34
-        side = size * .25
-        el(legend, "rect", x=0, y=y, width=f"{side:.2f}", height=f"{side:.2f}",
+    for amount, (color, size) in STYLES.items():
+        side = size * 1.75
+        x, y = 182 - side, 30 + 182 - side
+        el(legend, "rect", x=f"{x:.2f}", y=f"{y:.2f}", width=f"{side:.2f}", height=f"{side:.2f}",
            fill=color, stroke="#554f44", stroke_width=".7", **{"data-reference": amount})
-        el(legend, "text", f"{amount} {'millón' if amount == 1 else 'millones'}", x=38, y=y+16, **{"class": "legend"})
+    for amount, (_, size) in STYLES.items():
+        y = 30 + 182 - size * 1.75
+        el(legend, "text", str(amount), x=190, y=f"{y+10:.2f}", **{"class": "legend-note"})
     ET.register_namespace("", SVG)
     return ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n"
 

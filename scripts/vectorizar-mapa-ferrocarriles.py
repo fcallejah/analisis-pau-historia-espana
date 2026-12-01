@@ -1,5 +1,6 @@
 """Redraw the railway exam map, using the attributed local geographic base."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -33,54 +34,114 @@ CITIES = {
     "Málaga": (-4.42, 36.72, 9, 10), "Granada": (-3.60, 37.18, 8, 5),
     "Zaragoza": (-0.88, 41.65, -38, -12), "Lérida": (0.62, 41.62, -5, -12),
     "Tarragona": (1.25, 41.12, -24, 20), "Barcelona": (2.17, 41.39, 8, 16),
-    "Granollers": (2.29, 41.61, 8, -15), "Mataró": (2.44, 41.54, 14, 3),
+    "Granollers": (2.29, 41.61, -58, 6), "Mataró": (2.44, 41.54, 14, 3),
     "Gerona": (2.82, 41.98, 8, -13),
 }
 ROUTES = {
     "early": [
-        ["Barcelona", "Mataró"], ["Madrid", "Aranjuez", "Alcázar", "Albacete"],
+        ["Barcelona", "Mataró"], ["Barcelona", "Granollers"], ["Barcelona", "Nudo Barcelona"],
+        ["Madrid", "Aranjuez", "Alcázar", "Albacete"],
         ["Valencia", "Grao"], ["Valencia", "Xàtiva"], ["Gijón", "Sama de Langreo"],
-        ["Cádiz", "Puerto de Santa María", "Jerez"],
     ],
     "middle": [
-        ["Madrid", "Zaragoza"], ["Palencia", "Burgos"], ["Almansa", "Xàtiva"],
-        ["Barcelona", "Granollers"],
+        ["Madrid", "Zaragoza"], ["Valladolid", "Palencia", "Burgos"], ["Almansa", "Xàtiva"],
     ],
     "late": [
-        ["Madrid", "Ávila", "Medina", "Valladolid", "Palencia", "León", "Astorga"],
-        ["Burgos", "Vitoria", "San Sebastián", "Irún"],
-        ["Burgos", "Santander"], ["Vitoria", "Bilbao"],
-        ["Vitoria", "Pamplona"], ["Vitoria", "Logroño", "Zaragoza"],
+        ["Gijón", "Oviedo", "Sama de Langreo"],
+        ["Madrid", "Ávila", "Medina", "Valladolid"], ["Palencia", "León", "Astorga"],
+        ["Palencia", "Santander"], ["Burgos", "Nudo norte"],
+        ["Nudo norte", "Bilbao"], ["Nudo norte", "Vitoria", "Nudo vasco", "Pamplona"],
+        ["Nudo vasco", "San Sebastián", "Irún"],
+        ["Nudo norte", "Logroño", "Nudo Ebro", "Zaragoza"], ["Pamplona", "Nudo Ebro"],
         ["Medina", "Zamora"], ["Medina", "Salamanca"],
-        ["Zaragoza", "Lérida", "Barcelona"], ["Barcelona", "Tarragona", "Valencia"],
+        ["Zaragoza", "Lérida", "Barcelona"], ["Lérida", "Tarragona", "Nudo Barcelona"],
+        ["Tarragona", "Valencia"],
         ["Granollers", "Gerona"], ["Aranjuez", "Toledo"],
-        ["Albacete", "Almansa", "Alicante"], ["Murcia", "Cartagena"],
-        ["Alcázar", "Ciudad Real", "Badajoz"], ["Alcázar", "Córdoba", "Sevilla"],
-        ["Sevilla", "Jerez"], ["Sevilla", "Morón"], ["Córdoba", "Málaga"],
-        ["Córdoba", "Granada"],
+        ["Albacete", "Almansa", "Alicante"], ["Albacete", "Murcia", "Cartagena"],
+        ["Alcázar", "Nudo central", "Córdoba", "Sevilla", "Nudo Sevilla", "Jerez", "Puerto de Santa María", "Cádiz"],
+        ["Nudo central", "Ciudad Real", "Badajoz"], ["Nudo Sevilla", "Morón"],
+        ["Córdoba", "Nudo andaluz", "Málaga"], ["Nudo andaluz", "Granada"],
     ],
+}
+
+JUNCTIONS = {
+    "Nudo norte": (-2.90, 42.64),
+    "Nudo vasco": (-2.30, 42.85),
+    "Nudo Ebro": (-1.88, 42.38),
+    "Nudo Barcelona": (1.96, 41.34),
+    "Nudo central": (-3.46, 39.05),
+    "Nudo Sevilla": (-5.78, 37.18),
+    "Nudo andaluz": (-4.56, 37.02),
 }
 
 
 def point(name):
-    lon, lat, *_ = CITIES[name]
+    lon, lat = JUNCTIONS[name] if name in JUNCTIONS else CITIES[name][:2]
     return 532 + 50 * lon, 2741.1 - 62 * lat
 
 
+# Intermediate bends are traced from the 2007 exam image, then fitted to the
+# geographic city positions. They remain schematic rather than surveyed tracks.
+REFERENCE_BENDS = {
+    ("Madrid", "Zaragoza"): [(296, 211), (314, 205), (320, 193), (332, 185),
+                              (342, 170), (357, 166), (372, 163), (390, 163),
+                              (405, 153), (418, 141)],
+    ("Nudo central", "Córdoba"): [(305, 288), (302, 315), (300, 346),
+                                   (295, 351), (272, 353), (245, 357)],
+    ("Ciudad Real", "Badajoz"): [(286, 295), (272, 307), (254, 310), (236, 306),
+                                  (225, 307), (215, 305), (210, 298), (200, 300),
+                                  (190, 304), (180, 300), (167, 300), (147, 297)],
+}
+
+
+def segment_points(start, end):
+    a, b = point(start), point(end)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    reference = REFERENCE_BENDS.get((start, end))
+    if reference:
+        rx, ry = reference[-1][0] - reference[0][0], reference[-1][1] - reference[0][1]
+        denominator = rx * rx + ry * ry
+        scale = (dx * rx + dy * ry) / denominator
+        rotation = (dy * rx - dx * ry) / denominator
+        return [(a[0] + scale * (x - reference[0][0]) - rotation * (y - reference[0][1]),
+                 a[1] + rotation * (x - reference[0][0]) + scale * (y - reference[0][1]))
+                for x, y in reference]
+    length = (dx * dx + dy * dy) ** .5
+    if length < 20:
+        return [a, b]
+    bend = min(length * .065, 6)
+    return [a, *((a[0] + dx * t - dy / length * bend * offset,
+                  a[1] + dy * t + dx / length * bend * offset)
+                 for t, offset in ((.22, .45), (.43, -.35), (.68, .75), (.85, .3))), b]
+
+
+def route_path(route):
+    x, y = point(route[0])
+    path = f"M{x:.1f},{y:.1f}"
+    for start, end in zip(route, route[1:]):
+        points = segment_points(start, end)
+        if len(points) == 2:
+            path += f" L{points[-1][0]:.1f},{points[-1][1]:.1f}"
+            continue
+        for current, following in zip(points[1:-1], points[2:]):
+            mx, my = (current[0] + following[0]) / 2, (current[1] + following[1]) / 2
+            path += f" Q{current[0]:.1f},{current[1]:.1f} {mx:.1f},{my:.1f}"
+        path += f" L{points[-1][0]:.1f},{points[-1][1]:.1f}"
+    return path
+
+
 def generate():
-    root = ET.fromstring(f"""<svg xmlns="{NS}" width="1800" height="1380" viewBox="0 0 900 690" role="img" aria-labelledby="title description">
+    root = ET.fromstring(f"""<svg xmlns="{NS}" width="1800" height="1130" viewBox="0 70 900 565" role="img" aria-labelledby="title description">
       <title id="title">Construcción de los ferrocarriles en el siglo XIX</title>
       <desc id="description">Redibujo esquemático del mapa del examen de 2007, con su periodización: 1848–1855, 1855–1860 y 1860–1868. Las líneas unen localidades de referencia y no representan el trazado exacto de las vías. Se conserva el documento de examen para cotejo.</desc>
-      <metadata>Fuente temática: {SOURCE}; recorte local assets/documentos/pdf-2007-2-1.jpeg. No se utiliza la imagen generada por IA como fuente de datos. Geografía: base nueva-planta.svg, INE 2018 y geoBoundaries ESP-ADM2-93216281; Portugal y Francia, Natural Earth (dominio público). Esquema derivado: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .</metadata>
+      <metadata>Fuente temática: {SOURCE}; recorte local assets/documentos/pdf-2007-2-1.jpeg. No se utiliza la imagen generada por IA como fuente de datos. Geografía: base nueva-planta.svg, INE 2018 y geoBoundaries ESP-ADM2-93216281; Menorca y países vecinos, Natural Earth (dominio público). Esquema derivado: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .</metadata>
       <style>
-        text{{font-family:Arial,sans-serif;fill:#25353b}}
+        text{{font-family:"Times New Roman",Times,serif;fill:#25353b}}
         .city{{font-size:11px;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}}
         .early{{stroke:#6d8b27}} .middle{{stroke:#2776a0}} .late{{stroke:#b0444d}}
         .route{{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}}
       </style>
       <rect width="900" height="690" fill="#fbfaf6"/>
-      <text x="35" y="32" font-size="23" font-weight="bold">Construcción de los ferrocarriles en el siglo XIX</text>
-      <text x="35" y="55" font-size="13">Redibujo del mapa de examen · trazados esquemáticos</text>
       <rect x="22" y="70" width="856" height="565" rx="12" fill="#eaf4f8" stroke="#d1dfe5"/>
       <g id="geography" transform="translate(35 75)"/>
       <g id="railways" transform="translate(35 75)"/>
@@ -92,26 +153,56 @@ def generate():
         <path class="route middle" d="M18 79H70"/><path d="M18 79H70" stroke="#dfbd4c" stroke-width="2.6" stroke-dasharray="5 6"/><text x="83" y="84" font-size="14">1855 y 1860</text>
         <path class="route late" d="M18 110H70"/><text x="83" y="115" font-size="14">1860 y 1868</text>
       </g>
-      <text x="35" y="658" font-size="12">Periodización del documento original; no es un mapa de itinerarios exactos ni un facsímil.</text>
-      <text x="35" y="678" font-size="11">Fuente: PAU 2007, examen 2 · Base geográfica: INE / geoBoundaries y Natural Earth · CC BY 4.0</text>
     </svg>""")
     group = root.find(f"{{{NS}}}g[@id='geography']")
     base = ET.parse(ROOT / "assets/apuntes/nueva-planta.svg").getroot()
     geography = next(node for node in base if node.get("class") == "map-geography")
-    for node in geography:
-        if node.tag.endswith("path") and node.get("class") == "land":
-            shape = deepcopy(node)
-            shape.attrib.update(fill="#e5e3d8", stroke="#819092", **{"stroke-width": ".7"})
-            group.append(shape)
-        if node.get("class") == "territory":
-            for path in node.iter(f"{{{NS}}}path"):
-                shape = deepcopy(path)
-                shape.attrib.update(fill="#f4efe0", stroke="#f4efe0", **{"stroke-width": ".5"})
-                group.append(shape)
+    land = [node for node in geography if node.tag.endswith("path") and node.get("class") == "land"]
+    territories = [path for node in geography if node.get("class") == "territory"
+                   for path in node.iter(f"{{{NS}}}path")]
+    surroundings = json.loads((ROOT / "data/ferrocarriles-entorno.json").read_text())
+    for name, rings in surroundings.items():
+        path_data = " ".join(
+            "M" + " L".join(f"{532 + 50 * lon:.2f},{2741.1 - 62 * lat:.2f}" for lon, lat in ring) + " Z"
+            for ring in rings
+        )
+        shape = ET.Element(f"{{{NS}}}path", {"d": path_data, "data-country": name})
+        (territories if name == "Menorca" else land).append(shape)
+    defs = ET.SubElement(root, f"{{{NS}}}defs")
+    clip = ET.SubElement(defs, f"{{{NS}}}clipPath", {"id": "map-clip"})
+    ET.SubElement(clip, f"{{{NS}}}rect", {"x": "-13", "y": "-5", "width": "856", "height": "565", "rx": "12"})
+    group.set("clip-path", "url(#map-clip)")
+    blur = ET.SubElement(defs, f"{{{NS}}}filter", {"id": "coast-blur", "x": "-50%", "y": "-50%",
+                                                       "width": "200%", "height": "200%"})
+    ET.SubElement(blur, f"{{{NS}}}feGaussianBlur", {"stdDeviation": "2"})
+    mask = ET.SubElement(defs, f"{{{NS}}}mask", {"id": "sea-mask", "maskUnits": "userSpaceOnUse",
+                                                    "x": "-50", "y": "-50", "width": "1000", "height": "800"})
+    ET.SubElement(mask, f"{{{NS}}}rect", {"x": "-50", "y": "-50", "width": "1000",
+                                               "height": "800", "fill": "white"})
+    for path in land + territories:
+        shape = deepcopy(path)
+        shape.attrib.update(fill="black", stroke="black", **{"stroke-width": "4" if path in land else ".5"})
+        mask.append(shape)
+    for path in land:
+        shape = deepcopy(path)
+        shape.attrib.update(fill="#e5e3d8", stroke="#819092", **{"stroke-width": ".7"})
+        group.append(shape)
+    shadow = ET.SubElement(group, f"{{{NS}}}g", {"mask": "url(#sea-mask)", "aria-hidden": "true"})
+    for path in territories:
+        for width, opacity, filtered in (("7", ".3", True), ("1.7", ".4", False)):
+            shape = deepcopy(path)
+            shape.attrib.update(fill="none", stroke="#0861a3", opacity=opacity, **{"stroke-width": width})
+            if filtered:
+                shape.set("filter", "url(#coast-blur)")
+            shadow.append(shape)
+    for path in territories:
+        shape = deepcopy(path)
+        shape.attrib.update(fill="#f4efe0", stroke="#f4efe0", **{"stroke-width": ".5"})
+        group.append(shape)
     rails = root.find(f"{{{NS}}}g[@id='railways']")
     for period, routes in ROUTES.items():
         for route in routes:
-            path = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in map(point, route))
+            path = route_path(route)
             ET.SubElement(rails, f"{{{NS}}}path", {"d": path, "class": f"route {period}"})
             if period == "middle":
                 ET.SubElement(rails, f"{{{NS}}}path", {

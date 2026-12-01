@@ -231,6 +231,8 @@ def check_curriculum_frequencies(browser, options):
     corpus = page.request.get(f"{BASE}/data/documentos.json").json()
     records = {record["id"]: record for record in corpus["documents"]}
     counts = {identity: len(record["appearances"]) for identity, record in records.items()}
+    own = page.request.get(f"{BASE}/data/documentos-propios.json").json()["documents"]
+    counts.update({record["id"]: 0 for record in own})
     for group in corpus["textGroups"]:
         counts[group[0]] = sum(len(records[identity]["appearances"]) for identity in group)
     baseline = page.locator(".document-card").evaluate_all("cards=>cards.map(card=>card.dataset.id)")
@@ -238,8 +240,9 @@ def check_curriculum_frequencies(browser, options):
     murat = "bando-de-murat-tras-el-levantamiento-del-2-de-mayo"
     unit_select = page.get_by_role("combobox", name="Subbloque de las orientaciones 2026–27", exact=True)
     sort = page.locator("#document-frequency-sort")
-    assert unit_select.locator("optgroup").count() == 8
-    assert unit_select.locator("option").count() == 26
+    assert unit_select.is_disabled()
+    page.select_option("#document-block", "7")
+    assert unit_select.is_enabled()
     more = page.locator(".document-more-filters summary")
     more.click()
     for theme in ("light", "dark"):
@@ -250,6 +253,7 @@ def check_curriculum_frequencies(browser, options):
         assert page.locator(".document-results-bar #document-frequency-sort").count() == 1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     more.click()
+    page.select_option("#document-block", "")
     sort.click()
     assert sort.get_attribute("aria-pressed") == "true"
     ranked = page.locator(".document-card:visible").evaluate_all("cards=>cards.map(card=>card.dataset.id)")
@@ -259,15 +263,19 @@ def check_curriculum_frequencies(browser, options):
     assert f"Bloque {records[ranked[0]]['blocks'][0]}" in page.locator(
         ".document-card:visible").first.locator(".document-kind").text_content()
     for unit in corpus["curriculum"]["units"]:
+        page.select_option("#document-block", str(unit["block"]))
         total = sum(counts[identity] for identity in unit["documentIds"])
         assert unit_select.locator(f'option[value="{unit["id"]}"]').inner_text().endswith(f"({total})")
     for unit in corpus["curriculum"]["units"]:
+        page.select_option("#document-block", str(unit["block"]))
         unit_select.select_option(unit["id"])
         actual = page.locator(".document-card").evaluate_all("cards=>cards.map(card=>card.dataset.id)")
-        assert set(actual) == set(unit["documentIds"]), unit["id"]
+        expected = set(unit["documentIds"]) | {record["id"] for record in own if unit["id"] in record["unitIds"]}
+        assert set(actual) == expected, unit["id"]
         assert len(actual) == len(set(actual))
         assert [counts[identity] for identity in actual] == sorted((counts[identity] for identity in actual), reverse=True)
         assert page.locator("#document-empty").is_visible() == (not actual)
+    page.select_option("#document-block", "7")
     unit_select.select_option("ii-10")
     page.select_option("#document-year", "2025")
     page.select_option("#document-exam", "modelo orientaciones pau")
@@ -301,6 +309,7 @@ def check_curriculum_frequencies(browser, options):
     assert not page.locator("#document-storage-status").is_visible()
     page.goto(f"{BASE}/mis-documentos.html")
     ready(page)
+    page.select_option("#document-block", "7")
     unit_select.select_option("ii-10")
     sort.click()
     assert page.locator(".document-card").count() == 1

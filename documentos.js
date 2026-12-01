@@ -50,6 +50,7 @@
   const filtersStorageKey = savedOnly ? "pau-he.documents.saved-filters.v1" : "pau-he.documents.filters.v1";
   const marksStorageKey = "pau-he.documents.marks.v1";
   const homeworkStorageKey = "pau-he.documents.homework.v1";
+  const assignedHomework = ["constitucion-1812-articulos-2008"];
   const homeworkList = document.querySelector("#homework-list");
   let homework = null;
   const typeNames = { texto: "Texto", imagen: "Imagen", grafico: "Mapas y gráficos" };
@@ -355,7 +356,15 @@
       list.append(item);
       return list;
     }
-    appearances.forEach((appearance) => {
+    const priority = (appearance) => {
+      const name = normalize(examName(appearance));
+      if (name.includes("suplente")) return 4;
+      if (name.includes("reserva")) return 3;
+      if (appearance.sourceReviewStatus === "orientation-model" || name.includes("orientaciones")) return 2;
+      if (name.includes("extraordinaria")) return 1;
+      return 0;
+    };
+    [...appearances].sort((a, b) => a.year - b.year || priority(a) - priority(b)).forEach((appearance) => {
       const item = element("li");
       const pill = appearancePill(appearance, true);
       const localPdf = appearance.sourceReviewStatus === "user-scan";
@@ -762,20 +771,10 @@
       controls.append(button);
     }
     parent.append(controls);
-    if (parent === content) {
-      const button = element("button", undefined, "document-homework-add");
-      button.type = "button";
-      button.dataset.homeworkId = record.id;
-      button.addEventListener("click", () => changeHomework((items) => {
-        if (!items.some((item) => item.id === record.id)) items.push({ id: record.id, done: false });
-      }));
-      parent.append(button);
-      refreshHomeworkButtons();
-    }
   }
   function readHomework() {
     const raw = localStorage.getItem(homeworkStorageKey);
-    if (raw === null) return [{ id: "constitucion-1812-articulos-2008", done: false }];
+    if (raw === null) return [];
     const value = JSON.parse(raw);
     if (value?.version !== 1 || !Array.isArray(value.items)
       || value.items.some((item) => !item || typeof item.id !== "string" || !item.id
@@ -785,51 +784,36 @@
     }
     return value.items;
   }
-  function refreshHomeworkButtons() {
-    document.querySelectorAll("[data-homework-id]").forEach((button) => {
-      const added = homework?.some((item) => item.id === button.dataset.homeworkId);
-      button.textContent = added ? "Añadido a deberes" : "Añadir a deberes para casa";
-      button.disabled = homework === null || added;
-    });
-  }
   function renderHomework() {
-    refreshHomeworkButtons();
     if (!homeworkList) return;
     homeworkList.replaceChildren();
-    if (homework === null) {
-      homeworkList.append(element("li", "No se pudieron leer los deberes guardados. Los datos no se han sobrescrito."));
-      return;
-    }
-    if (!homework.length) homeworkList.append(element("li", "No tienes tareas seleccionadas. Añádelas desde la ficha de un documento."));
-    homework.forEach((item) => {
-      const record = documents.find((record) => memberIds(record).includes(item.id));
+    assignedHomework.forEach((id) => {
+      const done = homework?.find((item) => item.id === id)?.done || false;
+      const record = documents.find((record) => memberIds(record).includes(id));
       const row = element("li");
-      row.classList.toggle("is-done", item.done);
+      row.classList.toggle("is-done", done);
       const label = element("label");
       const check = element("input");
       check.type = "checkbox";
-      check.checked = item.done;
+      check.checked = done;
+      check.disabled = homework === null;
       check.addEventListener("change", () => changeHomework((items) => {
-        const current = items.find((current) => current.id === item.id);
+        const current = items.find((item) => item.id === id);
         if (current) current.done = check.checked;
+        else items.push({ id, done: check.checked });
       }));
       label.append(check, element("span", "Hecho"));
-      const openButton = element("button", record?.title || `Documento no disponible: ${item.id}`, "homework-open");
+      const openButton = element("button", record?.title || `Documento no disponible: ${id}`, "homework-open");
       openButton.type = "button";
       openButton.disabled = !record;
       openButton.addEventListener("click", () => open(record, openButton));
-      const remove = element("button", "Quitar", "homework-remove");
-      remove.type = "button";
-      remove.setAttribute("aria-label", `Quitar de deberes: ${record?.title || item.id}`);
-      remove.addEventListener("click", () => changeHomework((items) => {
-        const index = items.findIndex((current) => current.id === item.id);
-        if (index >= 0) items.splice(index, 1);
-      }));
-      row.append(label, openButton, remove);
+      row.append(label, openButton);
       homeworkList.append(row);
     });
   }
   function changeHomework(change) {
+    const focusedId = document.activeElement?.closest("#homework-list label")?.parentElement;
+    const index = focusedId ? [...homeworkList.children].indexOf(focusedId) : -1;
     try {
       const items = readHomework();
       change(items);
@@ -841,6 +825,7 @@
       reportStorage("homework", "No se pudieron guardar los deberes. Los datos anteriores no se han sobrescrito.", true);
     }
     renderHomework();
+    if (index >= 0) homeworkList.children[index]?.querySelector("input")?.focus({ preventScroll: true });
   }
   window.addEventListener("storage", (event) => {
     if (event.key !== homeworkStorageKey && event.key !== null) return;
@@ -1490,6 +1475,13 @@
         box.append(element("p", primary.readingNote, "document-reading-note"));
       }
       box.append(textQuote(primary, preview));
+      if (!preview && document.audioUrl) {
+        const audioLink = sourceLink("Escuchar en YouTube", document.audioUrl);
+        audioLink.className = "document-audio-link";
+        audioLink.target = "_blank";
+        audioLink.rel = "noopener noreferrer";
+        box.append(audioLink);
+      }
       if (!preview && document.historicalNote) {
         box.append(element("p", `* ${document.historicalNote}`, "document-reading-note"));
       }
@@ -1935,11 +1927,14 @@
     fitTopics();
   }
   function renderUnits(available) {
+    const unitsForBlock = thematicUnits.filter((unit) => String(unit.block) === block.value);
+    if (!unitsForBlock.some((unit) => unit.id === selectedUnit)) selectedUnit = "";
+    unitSelect.disabled = unitsForBlock.length === 0;
     const all = element("option", "Todos los subbloques");
     all.value = "";
     unitSelect.replaceChildren(all);
-    for (const number of [...new Set(thematicUnits.map((unit) => unit.block))]) {
-      const units = thematicUnits.filter((unit) => unit.block === number);
+    for (const number of [...new Set(unitsForBlock.map((unit) => unit.block))]) {
+      const units = unitsForBlock.filter((unit) => unit.block === number);
       const group = element("optgroup");
       group.label = `Bloque ${number} · Agrupación ${units[0].group}`;
       for (const unit of units) {
@@ -1952,7 +1947,9 @@
       unitSelect.append(group);
     }
     unitSelect.value = selectedUnit;
-    unitSelect.title = thematicUnits.find((unit) => unit.id === selectedUnit)?.title || "Todas las unidades temáticas de las orientaciones 2026–27";
+    unitSelect.title = unitSelect.disabled
+      ? "Elige un bloque con subbloques de las orientaciones 2026–27"
+      : unitsForBlock.find((unit) => unit.id === selectedUnit)?.title || "Todos los subbloques del bloque seleccionado";
     frequencySort.setAttribute("aria-pressed", String(frequencyOrder));
     recentSort.setAttribute("aria-pressed", String(recentOrder));
   }
@@ -2443,10 +2440,12 @@
         topicSort.value = restoredView.sort;
         topicsExpanded = restoredView.expanded;
         historicalVisible = restoredView.historicalVisible;
-        if (restoredView.unit && !thematicUnits.some((unit) => unit.id === restoredView.unit)) {
+        const restoredUnit = thematicUnits.find((unit) => unit.id === restoredView.unit);
+        if (restoredView.unit && !restoredUnit) {
           console.warn("El subbloque guardado ya no está disponible; se muestran todos.");
         } else {
           selectedUnit = restoredView.unit;
+          if (restoredUnit && !block.value) block.value = String(restoredUnit.block);
         }
         frequencyOrder = restoredView.frequencyOrder;
         recentOrder = restoredView.recentOrder;

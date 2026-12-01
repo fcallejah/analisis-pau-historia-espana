@@ -7,6 +7,43 @@ BASE = "http://localhost:8765"
 def verify(browser):
     context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
     page = context.new_page()
+    for path in ("documentos.html", "mis-documentos.html"):
+        page.goto(f"{BASE}/{path}")
+        page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
+        block, unit = page.locator("#document-block"), page.locator("#document-unit")
+        assert block.locator("option").first.inner_text() == "Todos los bloques (5–12)"
+        assert unit.is_disabled()
+        block.select_option("7")
+        assert unit.is_enabled() and unit.locator('option[value="ii-10"]').count() == 1
+        assert unit.locator('option[value="iii-13"]').count() == 0
+        unit.select_option("ii-10")
+        page.reload()
+        page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
+        assert block.input_value() == "7" and unit.input_value() == "ii-10"
+        key = ("pau-he.documents.view.v1" if path == "documentos.html"
+               else "pau-he.documents.saved-view.v1")
+        page.add_init_script("""(() => {
+            const key = sessionStorage.getItem('test-legacy-unit');
+            if (!key) return;
+            sessionStorage.removeItem('test-legacy-unit');
+            const state = JSON.parse(sessionStorage.getItem(key));
+            state.block = '';
+            sessionStorage.setItem(key, JSON.stringify(state));
+        })()""")
+        page.evaluate("key => sessionStorage.setItem('test-legacy-unit', key)", key)
+        page.reload()
+        page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
+        assert block.input_value() == "7" and unit.input_value() == "ii-10"
+        page.locator('#document-active-filters [data-filter="Bloque"]').click()
+        assert block.input_value() == "" and unit.input_value() == "" and unit.is_disabled()
+        block.select_option("7")
+        unit.select_option("ii-10")
+        block.select_option("12")
+        assert unit.is_enabled() and unit.input_value() == ""
+        block.select_option("4")
+        assert unit.is_disabled()
+        block.select_option("")
+        assert unit.is_disabled()
     page.goto(f"{BASE}/documentos.html")
     page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
     card = page.locator("#document-grid .document-card:visible").first

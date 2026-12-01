@@ -39,30 +39,42 @@ def verify():
 
         identity = "canovas-sagasta-afectisimo"
         ready(page, identity)
-        page.locator(".document-homework-add").click()
-        assert page.locator(".document-homework-add").is_disabled()
-        assert len(saved(page)["items"]) == 2
+        assert page.locator(".document-homework-add").count() == 0
         assert page.locator("#document-dialog .commentary-guide-button").count() == 1
+        assert page.get_by_role("link", name="Ver imagen sin restaurar").get_attribute("href") == "assets/documentos/canovas-sagasta-afectisimo.png"
+        caption = page.locator("#document-dialog .document-exam-caption")
+        assert "Caricatura de la revista satírica El Loro (1882)." in caption.inner_text()
+        assert caption.locator("em").inner_text() == "El Loro"
         page.locator(".document-close").click()
-        page.get_by_role("button", name="Quitar de deberes:").first.click()
-        assert saved(page)["items"] == [{"id": identity, "done": False}]
+        assert page.locator("#homework-list .homework-remove").count() == 0
 
         other = context.new_page()
         ready(other)
-        other.locator("#homework-list input").check()
-        page.wait_for_function("document.querySelector('#homework-list input').checked")
-        page.locator("#homework-list .homework-remove").click()
-        other.wait_for_function("!document.querySelector('#homework-list input')")
+        other.locator("#homework-list input").uncheck()
+        page.wait_for_function("!document.querySelector('#homework-list input').checked")
         page.reload()
         page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
-        assert not page.locator("#homework-list input").count()
-        assert saved(page)["items"] == []
+        assert not page.locator("#homework-list input").is_checked()
+        page.evaluate("key => localStorage.setItem(key, JSON.stringify({version: 1, items: []}))", KEY)
+        page.reload()
+        page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
+        assert page.locator("#homework-list input").count() == 1
+        assert not page.locator("#homework-list input").is_checked()
+        page.evaluate("""({key, identity}) => localStorage.setItem(key, JSON.stringify({
+          version: 1, items: [{id: identity, done: true}]
+        }))""", {"key": KEY, "identity": identity})
+        page.reload()
+        page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
+        assert page.locator("#homework-list input").count() == 1
+        assert not page.locator("#homework-list input").is_checked()
+        page.locator("#homework-list input").check()
+        assert saved(page)["items"] == [{"id": identity, "done": True}, {"id": CONSTITUTION, "done": True}]
 
         page.evaluate("key => localStorage.setItem(key, 'invalid')", KEY)
         ready(page)
-        assert "no se han sobrescrito" in page.locator("#homework-list").inner_text()
-        ready(page, identity)
-        assert page.locator(".document-homework-add").is_disabled()
+        assert "Constitución" in page.locator("#homework-list").inner_text()
+        assert page.locator("#homework-list input").is_disabled()
+        assert "no se han sobrescrito" in page.locator("#document-storage-status").inner_text()
         assert page.evaluate("key => localStorage.getItem(key)", KEY) == "invalid"
         page.evaluate("key => localStorage.removeItem(key)", KEY)
         ready(page)
@@ -77,6 +89,14 @@ def verify():
         assert not page.locator("#homework-list input").is_checked()
         assert page.evaluate("key => localStorage.getItem(key)", KEY) is None
         assert "No se pudieron guardar los deberes" in page.locator("body").inner_text()
+
+        ready(page, "miembros-cortes-cadiz")
+        pills = page.locator("#document-dialog-content > .document-exams .exam-pill").all_inner_texts()
+        assert [int(text[:4]) for text in pills] == [2001, 2006, 2008, 2010, 2010, 2012, 2013]
+        assert "Modelo orientaciones" in pills[3] and "Reserva" in pills[4]
+        page.locator(".document-close").click()
+        card_pills = page.locator('.document-card[data-id="miembros-cortes-cadiz"] .document-exams .exam-pill').all_inner_texts()
+        assert card_pills == pills
 
         for width in (320, 375, 1440):
             page.set_viewport_size({"width": width, "height": 900})
@@ -96,6 +116,13 @@ def verify():
             verse = page.locator("#document-dialog .document-verse p").first
             assert "Tu novia morena" in verse.inner_text()
             assert verse.evaluate("node => getComputedStyle(node).whiteSpace") == "pre-line"
+            attribution = page.locator("#document-dialog .document-attribution")
+            assert "Versionado en la película La bola negra (2026)." in attribution.inner_text()
+            assert attribution.locator("em").last.inner_text() == "La bola negra"
+            assert "aportado por el usuario" not in attribution.inner_text()
+            audio = page.get_by_role("link", name="Escuchar en YouTube")
+            assert audio.is_visible() and audio.get_attribute("href") == "https://youtu.be/BCi33K4kum8"
+            assert audio.get_attribute("target") == "_blank"
             page.locator("#document-dialog .document-guide summary").click()
             page.evaluate("document.documentElement.dataset.theme = 'dark'")
             assert page.locator("#document-dialog .commentary-guide-button").is_visible()
@@ -121,7 +148,8 @@ def verify():
             page.get_by_role("button", name=f"Abrir histórico de {year}", exact=True).click()
             page.locator(".archive-dialog-content").get_by_text("Espacio preparado para los exámenes de selectividad LOGSE.", exact=False).wait_for()
             assert "LOGSE" in page.locator(".archive-dialog-content").inner_text()
-            assert "Examen no localizado" in page.locator(".archive-dialog-content").inner_text()
+            assert page.locator(".archive-dialog-content li span").filter(has_text="Examen no localizado").count() == 6
+            assert "huecos son orientativos" in page.locator(".archive-dialog-content").inner_text()
             assert page.locator(".archive-dialog-content li a").count() == 0
             page.locator(".archive-close").click()
         browser.close()

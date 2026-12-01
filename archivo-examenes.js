@@ -129,14 +129,14 @@
       if (!dialog.open || sequence !== openSequence) return;
       content.lastElementChild.remove();
       const exams = getExams(documents, year);
-      const placeholders = Array.from({ length: Math.max(0, (year < 2000 ? 1 : 6) - exams.length) }, () => ({
+      const placeholders = Array.from({ length: Math.max(0, 6 - exams.length) }, () => ({
         label: year === 2027 ? "Examen pendiente" : "Examen no localizado",
       }));
       addList([...exams, ...placeholders]);
       if (year === 2027) addNote("Los exámenes de esta convocatoria aún no están disponibles.");
       if (year === 2001) addNote("Reconstrucciones para lectura a partir del escaneo; incluyen criterios de 2001–02 como referencia.");
       if (year === 2006) addNote("Reconstrucciones para lectura, no oficiales y pendientes de cotejo con los originales.");
-      if (year >= 1994 && year <= 1999) addNote("Espacio preparado para los exámenes de selectividad LOGSE. Pendientes de localizar y comprobar: aún no se incorporan al banco ni a las frecuencias.");
+      if (year >= 1994 && year <= 1999) addNote("Espacio preparado para los exámenes de selectividad LOGSE. Los seis huecos son orientativos: pendientes de localizar y comprobar, aún no se incorporan al banco ni a las frecuencias.");
       if ([2014, 2016, 2018, 2026].includes(year)) addNote("La colección de exámenes disponibles para este curso está incompleta.");
     } catch (error) {
       if (!dialog.open || sequence !== openSequence) return;

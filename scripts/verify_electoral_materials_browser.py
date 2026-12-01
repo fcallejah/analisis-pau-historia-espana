@@ -47,10 +47,12 @@ def run():
                 page.locator(f'[data-type="{kind}"]').click()
                 assert page.locator('.document-card[data-id^="propio-"]').count() == 0
             page.locator('[data-type="grafico"]').click()
+            page.locator("#document-block").select_option("12")
             page.locator("#document-unit").select_option("iii-13")
             assert page.locator('[data-id="propio-referendum-europa-2005"]').count() == 1
             assert page.locator('[data-id="propio-elecciones-europeas-2014"]').count() == 1
             page.locator("#document-unit").select_option("")
+            page.locator("#document-block").select_option("")
             card = page.locator('[data-id="propio-referendum-andalucia-1980"]')
             card.locator(".document-open").click()
             dialog = page.locator("#document-dialog")
