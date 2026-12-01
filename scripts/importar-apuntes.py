@@ -431,7 +431,7 @@ BLOCK_FIVE_IMAGES = (
     ("1de86bec5b3fcac787458af0e92682d3016b4511ce3f74ed235ced496883a043", "Representación del pronunciamiento de Riego: dibujo de Bielsa y grabado de J. Alaminos."),
     ("ff668580aefe2d58450d9e2defe0e4192487edec4b954a4793385c3704e53cc2", "Mariana Pineda en capilla, de Juan Antonio Vera Calvo (1862)."),
     ("dbb0a255d964a5a5f2845ae964c72ff6588e9bcef91c6c122881d2942e18e385", "Montaje con María Cristina, Isabel II y Carlos María Isidro."),
-    ("5849c6113b801d243d8511000ec2f2eb4babeabe19c9bf4816518d9f6a95daea", "Escena de tropas y caballería."),
+    ("5849c6113b801d243d8511000ec2f2eb4babeabe19c9bf4816518d9f6a95daea", "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau. Primera guerra carlista."),
     ("746176d160e59fa9d07d52268c1ac3d52d36391585e4ec0c6099be4e9dd193d5", "La familia de Carlos IV, de Francisco de Goya."),
     ("782a5b785c4ce598fb003af07bf49d48fdac1b1407f9854e3d9393d0fcc1eebf", "Retrato de Carlos IV."),
     ("963173303c0c5d6eb46300525332a0900b231fb3c9b6ca0f5178a77f37c669e4", "Retrato de Fernando VII."),
@@ -461,7 +461,7 @@ def describe_block_five_images(content, images):
         figure.attrs.append(("aria-label", description))
         if index < 14 and not any(node.has_class("doc-image-caption") for node in figure.children if isinstance(node, Element)):
             caption = Element("span", [("class", "doc-image-caption")], figure)
-            if index == 11:
+            if index in (11, 13):
                 title, remainder = description.split(",", 1)
                 emphasis = Element("em", parent=caption)
                 emphasis.children.append(title)
