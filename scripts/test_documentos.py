@@ -1571,6 +1571,36 @@ class DocumentCorpusTests(unittest.TestCase):
             records["fernando-vii-isabel-ii-montaje"]["quality"],
         )
 
+    def test_remaining_block5_notes_images_are_study_materials(self):
+        data = json.loads((ROOT / "data/documentos.json").read_text())
+        records = {record["id"]: record for record in data["documents"]}
+        units = {unit["id"]: unit for unit in data["curriculum"]["units"]}
+        expected = {
+            "godoy-napoleon-montaje-apuntes": ("02.jpg", ["ii-1"], [5]),
+            "jose-i-retrato-apuntes": ("03.png", ["ii-1"], [5]),
+            "guerra-independencia-mapa-apuntes": ("04.png", ["ii-1"], [5]),
+            "manifiesto-persas-portada-apuntes": ("09.png", ["ii-3"], [5]),
+            "independencias-americanas-mapa-apuntes": ("10.png", ["ii-3"], [5]),
+            "mariana-pineda-en-capilla": ("12.png", ["ii-3"], [5]),
+            "sucesion-fernando-vii-montaje-apuntes": ("13.png", ["ii-3", "ii-4"], [5, 6]),
+            "misa-campana-ejercito-norte-ferrer-dalmau": ("14.png", ["ii-4"], [6]),
+        }
+        for document_id, (suffix, unit_ids, blocks) in expected.items():
+            with self.subTest(document=document_id):
+                record = records[document_id]
+                self.assertEqual(record["origin"], "propio")
+                self.assertEqual(record["appearances"], [])
+                self.assertEqual(record["blocks"], blocks)
+                self.assertTrue(all(document_id in units[unit]["documentIds"] for unit in unit_ids))
+                image = record["image"]
+                self.assertEqual(image["src"], f"apuntes/imagenes/bloque-5-{suffix}")
+                self.assertEqual(image_dimensions(ROOT / image["src"]), (image["width"], image["height"]))
+                self.assertTrue(image["alt"])
+                self.assertTrue(record["dataSourceUrl"])
+                self.assertIn(f'./{image["src"]}', (ROOT / "sw.js").read_text())
+        self.assertIn("Nápoles", records["jose-i-retrato-apuntes"]["quality"])
+        self.assertIn("contemporánea", records["misa-campana-ejercito-norte-ferrer-dalmau"]["quality"])
+
     def test_image_crops_match_reviewed_source_viewports(self):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         crops = {

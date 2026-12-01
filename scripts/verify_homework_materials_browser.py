@@ -112,6 +112,17 @@ def verify():
                 else:
                     images.evaluate("img => img.decode()")
                     assert images.evaluate("img => img.naturalWidth > 0")
+            for identity in ("godoy-napoleon-montaje-apuntes", "jose-i-retrato-apuntes",
+                             "guerra-independencia-mapa-apuntes", "manifiesto-persas-portada-apuntes",
+                             "independencias-americanas-mapa-apuntes", "mariana-pineda-en-capilla",
+                             "sucesion-fernando-vii-montaje-apuntes", "misa-campana-ejercito-norte-ferrer-dalmau"):
+                ready(page, identity)
+                assert "Elaboración propia · puede caer" in page.locator("#document-dialog").inner_text()
+                assert "sin apariciones en la PAU" in page.locator("#document-dialog").inner_text()
+                image = page.locator("#document-dialog .document-full-source img").first
+                image.evaluate("img => img.decode()")
+                assert image.evaluate("img => img.naturalWidth > 0")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             ready(page, "soldadito-espanol-1927")
             verse = page.locator("#document-dialog .document-verse p").first
             assert "Tu novia morena" in verse.inner_text()

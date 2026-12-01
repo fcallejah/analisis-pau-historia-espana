@@ -28,7 +28,10 @@
           "manuel-godoy-bayeu",
           "pepe-botella",
           "material-2001-2-2",
-          "proyecto-reparto-portugal-1807"
+          "proyecto-reparto-portugal-1807",
+          "godoy-napoleon-montaje-apuntes",
+          "jose-i-retrato-apuntes",
+          "guerra-independencia-mapa-apuntes"
         ]
       },
       {
@@ -62,7 +65,11 @@
           "fusilamiento-torrijos-gisbert",
           "fernando-vii-isabel-ii-montaje",
           "material-2001-2-2",
-          "pronunciamiento-riego-1820"
+          "pronunciamiento-riego-1820",
+          "manifiesto-persas-portada-apuntes",
+          "independencias-americanas-mapa-apuntes",
+          "mariana-pineda-en-capilla",
+          "sucesion-fernando-vii-montaje-apuntes"
         ]
       },
       {
@@ -77,7 +84,9 @@
           "mapa-primera-guerra-carlista-2012",
           "espartero-narvaez-retratos-2016",
           "herr-estatuto-real",
-          "espartero-librecambismo-1842"
+          "espartero-librecambismo-1842",
+          "sucesion-fernando-vii-montaje-apuntes",
+          "misa-campana-ejercito-norte-ferrer-dalmau"
         ]
       },
       {
@@ -23040,6 +23049,201 @@
         "caption": "Recorte del escaneo aportado, 2001 Examen 6, Opción B, documento 2.",
         "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf#page=2"
       }
+    },
+    {
+      "id": "godoy-napoleon-montaje-apuntes",
+      "title": "Godoy y Napoleón: la crisis de 1808",
+      "type": "imagen",
+      "blocks": [5],
+      "tags": ["Manuel Godoy", "Napoleón", "Tratado de Fontainebleau", "Crisis de 1808"],
+      "date": "Reinado de Carlos IV; crisis de 1808.",
+      "sourceCaption": "Composición con retratos de Manuel Godoy y Napoleón incluida en los apuntes del bloque 5.",
+      "quality": "La composición reúne dos retratos; no representa un encuentro histórico entre ambos.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-02.jpg",
+        "width": 1820,
+        "height": 2048,
+        "alt": "Composición con retratos de Manuel Godoy y Napoleón Bonaparte.",
+        "examCaption": {"text": "Manuel Godoy y Napoleón Bonaparte: composición de los apuntes."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica a los dos personajes y distingue los retratos de una representación de un acontecimiento concreto."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la política de Godoy y el Tratado de Fontainebleau con la entrada de tropas francesas, la crisis de 1808 y la guerra de la Independencia."}
+      ]
+    },
+    {
+      "id": "jose-i-retrato-apuntes",
+      "title": "José I Bonaparte",
+      "type": "imagen",
+      "blocks": [5],
+      "tags": ["José I Bonaparte", "Estatuto de Bayona", "Guerra de la Independencia"],
+      "date": "Reinado en Nápoles: 1806–1808; reinado en España: 1808–1813.",
+      "sourceCaption": "Retrato de José Bonaparte como rey de Nápoles, según la composición de Jean-Baptiste Wicar.",
+      "quality": "El retrato representa a José como rey de Nápoles, antes de su reinado en España. No se ha identificado la procedencia exacta de esta reproducción.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-03.png",
+        "width": 522,
+        "height": 817,
+        "alt": "Retrato de José Bonaparte de uniforme, junto a un trono y con un plano en la mano.",
+        "examCaption": {"text": "José Bonaparte como rey de Nápoles, según una composición de Jean-Baptiste Wicar."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica al monarca, representado como rey de Nápoles, y describe los elementos de representación del poder presentes en el retrato."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Sitúa su reinado después de las abdicaciones de Bayona y relaciónalo con el Estatuto de Bayona y la guerra de la Independencia."}
+      ]
+    },
+    {
+      "id": "guerra-independencia-mapa-apuntes",
+      "title": "Mapa de la guerra de la Independencia en los apuntes",
+      "type": "grafico",
+      "blocks": [5],
+      "tags": ["Guerra de la Independencia", "Napoleón", "Batallas", "Ocupación francesa"],
+      "date": "1808–1814",
+      "sourceCaption": "Mapa de campañas y batallas de la guerra de la Independencia incluido en los apuntes del bloque 5.",
+      "quality": "La imagen conserva el crédito «I.C.L.» visible en el mapa; no se ha identificado una fuente editorial más precisa.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-04.png",
+        "width": 736,
+        "height": 552,
+        "alt": "Mapa de la península ibérica con campañas y batallas de la guerra de la Independencia.",
+        "examCaption": {"text": "La guerra de la Independencia (1808–1814)."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Lee la leyenda y localiza las principales campañas y batallas. Distingue los movimientos señalados de un control territorial permanente."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona el mapa con la invasión napoleónica, la resistencia española y la intervención británica hasta la retirada francesa."}
+      ]
+    },
+    {
+      "id": "manifiesto-persas-portada-apuntes",
+      "title": "Portada del Manifiesto de los Persas",
+      "titleEmphasis": ["Manifiesto de los Persas"],
+      "type": "imagen",
+      "blocks": [5],
+      "tags": ["Manifiesto de los Persas", "Fernando VII", "Absolutismo", "1814"],
+      "date": "1814",
+      "sourceCaption": "Portada de una edición del Manifiesto de los Persas incluida en los apuntes del bloque 5.",
+      "quality": "Esta ficha muestra la portada; el texto del manifiesto se conserva en una ficha independiente del banco.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-09.png",
+        "width": 429,
+        "height": 605,
+        "alt": "Portada impresa de la representación y manifiesto presentado a Fernando VII en 1814.",
+        "examCaption": {"text": "Portada del Manifiesto de los Persas (1814).", "emphasis": ["Manifiesto de los Persas"]}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica la portada y su destinatario. Distingue la imagen de la portada del contenido íntegro del manifiesto."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la petición de los diputados absolutistas con el regreso de Fernando VII y la restauración del absolutismo en 1814."}
+      ]
+    },
+    {
+      "id": "independencias-americanas-mapa-apuntes",
+      "title": "Mapa de las independencias americanas",
+      "type": "grafico",
+      "blocks": [5],
+      "tags": ["Independencia de América", "América Latina", "Fernando VII", "Imperio español"],
+      "date": "Procesos de independencia de los siglos XIX y XX.",
+      "sourceCaption": "Mapa de independencias en América Latina incluido en los apuntes del bloque 5.",
+      "quality": "El mapa lleva el crédito Latin America Hoy. Abarca territorios y fechas que no se limitan a las antiguas posesiones españolas ni al reinado de Fernando VII. Sus fechas sintetizan procesos complejos.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-10.png",
+        "width": 550,
+        "height": 635,
+        "alt": "Mapa de América Latina con países y fechas asociadas a sus independencias.",
+        "examCaption": {"text": "Independencias en América Latina: mapa de los apuntes."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Localiza los territorios y compara las fechas indicadas. Distingue las antiguas posesiones españolas de los demás territorios representados."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la crisis de la monarquía española desde 1808 con las juntas y las guerras de independencia hispanoamericanas, sin reducirlas a una sola fecha."}
+      ]
+    },
+    {
+      "id": "mariana-pineda-en-capilla",
+      "title": "Mariana Pineda en capilla, de Juan Antonio Vera Calvo",
+      "titleEmphasis": ["Mariana Pineda en capilla"],
+      "type": "imagen",
+      "blocks": [5],
+      "tags": ["Mariana Pineda", "Liberalismo", "Fernando VII", "Represión"],
+      "date": "Hecho representado: 1831; pintura del siglo XIX.",
+      "sourceCaption": "Mariana Pineda en capilla, de Juan Antonio Vera Calvo, incluida en los apuntes del bloque 5.",
+      "quality": "La pintura es una representación posterior del acontecimiento, no una fotografía de los hechos.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-12.png",
+        "width": 960,
+        "height": 715,
+        "alt": "Mariana Pineda en capilla, pintura de Juan Antonio Vera Calvo.",
+        "examCaption": {"text": "Juan Antonio Vera Calvo, Mariana Pineda en capilla.", "emphasis": ["Mariana Pineda en capilla"]}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe la escena e identifica a Mariana Pineda. Distingue el hecho representado de la interpretación del pintor."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la ejecución de Mariana Pineda en 1831 con la oposición liberal y la represión durante el reinado de Fernando VII."}
+      ]
+    },
+    {
+      "id": "sucesion-fernando-vii-montaje-apuntes",
+      "title": "La sucesión de Fernando VII: María Cristina, Isabel y Carlos",
+      "type": "imagen",
+      "blocks": [5, 6],
+      "tags": ["Fernando VII", "María Cristina", "Isabel II", "Carlos María Isidro", "Primera guerra carlista"],
+      "date": "Crisis sucesoria de 1830–1833 y regencia de María Cristina.",
+      "sourceCaption": "Composición de María Cristina, Isabel y Carlos María Isidro incluida en los apuntes del bloque 5.",
+      "quality": "La composición reúne figuras de la crisis sucesoria; no representa necesariamente una escena histórica concreta.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-13.png",
+        "width": 990,
+        "height": 533,
+        "alt": "Composición con María Cristina, la niña Isabel y Carlos María Isidro.",
+        "examCaption": {"text": "María Cristina, Isabel y Carlos María Isidro: la crisis sucesoria."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica a los personajes y sus vínculos familiares. Reconoce que la composición sirve para explicar el conflicto sucesorio."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la Pragmática Sanción y la muerte de Fernando VII con la regencia de María Cristina, la sucesión de Isabel II y la primera guerra carlista."}
+      ]
+    },
+    {
+      "id": "misa-campana-ejercito-norte-ferrer-dalmau",
+      "title": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau",
+      "titleEmphasis": ["Misa de campaña del Ejército del Norte"],
+      "type": "imagen",
+      "blocks": [6],
+      "tags": ["Primera guerra carlista", "Carlismo", "Augusto Ferrer-Dalmau", "Isabel II"],
+      "date": "Primera guerra carlista: 1833–1840; pintura contemporánea.",
+      "sourceCaption": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau, incluida en los apuntes del bloque 5.",
+      "quality": "Es una pintura contemporánea que recrea el conflicto, no una imagen realizada durante la guerra.",
+      "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "apuntes/imagenes/bloque-5-14.png",
+        "width": 1100,
+        "height": 850,
+        "alt": "Misa de campaña del Ejército del Norte, pintura de Augusto Ferrer-Dalmau sobre la primera guerra carlista.",
+        "examCaption": {"text": "Augusto Ferrer-Dalmau, Misa de campaña del Ejército del Norte.", "emphasis": ["Misa de campaña del Ejército del Norte"]}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe la ceremonia y los personajes representados. Identifica la pintura como una recreación posterior, no como testimonio visual contemporáneo."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el origen sucesorio y político de la primera guerra carlista, sus apoyos y su relación con la construcción del Estado liberal."}
+      ]
     },
     {
       "id": "familia-carlos-iv-goya",

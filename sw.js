@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v646";
+const CACHE = "pau-he-v647";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -44,6 +44,14 @@ const CORE = [
   "./assets/documentos/rafael-riego.jpg",
   "./assets/documentos/fusilamiento-torrijos-gisbert.jpg",
   "./assets/documentos/fernando-vii-isabel-ii-montaje.png",
+  "./apuntes/imagenes/bloque-5-02.jpg",
+  "./apuntes/imagenes/bloque-5-03.png",
+  "./apuntes/imagenes/bloque-5-04.png",
+  "./apuntes/imagenes/bloque-5-09.png",
+  "./apuntes/imagenes/bloque-5-10.png",
+  "./apuntes/imagenes/bloque-5-12.png",
+  "./apuntes/imagenes/bloque-5-13.png",
+  "./apuntes/imagenes/bloque-5-14.png",
   "./assets/documentos/maximo-democrata-aportada.png",
   "./assets/documentos/pucherazo-aportada.png",
   "./assets/documentos/canovas-sagasta-afectisimo.png",
