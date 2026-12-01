@@ -2,6 +2,7 @@
 """Importar una exportación HTML de Google Docs a una página de apuntes existente."""
 import argparse
 import base64
+import hashlib
 import html
 from html.parser import HTMLParser
 import math
@@ -16,6 +17,7 @@ IDS = {
     2: "12x5AA4RtX49xiCZl54-n0F3wEzqcaTwsmnOLgbEYBa8",
     3: "1RXepFknYtgNzC_-RVXBJhwNQS4dSjx-Ri1aZ0h4ldIo",
     4: "1q5P0YTBWItBwZWhsJG7l3sTrCQsAVTX4JzYtw9SFLTU",
+    5: "1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8",
 }
 ALLOWED = {
     "p", "div", "span", "h1", "h2", "h3", "h4", "ul", "ol", "li",
@@ -415,6 +417,62 @@ def transfer_image_captions(content):
     return "".join(child.render() if isinstance(child, Element) else html.escape(child) for child in parser.root.children)
 
 
+BLOCK_FIVE_IMAGES = (
+    ("88946a5c5bada0fe6e6c65a4d6298e9e4809bc3eaca894a50649a6ffc40d0702", "Retrato de Carlos IV."),
+    ("62f90f8f8aa0d4d26cef27baa23f8d156cc5dc2ed559e3d4350a2305706859fb", "Montaje con retratos de Manuel Godoy y Napoleón."),
+    ("66feb8163c4d10af0d93cfbe1d3ff5a09b88897ca917c20d059cd12daddb0f11", "Retrato de José I Bonaparte."),
+    ("672e3ceb367c5363a073ffd4a557ae2eb5d9d82ba8e41eea1c780e30a9cf35ce", "Mapa de la guerra de la Independencia."),
+    ("968bf1dd1f568f4d20e4335bc9ab8ad2446a322e9186a8f79aac7057e7a96c5b", "Gráfico de la composición profesional de las Cortes de Cádiz."),
+    ("a23322dccfe8664723aa252f752cf28cf9c8d43261b5df5739168a7937053bbd", "Jura de los diputados de las Cortes de Cádiz."),
+    ("0f045a05232f1bd97edc1f2196a45e3714e0c22aa77c6954cc768dda1cfa7204", "Portada de la Constitución de 1812."),
+    ("963173303c0c5d6eb46300525332a0900b231fb3c9b6ca0f5178a77f37c669e4", "Retrato de Fernando VII."),
+    ("6c4735b08d7d3aae98fd3720a539cd859efa32148ffa7c69a5268af1c151e706", "Portada del Manifiesto de los Persas."),
+    ("529852d549923113a84a97ae931e508b7d96b7ecda7baccb6c32f3c51cf19394", "Mapa de las fechas de independencia de América Latina."),
+    ("1de86bec5b3fcac787458af0e92682d3016b4511ce3f74ed235ced496883a043", "Representación del pronunciamiento de Riego: dibujo de Bielsa y grabado de J. Alaminos."),
+    ("ff668580aefe2d58450d9e2defe0e4192487edec4b954a4793385c3704e53cc2", "Mariana Pineda en capilla, de Juan Antonio Vera Calvo (1862)."),
+    ("dbb0a255d964a5a5f2845ae964c72ff6588e9bcef91c6c122881d2942e18e385", "Montaje con María Cristina, Isabel II y Carlos María Isidro."),
+    ("5849c6113b801d243d8511000ec2f2eb4babeabe19c9bf4816518d9f6a95daea", "Escena de tropas y caballería."),
+    ("746176d160e59fa9d07d52268c1ac3d52d36391585e4ec0c6099be4e9dd193d5", "La familia de Carlos IV, de Francisco de Goya."),
+    ("782a5b785c4ce598fb003af07bf49d48fdac1b1407f9854e3d9393d0fcc1eebf", "Retrato de Carlos IV."),
+    ("963173303c0c5d6eb46300525332a0900b231fb3c9b6ca0f5178a77f37c669e4", "Retrato de Fernando VII."),
+    ("298a771cba617c0489fb89cc69a003ccf2534b27ebe9d22a5a6465ffccb2738d", "Retrato de Manuel Godoy."),
+    ("c4c055ea2c9ca31da12e0f4f559a6a1bd6db78dc6b7122efd881daa9f91c69b1", "Duelo a garrotazos, de Francisco de Goya."),
+    ("fefb699957b7d8637b8d993e3574a7b21e19c564dfbaa7bc86b6a9c86ae5b2d6", "Caricatura de José I, conocido como «Pepe Botella»."),
+    ("e752ad869eac1ac5334f6524f9946babdaa2edb8ad5ced34bed4a2d29b891f49", "Retrato de Rafael del Riego."),
+    ("7da91bfe5b10114bffe72aad2efd8e582d28238e0189d1f50d76ddab79f24526", "Fusilamiento de Torrijos y sus compañeros, de Antonio Gisbert."),
+    ("4dbc59b3091e9e61723bf2da6e0e7425dd97d51ab03b0677709674774514e551", "Fernando VII e Isabel II."),
+)
+
+
+def describe_block_five_images(content, images):
+    parser = Fragment()
+    parser.feed(content)
+    figures = [node for node in walk(parser.root) if node.has_class("doc-image")]
+    if len(figures) != len(BLOCK_FIVE_IMAGES) or len(images) != len(BLOCK_FIVE_IMAGES):
+        raise ValueError("Las imágenes del bloque 5 han cambiado; revisa sus descripciones")
+    for index, (figure, (name, data), (digest, description)) in enumerate(
+            zip(figures, images.items(), BLOCK_FIVE_IMAGES)):
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"Ha cambiado {name}; revisa su descripción antes de importar")
+        image = next(node for node in walk(figure) if node.tag == "img")
+        if dict(image.attrs).get("src") != f"imagenes/{name}":
+            raise ValueError(f"Orden inesperado de la imagen {name}")
+        image.attrs = [(key, description if key == "alt" else value) for key, value in image.attrs]
+        figure.attrs.append(("aria-label", description))
+        if index < 14 and not any(node.has_class("doc-image-caption") for node in figure.children if isinstance(node, Element)):
+            caption = Element("span", [("class", "doc-image-caption")], figure)
+            if index == 11:
+                title, remainder = description.split(",", 1)
+                emphasis = Element("em", parent=caption)
+                emphasis.children.append(title)
+                caption.children.extend([emphasis, "," + remainder])
+            else:
+                caption.children.append(description)
+            figure.children.append(caption)
+    return "".join(child.render() if isinstance(child, Element) else html.escape(child)
+                   for child in parser.root.children)
+
+
 def css_rules(document):
     styles = re.findall(r"<style[^>]*>(.*?)</style>", document, re.S | re.I)
     rules = []
@@ -651,8 +709,13 @@ def replace_imported_article(page, native_index, article):
         count=1,
         flags=re.S,
     )
+    if count == 0:
+        updated, count = re.subn(
+            r'<section class="pending" aria-labelledby="pendiente">.*?</section>',
+            lambda _: article, page, count=1, flags=re.S,
+        )
     if count != 1:
-        raise ValueError("No se encontró el artículo de destino")
+        raise ValueError("No se encontró el artículo o la sección pendiente de destino")
     updated, count = re.subn(
         r'(<figure class="reading-illustration"[^>]*>.*?</figure>)',
         lambda match: match[1] + "\n" + native_index,
@@ -774,6 +837,8 @@ def main():
     page_path = ROOT / f"apuntes/bloque-{args.block}.html"
     page = page_path.read_text(encoding="utf-8")
     body = transfer_image_captions(separate_heading_images("".join(importer.result)))
+    if args.block == 5:
+        body = describe_block_five_images(body, importer.images)
     if args.rebuild_index:
         body = rebuild_source_index(body)
         print("Índice reconstruido a partir de los encabezados reales del documento.")

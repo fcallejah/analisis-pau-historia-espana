@@ -1,8 +1,10 @@
 import importlib.util
 import base64
+import hashlib
 import re
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("importar_apuntes", Path(__file__).with_name("importar-apuntes.py"))
 importer = importlib.util.module_from_spec(spec)
@@ -14,7 +16,7 @@ FIGURE = '<p><span><span class="doc-image" role="figure"><img src="x" alt=""><sp
 class CropTests(unittest.TestCase):
     def test_import_preserves_shared_footer_outside_article(self):
         root = Path(__file__).resolve().parent.parent
-        for block in range(1, 5):
+        for block in range(1, 6):
             with self.subTest(block=block):
                 source = (root / f"apuntes/bloque-{block}.html").read_text(encoding="utf-8")
                 updated = importer.replace_imported_article(
@@ -255,6 +257,38 @@ class NativeIndexTests(unittest.TestCase):
 
 
 class PageShellTests(unittest.TestCase):
+    def test_import_replaces_pending_page(self):
+        page = ('<figure class="reading-illustration" data-block="5"></figure>'
+                '<section class="pending" aria-labelledby="pendiente"><h2>Próximamente</h2></section>'
+                '<footer>Pie conservado</footer>')
+        result = importer.replace_imported_article(
+            page, '<nav class="reading-index">Índice</nav>',
+            '<article class="reading-content">Texto</article>')
+        self.assertIn('<nav class="reading-index">Índice</nav>', result)
+        self.assertIn('<article class="reading-content">Texto</article>', result)
+        self.assertNotIn('class="pending"', result)
+        self.assertIn('<footer>Pie conservado</footer>', result)
+
+    def test_block_five_descriptions_require_matching_image(self):
+        image = b"original"
+        fixture = '<p><span class="doc-image" role="figure"><img src="imagenes/bloque-5-01.png" alt=""></span></p>'
+        with patch.object(importer, "BLOCK_FIVE_IMAGES", ((hashlib.sha256(image).hexdigest(), "Retrato."),)):
+            result = importer.describe_block_five_images(fixture, {"bloque-5-01.png": image})
+            self.assertIn('alt="Retrato."', result)
+            self.assertIn('<span class="doc-image-caption">Retrato.</span>', result)
+            with self.assertRaisesRegex(ValueError, "Ha cambiado"):
+                importer.describe_block_five_images(fixture, {"bloque-5-01.png": b"changed"})
+
+    def test_block_five_contains_every_reviewed_image_and_note(self):
+        page = (importer.ROOT / "apuntes/bloque-5.html").read_text()
+        names = re.findall(r'<img src="imagenes/(bloque-5-[^"]+)" alt="([^"]+)"', page)
+        self.assertEqual(len(names), 23)
+        for (name, alt), (expected, description) in zip(names, importer.BLOCK_FIVE_IMAGES):
+            self.assertEqual(hashlib.sha256((importer.ROOT / "apuntes/imagenes" / name).read_bytes()).hexdigest(), expected)
+            self.assertEqual(alt, description)
+        self.assertEqual(len(re.findall(r'id="ftnt_ref\d+"', page)), 18)
+        self.assertIn('Documentos extra (textos, imágenes y gráficos) del bloque 5', page)
+
     def test_import_replacement_preserves_shared_reading_tools(self):
         page = (importer.ROOT / "apuntes/bloque-1.html").read_text()
         updated = importer.replace_imported_article(
