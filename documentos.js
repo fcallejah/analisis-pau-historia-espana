@@ -11,6 +11,7 @@
   const topicEmpty = document.querySelector("#document-topic-empty");
   const unitSelect = document.querySelector("#document-unit");
   const frequencySort = document.querySelector("#document-frequency-sort");
+  const recentSort = document.querySelector("#document-recent-sort");
   const moreFilters = document.querySelector(".document-more-filters");
   const activeFilters = document.querySelector("#document-active-filters");
   const searchOutside = document.createElement("p");
@@ -48,6 +49,9 @@
   const viewStorageKey = savedOnly ? "pau-he.documents.saved-view.v1" : "pau-he.documents.view.v1";
   const filtersStorageKey = savedOnly ? "pau-he.documents.saved-filters.v1" : "pau-he.documents.filters.v1";
   const marksStorageKey = "pau-he.documents.marks.v1";
+  const homeworkStorageKey = "pau-he.documents.homework.v1";
+  const homeworkList = document.querySelector("#homework-list");
+  let homework = null;
   const typeNames = { texto: "Texto", imagen: "Imagen", grafico: "Mapas y gráficos" };
   function syncPageZoom() {
     document.documentElement.toggleAttribute("data-page-zoomed", (window.visualViewport?.scale || 1) > 1.01);
@@ -58,6 +62,7 @@
   let thematicUnits = [];
   let selectedUnit = "";
   let frequencyOrder = false;
+  let recentOrder = false;
   let officialExams = new Map();
   let historicalVisible = false;
   const searchIndex = new Map();
@@ -90,9 +95,7 @@
   const sameViewUrl = (url) => url.split("#")[0] === location.href.split("#")[0];
   const documentRouteId = () => new URLSearchParams(location.hash.slice(1)).get("documento");
   const shareableDocumentUrl = (id) => {
-    const url = new URL("documentos.html", location.href);
-    url.hash = `documento=${encodeURIComponent(id)}`;
-    return url.href;
+    return new URL(`compartir/${encodeURIComponent(id)}.html`, location.href).href;
   };
   function setDocumentRoute(id, mode) {
     const url = new URL(location.href);
@@ -122,6 +125,7 @@
       historicalVisible: value.historicalVisible === undefined ? false : value.historicalVisible,
       unit: value.unit === undefined ? "" : value.unit,
       frequencyOrder: value.frequencyOrder === undefined ? false : value.frequencyOrder,
+      recentOrder: value.recentOrder === undefined ? false : value.recentOrder,
       dialog: value.dialog && {
         ...value.dialog,
         opener: value.dialog.opener === undefined ? "open" : value.dialog.opener,
@@ -140,6 +144,7 @@
       && typeof value.topicSearch === "string" && typeof value.expanded === "boolean"
       && typeof value.historicalVisible === "boolean"
       && typeof value.unit === "string" && typeof value.frequencyOrder === "boolean"
+      && typeof value.recentOrder === "boolean"
       && ["alphabetical", "frequency", "chronology"].includes(value.sort)
       && positionValid(value.page)
       && (value.dialog === null || (value.dialog && typeof value.dialog.id === "string"
@@ -227,7 +232,7 @@
       search: search.value, topic, topicSearch: topicSearch.value, sort: topicSort.value,
       expanded: topicsExpanded,
       historicalVisible,
-      unit: selectedUnit, frequencyOrder,
+      unit: selectedUnit, frequencyOrder, recentOrder,
       page: dialog.open && pagePosition ? pagePosition : { left: scrollX, top: scrollY },
       dialog: dialog.open ? {
         id: selectedId, opener: opener?.matches(".document-preview-zoom") ? "zoom" : "open",
@@ -757,7 +762,98 @@
       controls.append(button);
     }
     parent.append(controls);
+    if (parent === content) {
+      const button = element("button", undefined, "document-homework-add");
+      button.type = "button";
+      button.dataset.homeworkId = record.id;
+      button.addEventListener("click", () => changeHomework((items) => {
+        if (!items.some((item) => item.id === record.id)) items.push({ id: record.id, done: false });
+      }));
+      parent.append(button);
+      refreshHomeworkButtons();
+    }
   }
+  function readHomework() {
+    const raw = localStorage.getItem(homeworkStorageKey);
+    if (raw === null) return [{ id: "constitucion-1812-articulos-2008", done: false }];
+    const value = JSON.parse(raw);
+    if (value?.version !== 1 || !Array.isArray(value.items)
+      || value.items.some((item) => !item || typeof item.id !== "string" || !item.id
+        || typeof item.done !== "boolean")
+      || new Set(value.items.map((item) => item.id)).size !== value.items.length) {
+      throw new Error("Formato de deberes no válido");
+    }
+    return value.items;
+  }
+  function refreshHomeworkButtons() {
+    document.querySelectorAll("[data-homework-id]").forEach((button) => {
+      const added = homework?.some((item) => item.id === button.dataset.homeworkId);
+      button.textContent = added ? "Añadido a deberes" : "Añadir a deberes para casa";
+      button.disabled = homework === null || added;
+    });
+  }
+  function renderHomework() {
+    refreshHomeworkButtons();
+    if (!homeworkList) return;
+    homeworkList.replaceChildren();
+    if (homework === null) {
+      homeworkList.append(element("li", "No se pudieron leer los deberes guardados. Los datos no se han sobrescrito."));
+      return;
+    }
+    if (!homework.length) homeworkList.append(element("li", "No tienes tareas seleccionadas. Añádelas desde la ficha de un documento."));
+    homework.forEach((item) => {
+      const record = documents.find((record) => memberIds(record).includes(item.id));
+      const row = element("li");
+      row.classList.toggle("is-done", item.done);
+      const label = element("label");
+      const check = element("input");
+      check.type = "checkbox";
+      check.checked = item.done;
+      check.addEventListener("change", () => changeHomework((items) => {
+        const current = items.find((current) => current.id === item.id);
+        if (current) current.done = check.checked;
+      }));
+      label.append(check, element("span", "Hecho"));
+      const openButton = element("button", record?.title || `Documento no disponible: ${item.id}`, "homework-open");
+      openButton.type = "button";
+      openButton.disabled = !record;
+      openButton.addEventListener("click", () => open(record, openButton));
+      const remove = element("button", "Quitar", "homework-remove");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Quitar de deberes: ${record?.title || item.id}`);
+      remove.addEventListener("click", () => changeHomework((items) => {
+        const index = items.findIndex((current) => current.id === item.id);
+        if (index >= 0) items.splice(index, 1);
+      }));
+      row.append(label, openButton, remove);
+      homeworkList.append(row);
+    });
+  }
+  function changeHomework(change) {
+    try {
+      const items = readHomework();
+      change(items);
+      localStorage.setItem(homeworkStorageKey, JSON.stringify({ version: 1, items }));
+      homework = items;
+      reportStorage("homework", "");
+    } catch (error) {
+      console.error("No se pudieron guardar los deberes:", error);
+      reportStorage("homework", "No se pudieron guardar los deberes. Los datos anteriores no se han sobrescrito.", true);
+    }
+    renderHomework();
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key !== homeworkStorageKey && event.key !== null) return;
+    try {
+      homework = readHomework();
+      reportStorage("homework", "");
+    } catch (error) {
+      homework = null;
+      console.error("No se pudieron leer los deberes:", error);
+      reportStorage("homework", "No se pudieron leer los deberes guardados; no se han sobrescrito.", true);
+    }
+    renderHomework();
+  });
   function updateMarkedResults() {
     if (loaded && (savedOnly || savedFilter !== "all")) render();
     refreshMarks();
@@ -884,6 +980,7 @@
   function textQuote(record, preview = false) {
     const quote = element("blockquote");
     if (record.textLayout === "verse-pair") quote.classList.add("document-verse-pair");
+    if (record.textLayout === "verse") quote.classList.add("document-verse");
     const outerQuotePairs = { "“": "”", "«": "»", "\"": "\"", "‘": "’", "'": "'" };
     const numbered = /^\s*[«“"']*\d+[ºª]?\)\s/u;
     const starts = [...new Set([
@@ -1466,6 +1563,7 @@
       "https://docs.google.com/document/d/14RSU5bDSW92hiC7dcSY3bzjNSya7K6D1Dke3hWOkqJs/edit?tab=t.0");
     commentaryGuideLink.target = "_blank";
     commentaryGuideLink.rel = "noopener noreferrer";
+    commentaryGuideLink.className = "commentary-guide-button";
     commentaryGuide.append(commentaryGuideLink);
     guide.append(commentaryGuide);
     document.commentary.forEach((section) => guide.append(element("h3", section.title), element("p", section.text)));
@@ -1481,8 +1579,8 @@
     task.append(element("p", "b) Explique el contexto histórico y las consecuencias de este acontecimiento."));
     task.append(element("p", "De 0 a 2 puntos.", "document-meta"));
     const guidance = document.type === "texto"
-      ? "En textos, a) permite desarrollar naturaleza, ideas principales y secundarias y contexto inmediato; b) explica el proceso general, sus causas y consecuencias. La extensión puede estar más equilibrada."
-      : "En mapas, gráficos y tablas, a) es más breve y descriptivo: identifica los elementos y sitúalos en su contexto inmediato. Dedica mayor desarrollo a b): evolución general del momento, causas y consecuencias relacionadas con el documento.";
+      ? "En a), identifica el texto y su época, describe su naturaleza y analiza las ideas principales y secundarias. En b), explica el contexto histórico: causas, desarrollo, consecuencias e importancia. La extensión puede estar más equilibrada."
+      : "En a), identifica la imagen, mapa, gráfico o tabla, su época y naturaleza; describe sus elementos y analiza sus ideas principales y secundarias. Suele ser más breve y descriptivo. Dedica mayor desarrollo a b): contexto histórico, causas, desarrollo, consecuencias e importancia relacionadas con el documento.";
     task.append(element("p", `${guidance} Pauta docente: a) no debería superar media carilla. No es un límite oficial añadido al examen ni cambia la puntuación: ambos apartados valen lo mismo.`, "document-meta"));
     if (historicalModel) {
       content.append(element("p", "En este modelo histórico se pedía analizar el documento y justificar su relación con el tema (hasta 1,5 puntos por documento).", "document-meta"), guide);
@@ -1856,6 +1954,7 @@
     unitSelect.value = selectedUnit;
     unitSelect.title = thematicUnits.find((unit) => unit.id === selectedUnit)?.title || "Todas las unidades temáticas de las orientaciones 2026–27";
     frequencySort.setAttribute("aria-pressed", String(frequencyOrder));
+    recentSort.setAttribute("aria-pressed", String(recentOrder));
   }
   function renderActiveFilters(unit) {
     const optionLabel = (select) => select.value && select.selectedOptions[0]?.textContent;
@@ -1921,16 +2020,19 @@
     document.querySelector("#document-empty").hidden = matches.length > 0;
     const numbers = block.value ? [Number(block.value)]
       : [...new Set(matches.flatMap((document) => document.blocks))].sort((a, b) => a - b);
-    const byFrequency = (a, b) => b.appearances.length - a.appearances.length
+    const mostRecent = (record) => Math.max(0, ...record.appearances.map((appearance) => appearance.year));
+    const byOrder = (a, b) => (frequencyOrder ? b.appearances.length - a.appearances.length : 0)
+      || (recentOrder ? mostRecent(b) - mostRecent(a) : 0)
       || a.title.localeCompare(b.title, "es");
-    const sections = frequencyOrder ? [
+    const ordered = frequencyOrder || recentOrder;
+    const sections = ordered ? [
       {
         number: block.value && block.value !== "4" ? Number(block.value) : null,
-        records: matches.filter((record) => record.blocks.some((number) => number >= 5)).sort(byFrequency),
+        records: matches.filter((record) => record.blocks.some((number) => number >= 5)).sort(byOrder),
       },
       {
         number: 4,
-        records: matches.filter((record) => record.blocks.every((number) => number === 4)).sort(byFrequency),
+        records: matches.filter((record) => record.blocks.every((number) => number === 4)).sort(byOrder),
       },
     ] : numbers.map((number) => ({
       number, records: matches.filter((record) => record.blocks.includes(number)),
@@ -1942,7 +2044,7 @@
       const section = element("section");
       const heading = element("div", undefined, "document-block-heading");
       if (number === null) {
-        heading.append(element("h2", "Documentos · Más frecuentes primero"));
+        heading.append(element("h2", `Documentos · ${frequencyOrder ? "Más frecuentes primero" : "Más recientes primero"}`));
       } else {
         const blockName = block.querySelector(`option[value="${number}"]`).textContent.replace(/^\d+ · /, "");
         const notes = link("", `apuntes/bloque-${number}.html`);
@@ -1999,7 +2101,7 @@
         card.append(source(document, true));
         const body = element("div", undefined, "document-card-body");
         const kind = document.type === "texto" ? "Texto · vista previa" : typeNames[document.type];
-        body.append(element("p", kind + (frequencyOrder ? ` · Bloque ${document.blocks.join(" · ")}` : ""), "document-kind"),
+        body.append(element("p", kind + (ordered ? ` · Bloque ${document.blocks.join(" · ")}` : ""), "document-kind"),
           sourceText("h3", document.title, document.titleEmphasis));
         const occurrences = document.appearances.length;
         body.append(element("p", document.origin === "propio" ? `${document.date} · Sin apariciones todavía`
@@ -2062,6 +2164,7 @@
   topicSort.addEventListener("change", renderTopics);
   unitSelect.addEventListener("change", () => { selectedUnit = unitSelect.value; render(); });
   frequencySort.addEventListener("click", () => { frequencyOrder = !frequencyOrder; render(); });
+  recentSort.addEventListener("click", () => { recentOrder = !recentOrder; render(); });
   search.addEventListener("input", render);
   block.addEventListener("change", render);
   examYear.addEventListener("change", () => { updateExamOptions(); render(); });
@@ -2081,6 +2184,7 @@
     historicalVisible = false;
     topicSort.value = "alphabetical";
     frequencyOrder = false;
+    recentOrder = false;
   }
   reset.addEventListener("click", () => {
     clearFilters(false);
@@ -2298,6 +2402,15 @@
         documents.push({ ...record, origin: "propio", type: "grafico", appearances: [] });
         for (const id of record.unitIds) thematicUnits.find((unit) => unit.id === id).documentIds.push(record.id);
       }
+      try {
+        homework = readHomework();
+        reportStorage("homework", "");
+      } catch (error) {
+        homework = null;
+        console.error("No se pudieron leer los deberes:", error);
+        reportStorage("homework", "No se pudieron leer los deberes guardados; no se han sobrescrito.", true);
+      }
+      renderHomework();
       officialExams = new Map((coverage.officialExamAvailability || []).map((entry) => [entry.year, entry]));
       searchIndex.clear();
       documents.forEach((record) => searchIndex.set(record.id, indexText(searchableText(record))));
@@ -2336,6 +2449,7 @@
           selectedUnit = restoredView.unit;
         }
         frequencyOrder = restoredView.frequencyOrder;
+        recentOrder = restoredView.recentOrder;
       } else {
         if (requestedBlock && block.querySelector(`option[value="${Number(requestedBlock)}"]`)) block.value = requestedBlock;
         updateExamOptions();

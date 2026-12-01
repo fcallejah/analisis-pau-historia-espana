@@ -10,11 +10,11 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="apuntes.css?v=27">
   <link rel="stylesheet" href="practice.css?v=7">
-  <link rel="stylesheet" href="site-header.css?v=7">
-  <link rel="stylesheet" href="documentos.css?v=75">
+  <link rel="stylesheet" href="site-header.css?v=10">
+  <link rel="stylesheet" href="documentos.css?v=77">
   <script src="mark-feedback.js?v=1" defer></script>
-  <script src="site-header.js?v=2" defer></script>
-  <script src="documentos.js?v=108" defer></script>
+  <script src="site-header.js?v=3" defer></script>
+  <script src="documentos.js?v=110" defer></script>
 <link rel="stylesheet" href="site-footer.css?v=2">
 </head>
 <body>
@@ -37,6 +37,12 @@
     <h1>Banco de <em>documentos</em> PAU</h1>
     <div class="documents-links"><a href="index.html#apuntes">← Apuntes por bloques</a><a href="https://docs.google.com/document/d/14RSU5bDSW92hiC7dcSY3bzjNSya7K6D1Dke3hWOkqJs/edit?tab=t.0" target="_blank" rel="noopener noreferrer">¿Cómo hacer un comentario histórico de 10?</a><a href="#practica-documentos-modelo">Practicar con modelos de orientaciones</a><a href="#cobertura">Qué incluye este banco</a></div>
     <p id="document-scope" class="document-scope" role="note">Cargando la cobertura del corpus…</p>
+    <section class="document-homework" id="deberes" aria-labelledby="homework-title">
+      <h2 id="homework-title">Deberes para casa</h2>
+      <p>Primera propuesta: el texto de la Constitución de 1812. Abre el documento y trabaja a) análisis y b) contexto histórico. Puedes añadir otros desde sus fichas.</p>
+      <ul id="homework-list"><li>Cargando tareas…</li></ul>
+      <p>Tu selección y las marcas de «Hecho» se guardan solo en este navegador; no se envían al profesor ni a otros dispositivos.</p>
+    </section>
     <section class="documents-filters" aria-label="Buscar y filtrar documentos">
       <div class="document-search-row document-study-row">
         <label class="document-search" for="document-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="document-search" type="search" aria-label="Buscar en documentos, textos, comentarios, pies, personajes y símbolos" placeholder="Busca textos, comentarios, personajes…" autocomplete="off"></label>
@@ -100,6 +106,7 @@
         </div>
         <div class="document-results-actions">
           <button id="document-frequency-sort" class="document-frequency-sort" type="button" aria-pressed="false">↓ Más frecuentes primero</button>
+          <button id="document-recent-sort" class="document-frequency-sort" type="button" aria-pressed="false">↓ Más recientes primero</button>
           <button id="document-reset" class="document-reset-top" type="button" title="Limpiar todos los filtros">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <path class="gen-reset-line" stroke-width="1.8" d="M4 20h16"/>
@@ -110,6 +117,7 @@
         </div>
       </div>
       <ul class="document-active-filters" id="document-active-filters" aria-label="Filtros activos" hidden></ul>
+      <p class="document-topic-hint">El orden reciente usa el último año de examen. Si activas ambos órdenes, primero cuenta la frecuencia y después el año; los materiales sin apariciones quedan al final.</p>
     </section>
     <p id="document-storage-status" class="document-storage-status" role="status" hidden></p>
     <p id="document-error" role="alert" hidden></p>
@@ -165,7 +173,7 @@
       <p><strong>Corte por formato:</strong> están incorporados los seis exámenes de cada año entre 2008 y 2013, los cinco PDF de examen disponibles de 2014, los seis de 2015, los cinco disponibles de 2016, los seis de 2025 y los cuatro disponibles de 2026. La identificación de estas apariciones no certifica el cotejo íntegro de todas las transcripciones e imágenes. En 2017–2024 se conserva el modelo de cuestiones cortas y tema, sin ejercicio de comentario de documento; esos años no son documentos pendientes de este banco. La cobertura del banco no representa una frecuencia de todos los exámenes ni una predicción.</p>
       <p><strong>Modelo 2026–27:</strong> las fichas históricas se adaptan a las dos preguntas nuevas: a) análisis del hecho histórico, de 0 a 2 puntos; b) contexto y consecuencias, de 0 a 2 puntos. Total: 4 puntos. En mapas, gráficos y tablas se propone un a) más breve y descriptivo y un b) más desarrollado; en textos pueden estar más equilibrados. Ambos apartados puntúan lo mismo. Su presencia histórica no garantiza su inclusión en el nuevo modelo. Las claves son orientaciones didácticas propias, no soluciones oficiales.</p>
       <p><strong>Modelos de orientaciones PAU (Drive):</strong> <a href="https://drive.google.com/file/d/1xnyJ3ZVFoIbyiME-PoWajjj7-eN64n8j/view" target="_blank" rel="noopener noreferrer">PAU 2025</a> · <a href="https://drive.google.com/file/d/1YP4IJzY79cz01vqPXlET3D4oBWIU8oP0/view" target="_blank" rel="noopener noreferrer">PAU 2026</a> · <a href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer">PAU 2027</a>. Sus documentos están incorporados y cuentan en las frecuencias.</p>
-      <p><a href="https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit" target="_blank" rel="noopener noreferrer">Recopilación del corpus <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a> · <a href="https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/?q=grados&amp;d=g_b_examenes_anteriores.php" target="_blank" rel="noopener noreferrer">Archivo oficial de exámenes <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a> · <a href="https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_historia_espana.pdf" target="_blank" rel="noopener noreferrer">Orientaciones 2026–27 <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p>
+      <p><a href="https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit" target="_blank" rel="noopener noreferrer">Recopilación del corpus <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a> · <a href="https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/?q=grados&amp;d=g_b_examenes_anteriores.php" target="_blank" rel="noopener noreferrer">Archivo oficial de exámenes <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a> · <a href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer">Orientaciones 2026–27 (Drive) <svg class="document-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></p>
     </section>
   </main>
   <dialog id="document-dialog" aria-labelledby="document-dialog-title">

@@ -4,7 +4,7 @@
   "source": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit",
   "curriculum": {
     "academicYear": "2026-27",
-    "source": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_historia_espana.pdf",
+    "source": "https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view",
     "units": [
       {
         "id": "ii-1",
@@ -26,7 +26,9 @@
           "familia-carlos-iv-goya",
           "carlos-iv-goya-rojo",
           "manuel-godoy-bayeu",
-          "pepe-botella"
+          "pepe-botella",
+          "material-2001-2-2",
+          "proyecto-reparto-portugal-1807"
         ]
       },
       {
@@ -58,7 +60,9 @@
           "duelo-a-garrotazos-goya",
           "rafael-riego",
           "fusilamiento-torrijos-gisbert",
-          "fernando-vii-isabel-ii-montaje"
+          "fernando-vii-isabel-ii-montaje",
+          "material-2001-2-2",
+          "pronunciamiento-riego-1820"
         ]
       },
       {
@@ -136,7 +140,8 @@
           "porcentajes-restauracion",
           "caricatura-turno-partidos",
           "clarin-regenta-turno",
-          "sagasta-embudo-electoral"
+          "sagasta-embudo-electoral",
+          "canovas-sagasta-afectisimo"
         ]
       },
       {
@@ -148,7 +153,8 @@
         "documentIds": [
           "resultados-electorales-restauracion-1881-1898",
           "entrada-alfonso-xii-madrid-1875",
-          "castelar-libertades-restauracion-1881"
+          "castelar-libertades-restauracion-1881",
+          "canovas-sagasta-afectisimo"
         ]
       },
       {
@@ -246,7 +252,8 @@
           "primo-rivera-directorio-civil-fotografia-1925",
           "cartilla-union-patriotica-1928",
           "directorio-civil-alfonso-xiii-1925",
-          "alfonso-xiii-directorio-militar-modelo"
+          "alfonso-xiii-directorio-militar-modelo",
+          "soldadito-espanol-1927"
         ]
       },
       {
@@ -1141,20 +1148,14 @@
         "alt": "Pintura de Goya: civiles ante un pelotón de fusilamiento nocturno; un hombre con camisa blanca levanta los brazos, iluminado por un farol, mientras los soldados apuntan de espaldas.",
         "width": 1280,
         "height": 987,
-        "additionalImages": [
+        "archivedImages": [
           {
             "src": "assets/documentos/2000-2001-examen-5-a-goya.png",
             "width": 975,
             "height": 740,
             "alt": "Reproducción de la pintura de Goya de los fusilamientos del 3 de mayo.",
-            "caption": "Recorte del escaneo aportado, 2001 Examen 5, Opción A, documento 2.",
             "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf#page=1",
-            "examCaption": {
-              "text": "Goya: Fusilamientos del 3 de mayo",
-              "emphasis": [
-                "Fusilamientos del 3 de mayo"
-              ]
-            }
+            "examCaption": {"text": "Goya: Fusilamientos del 3 de mayo", "emphasis": ["Fusilamientos del 3 de mayo"]}
           }
         ]
       },
@@ -1247,13 +1248,12 @@
         "caption": "SVG derivado del original oficial de 2008, Examen 2, opción A, documento 2; color editorial.",
         "sourceUrl": "https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_historia_espana.zip",
         "originalSrc": "assets/documentos/miembros-cortes-cadiz-oficial-2008.svg",
-        "additionalImages": [
+        "archivedImages": [
           {
             "src": "assets/documentos/2000-2001-examen-3-a-chart.png",
             "width": 1060,
             "height": 720,
             "alt": "Gráfico de los miembros de las Cortes de Cádiz por ocupación.",
-            "caption": "Recorte del escaneo aportado, 2001 Examen 3, Opción A, documento 2.",
             "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf#page=1"
           }
         ]
@@ -16505,9 +16505,9 @@
         }
       ],
       "image": {
-        "src": "assets/documentos/caricatura-caciquismo-esquella-torratxa.jpg",
-        "width": 1084,
-        "height": 1600,
+        "src": "assets/documentos/pucherazo-aportada.png",
+        "width": 919,
+        "height": 1352,
         "alt": "Caricatura de L'Esquella de la Torratxa sobre la manipulación electoral: un hombre con sombrero de copa maneja a un votante como una marioneta ante una urna.",
         "originalSrc": "assets/documentos/pdf-2003-4-2.png"
       },
@@ -19016,7 +19016,7 @@
       ],
       "date": "El País, febrero de 1976",
       "sourceCaption": "Material de 2005. Examen 4.pdf, Opción B.",
-      "quality": "Fuente directa: PDF del examen aportado. Se conserva el material de esa selección, sin completarlo con otra versión ni atribuirlo a Google Docs. La reproducción procede de este PDF; se respeta su orientación y solo se recortan los márgenes vacíos, sin reconstrucción.",
+      "quality": "Reproducción de mayor resolución aportada y autorizada por el usuario. Se conserva el recorte original del examen como referencia; la sustitución no añade una aparición.",
       "commentary": [
         {
           "title": "a) Lectura del material",
@@ -19049,10 +19049,11 @@
         }
       ],
       "image": {
-        "src": "assets/documentos/pdf-2005-4-4.png",
-        "width": 340,
-        "height": 268,
-        "alt": "Viñeta de Máximo sobre el futuro político. Reproducción del material del examen.",
+        "src": "assets/documentos/maximo-democrata-aportada.png",
+        "width": 1600,
+        "height": 1256,
+        "alt": "Viñeta de Máximo: dos hombres ante un sol radiante; uno dice «Pues va a haber que hacerse demócrata».",
+        "originalSrc": "assets/documentos/pdf-2005-4-4.png",
         "sourceUrl": "https://drive.google.com/file/d/1YZ3TwLbZYGtVX1rgblNOGBhPg5ab2IV_/view"
       },
       "examCaption": {
@@ -20388,7 +20389,7 @@
       ],
       "date": "Siglo XIX",
       "sourceCaption": "Material de 2007. Examen 2.pdf, Bloque I · Opción A.",
-      "quality": "Fuente directa: PDF del examen aportado. Se conserva el material de esa selección, sin completarlo con otra versión ni atribuirlo a Google Docs. La reproducción procede de este PDF; se respeta su orientación y solo se recortan los márgenes vacíos, sin reconstrucción.",
+      "quality": "Redibujo vectorial del mapa de examen de 2007, con su periodización y trazados esquemáticos sobre la base geográfica local. No es un facsímil ni usa la ilustración generada por IA como fuente de datos. Se conservan los recortes de examen para cotejo.",
       "commentary": [
         {
           "title": "a) Lectura del material",
@@ -20440,12 +20441,22 @@
         }
       ],
       "image": {
-        "src": "assets/documentos/pdf-2007-2-1.jpeg",
-        "width": 711,
-        "height": 510,
-        "alt": "Construcción de los ferrocarriles en el siglo XIX. Reproducción del material del examen.",
+        "src": "assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",
+        "width": 1800,
+        "height": 1380,
+        "selectable": true,
+        "openVector": true,
+        "alt": "Mapa vectorial de la construcción de ferrocarriles, con tres periodos entre 1848 y 1868 y las localidades del mapa de examen. Los trazados son esquemáticos.",
+        "reproductionNote": "Redibujo vectorial del mapa de examen, no un facsímil. Conserva su periodización; las líneas no son itinerarios exactos.",
+        "originalSrc": "assets/documentos/pdf-2007-2-1.jpeg",
+        "attribution": {
+          "text": "Elaboración propia a partir del mapa de PAU 2007, examen 2. Geografía: INE / geoBoundaries y Natural Earth.",
+          "url": "https://www.geoboundaries.org/",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
         "sourceUrl": "https://drive.google.com/file/d/1AB2mINqhAsMRg7G58XDM_yIMiuIh7qpV/view",
-        "additionalImages": [
+        "archivedImages": [
           {
             "src": "assets/documentos/2000-2001-examen-1-mapa.png",
             "width": 722,
@@ -21663,7 +21674,22 @@
         "sourceUrl": "https://fflc.ugt.org/la-huelga-del-1917-la-madurez-del-movimiento-obrero",
         "reproductionNote": "Reproducción facilitada por el usuario, con un encuadre aproximado al de la reconstrucción de 2006. El examen original no se ha cotejado.",
         "corpusSrc": "assets/documentos/comite-huelga-1917-examen-2006.jpg",
-        "corpusLabel": "Ver recorte de la reconstrucción de 2006"
+        "corpusLabel": "Ver recorte de la reconstrucción de 2006",
+        "annotations": {
+          "layout": "margins",
+          "note": "Identificaciones de los cuatro dirigentes del comité de huelga, sobre la reproducción de la Fundación Francisco Largo Caballero.",
+          "context": "El comité de la huelga general de agosto de 1917 reunió a estos cuatro dirigentes socialistas y sindicales. Fueron encarcelados y condenados a reclusión perpetua; elegidos diputados en 1918, recibieron una amnistía ese año.",
+          "sources": [
+            {"title": "Fundación Francisco Largo Caballero: la huelga de 1917", "url": "https://fflc.ugt.org/la-huelga-del-1917-la-madurez-del-movimiento-obrero"},
+            {"title": "Retrato identificado de los cuatro miembros en el penal de Cartagena", "url": "https://commons.wikimedia.org/wiki/File:Daniel_Anguiano,_Francisco_Largo_Caballero,_Juli%C3%A1n_Besteiro_y_Andr%C3%A9s_Saborit_(1917)_en_el_Penal_de_Cartagena.png"}
+          ],
+          "people": [
+            {"name": "Francisco Largo Caballero", "role": "Dirigente de la UGT y del PSOE; miembro del comité de huelga de 1917.", "position": "De pie, a la izquierda.", "x": 0.225, "y": 0.177, "side": "left"},
+            {"name": "Daniel Anguiano", "role": "Dirigente socialista y sindicalista ferroviario; miembro del comité de huelga.", "position": "De pie, con gafas, en el centro.", "x": 0.433, "y": 0.19, "side": "left"},
+            {"name": "Julián Besteiro", "role": "Dirigente del PSOE y de la UGT; miembro del comité de huelga.", "position": "Sentado, en primer plano.", "x": 0.646, "y": 0.459, "side": "right"},
+            {"name": "Andrés Saborit", "role": "Dirigente socialista y sindicalista; miembro del comité de huelga.", "position": "De pie, a la derecha.", "x": 0.831, "y": 0.225, "side": "right"}
+          ]
+        }
       },
       "examCaption": {
         "text": "Julián Besteiro, Largo Caballero, Anguiano y Saborit: el comité de huelga del PSOE encarcelado tras los sucesos de agosto de 1917.",
@@ -21843,7 +21869,8 @@
       "title": "Funcionamiento de la monarquía absoluta",
       "type": "grafico",
       "blocks": [
-        4
+        4,
+        5
       ],
       "tags": [
         "Absolutismo",
@@ -21860,7 +21887,7 @@
         },
         {
           "title": "b) Contexto y consecuencias",
-          "text": "Distingue las instituciones y relaciona el esquema con la monarquía borbónica del Antiguo Régimen."
+          "text": "Distingue las instituciones y relaciona el esquema con la monarquía borbónica del Antiguo Régimen. En el bloque 5 sirve de antecedente para Carlos IV, las restauraciones absolutistas de Fernando VII y la defensa del absolutismo por el carlismo; no implica que todas las instituciones del esquema permanecieran sin cambios."
         }
       ],
       "appearances": [
@@ -23349,7 +23376,6 @@
       "tags": ["Guerra Civil", "Robert Capa", "Fotoperiodismo", "Milicianos", "CNT-FAI", "Antibelicismo"],
       "date": "1936",
       "sourceCaption": "Muerte de un miliciano, del fotógrafo Robert Capa, 1936.",
-      "quality": "Fotografía aportada por el usuario a partir de Historia/Arte. La identidad del miliciano y las circunstancias de la toma han sido objeto de debate; no se presenta una identificación como definitiva.",
       "dataSourceUrl": "https://historia-arte.com/obras/muerte-de-un-miliciano",
       "origin": "propio",
       "appearances": [],
@@ -23424,6 +23450,117 @@
           "title": "b) Contexto histórico y consecuencias",
           "text": "Relaciona el documento con la Pragmática Sanción, la sucesión de Isabel II y el conflicto sucesorio que desembocó en las guerras carlistas."
         }
+      ]
+    },
+    {
+      "id": "canovas-sagasta-afectisimo",
+      "title": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio»",
+      "type": "imagen",
+      "blocks": [7],
+      "tags": ["Cánovas del Castillo", "Práxedes Mateo Sagasta", "Turnismo", "Pacto de El Pardo", "Fraude electoral"],
+      "date": "Restauración; fecha de la lámina pendiente de identificación.",
+      "sourceCaption": "Caricatura de Cánovas del Castillo y Sagasta, firmada por J. Alaminos.",
+      "dataSourceUrl": "https://www.congreso.es/cem/restauracion",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "assets/documentos/canovas-sagasta-afectisimo.png",
+        "width": 1089,
+        "height": 613,
+        "alt": "Cánovas, a la izquierda, y Sagasta, a la derecha, se estrechan la mano e inclinan la cabeza. El pie dice «Soy de V. afectísimo, D. Antonio».",
+        "examCaption": {"text": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio». J. Alaminos."},
+        "annotations": {
+          "layout": "margins",
+          "note": "La frase se lee en el pie de la caricatura. Su relación con El Pardo es contextual: la imagen no documenta por sí sola el pacto de 1885.",
+          "context": "«Soy de V. [usted] afectísimo, D. Antonio». La fórmula combina respeto formal con una expresión de afecto. En la viñeta, Sagasta se dirige a Cánovas: la cortesía satiriza el entendimiento entre adversarios dinásticos. Permite explicar la continuidad del turnismo durante la regencia y el llamado Pacto de El Pardo (1885), vinculado a la estabilidad de la monarquía y la Constitución de 1876. La alternancia se sostuvo mediante el encasillado, el caciquismo y el fraude electoral. No es una carta auténtica ni una prueba de amistad personal.",
+          "sources": [{"title": "Congreso de los Diputados: la Restauración", "url": "https://www.congreso.es/cem/restauracion"}],
+          "people": [
+            {"name": "Antonio Cánovas del Castillo", "role": "Líder del Partido Conservador y principal artífice del sistema de la Restauración.", "position": "A la izquierda, inclinado para saludar.", "x": 0.39, "y": 0.225, "side": "left"},
+            {"name": "Práxedes Mateo Sagasta", "role": "Líder del Partido Liberal. La fórmula «Soy de V. afectísimo, D. Antonio» expresa, en la sátira, su cortesía hacia Cánovas y el entendimiento entre los partidos dinásticos.", "position": "A la derecha, estrechando la mano de Cánovas.", "x": 0.577, "y": 0.155, "side": "right"}
+          ]
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica la caricatura y los dos dirigentes. Describe el saludo y explica la ironía de la fórmula de cortesía sin confundir la escena satírica con una fotografía o una carta."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el sistema canovista, la Constitución de 1876, la alternancia de conservadores y liberales y su continuidad durante la regencia. Relaciónalos con El Pardo (1885), el caciquismo y las limitaciones de la representación política."}
+      ]
+    },
+    {
+      "id": "pronunciamiento-riego-1820",
+      "title": "Pronunciamiento de Riego (1820)",
+      "type": "imagen",
+      "blocks": [5],
+      "tags": ["Rafael de Riego", "Trienio Liberal", "Constitución de 1812", "Fernando VII", "Pronunciamientos"],
+      "date": "Hecho representado: 1820; representación posterior.",
+      "sourceCaption": "Representación del pronunciamiento de Riego (1820), firmada por J. Alaminos.",
+      "dataSourceUrl": "https://dbe.rah.es/biografias/4336/rafael-del-riego-y-nunez",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "assets/documentos/pronunciamiento-riego-1820.png",
+        "width": 1304,
+        "height": 945,
+        "alt": "Escena de soldados, oficiales a caballo y civiles ante edificios, en una representación posterior del pronunciamiento de Riego.",
+        "examCaption": {"text": "Pronunciamiento de Riego (1820). Representación posterior, firmada por J. Alaminos."}
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe los militares, los civiles y la escena pública. Distingue la fecha del pronunciamiento de la de esta representación posterior; no es una fotografía de 1820."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el pronunciamiento de Riego en Las Cabezas de San Juan el 1 de enero de 1820, la extensión de la insurrección y la aceptación de la Constitución de 1812 por Fernando VII. Relaciónalo con el Trienio Liberal (1820–1823) y su final tras la intervención francesa."}
+      ]
+    },
+    {
+      "id": "soldadito-espanol-1927",
+      "title": "Soldadito español",
+      "titleEmphasis": ["Soldadito español"],
+      "type": "texto",
+      "textLayout": "verse",
+      "blocks": [9],
+      "tags": ["Jacinto Guerrero", "Primo de Rivera", "Guerra de Marruecos", "Militarismo", "Canciones", "La bola negra"],
+      "date": "1927; versión cinematográfica: 2026.",
+      "sourceCaption": "Fragmento de Soldadito español, con música de Jacinto Guerrero (1927), aportado por el usuario. Versionado en La bola negra (2026).",
+      "dataSourceUrl": "https://bibliotecavirtualmadrid.comunidad.madrid/bvmadrid_publicacion/es/consulta/registro.do?id=493742",
+      "origin": "propio",
+      "appearances": [],
+      "text": [
+        "Soldadito español\nSoldadito valiente\nEl orgullo del sol\nEs besarte la frente\nLa victoria fue tuya\nPorque así lo esperaba\nCuando muerta de pena\nA la virgen rezaba\nTu novia morena",
+        "Soldadito español. Música de Jacinto Guerrero (1927); fragmento aportado por el usuario. Versionado en La bola negra (2026)."
+      ],
+      "attributionParagraphs": 1,
+      "attributionEmphasis": ["Soldadito español", "La bola negra"],
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica la canción como fuente cultural y describe la voz de la novia, el orgullo militar, la victoria y la referencia religiosa. Distingue la letra de 1927 de su reinterpretación cinematográfica en 2026."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona el pasodoble con la cultura patriótica y militar del final de la guerra de Marruecos y de la dictadura de Primo de Rivera. Explica cómo una reinterpretación posterior puede cambiar su tono y significado; no la trates como una canción originada durante el franquismo."}
+      ]
+    },
+    {
+      "id": "proyecto-reparto-portugal-1807",
+      "title": "Proyecto de reparto de Portugal: Tratado de Fontainebleau (1807)",
+      "type": "grafico",
+      "blocks": [5],
+      "tags": ["Tratado de Fontainebleau", "Portugal", "Napoleón", "Manuel Godoy", "Carlos IV", "Lusitania Septentrional"],
+      "date": "27 de octubre de 1807",
+      "sourceCaption": "Proyecto de partición de Portugal según el Tratado de Fontainebleau. Mapa vectorial de Furfur (2021).",
+      "dataSourceUrl": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
+      "origin": "propio",
+      "appearances": [],
+      "image": {
+        "src": "assets/documentos/tratado-fontainebleau-1807.svg",
+        "width": 380,
+        "height": 690,
+        "selectable": true,
+        "openVector": true,
+        "alt": "Tres zonas proyectadas: Lusitania Septentrional en Entre Duero y Miño; las provincias centrales, reservadas hasta la paz; y el Principado de los Algarves, con Alentejo y Algarve, para Godoy.",
+        "examCaption": {"text": "Proyecto de partición de Portugal acordado en Fontainebleau (1807); no llegó a constituirse en los tres Estados previstos."},
+        "attribution": {
+          "text": "Furfur · Wikimedia Commons · original vectorial en español (2021), sin cambios gráficos",
+          "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Identifica un mapa de un proyecto, no de fronteras efectivamente establecidas. El reino de Lusitania Septentrional (Entre Duero y Miño, con Oporto) se destinaba al rey de Etruria, Carlos Luis de Parma. El Principado de los Algarves (Alentejo y Algarve) se reservaba a Manuel Godoy. Beira, Trás-os-Montes y Estremadura quedaban en depósito hasta la paz; no se decretaba aquí su anexión definitiva a Francia ni se fija en esta ficha un porcentaje territorial no documentado."},
+        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el bloqueo continental, la alianza luso-británica y el paso de tropas francesas por España. Portugal sí fue invadido en 1807, pero el reparto no se consolidó. Relaciónalo con la crisis de Carlos IV y Godoy, el motín de Aranjuez (marzo de 1808) y el inicio de la guerra de la Independencia en mayo de 1808, prolongada hasta 1814."}
       ]
     }
   ],

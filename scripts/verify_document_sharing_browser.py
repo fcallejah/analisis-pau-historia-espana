@@ -27,8 +27,7 @@ def verify_document_sharing():
         document_id = card.get_attribute("data-id")
         title = card.locator("h3").inner_text()
         expected_url = page.evaluate("""identity => {
-            const url = new URL('documentos.html', location.href);
-            url.hash = `documento=${encodeURIComponent(identity)}`;
+            const url = new URL(`compartir/${encodeURIComponent(identity)}.html`, location.href);
             return url.href;
         }""", document_id)
         card_share = card.locator(".document-card-share")

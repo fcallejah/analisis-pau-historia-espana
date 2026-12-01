@@ -85,6 +85,7 @@
 .exam-source-text .exam-text-heading.is-centered{text-align:center}
 .exam-source-text.exam-verse-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .exam-source-text.exam-verse-pair p{text-align:center;text-align-last:center}
+.exam-source-text.exam-verse p:not(.exam-text-attribution){text-align:center;text-align-last:center}
 @container (min-width:330px){.exam-source-text.exam-verse-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .exam-image-container{display:flex;justify-content:center;align-items:flex-start;width:100%;margin:10px 0 4px}
 .exam-image-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px;margin:10px 0 4px}

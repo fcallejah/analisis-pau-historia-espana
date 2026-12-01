@@ -455,6 +455,35 @@ def verify_print_image_sizing(browser, pdf=False):
     page.close()
 
 
+def verify_new_study_materials(browser):
+    page = browser.new_page(viewport={"width": 1365, "height": 900}, service_workers="block")
+    page.goto(URL, wait_until="domcontentloaded")
+    page.wait_for_function("() => !document.querySelector('#exam-generate').disabled")
+    page.locator("#exam-generate").click()
+    saved = page.evaluate("JSON.parse(localStorage.getItem('pau-he-generated-exam-v1'))")
+    saved["routes"][0]["documentIds"] = ["miembros-cortes-cadiz", "mapa-ferrocarriles-siglo-xix"]
+    saved["routes"][1]["documentIds"] = ["soldadito-espanol-1927", "comite-huelga-1917-encarcelado"]
+    page.evaluate("saved => localStorage.setItem('pau-he-generated-exam-v1', JSON.stringify(saved))", saved)
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("() => !document.querySelector('#exam-generate').disabled")
+    for identity in saved["routes"][0]["documentIds"]:
+        images = page.locator(f'[data-document-id="{identity}"] .exam-source-image')
+        assert images.count() == 1
+        images.evaluate("image => image.decode()")
+    assert page.locator('[data-document-id="mapa-ferrocarriles-siglo-xix"] img').get_attribute("src").endswith("-vector.svg")
+    verse = page.locator('[data-document-id="soldadito-espanol-1927"] .exam-verse')
+    assert "Tu novia morena" in verse.inner_text()
+    for media in ("screen", "print"):
+        page.emulate_media(media=media)
+        assert verse.locator("p").first.evaluate(
+            "node => getComputedStyle(node).whiteSpace === 'pre-line' && getComputedStyle(node).textAlign === 'center'"
+        )
+        assert verse.locator(".exam-text-attribution").evaluate(
+            "node => getComputedStyle(node).textAlign === 'right'"
+        )
+    page.close()
+
+
 def verify_paired_sources(browser, pdf=False):
     page = browser.new_page(viewport={"width": 1365, "height": 900}, service_workers="block")
     page.goto(URL, wait_until="domcontentloaded")
@@ -859,11 +888,13 @@ with sync_playwright() as playwright:
     page.emulate_media(media="screen")
     verify_print_image_sizing(browser, pdf=True)
     verify_paired_sources(browser, pdf=True)
+    verify_new_study_materials(browser)
     verify_mobile_document_scroll(browser, touch_protocol=True)
     browser.close()
     browser = playwright.webkit.launch()
     verify_print_image_sizing(browser)
     verify_paired_sources(browser)
+    verify_new_study_materials(browser)
     verify_mobile_document_scroll(browser)
     browser.close()
 

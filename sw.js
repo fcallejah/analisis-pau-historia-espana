@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v624";
+const CACHE = "pau-he-v626";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -19,6 +19,7 @@ const CORE = [
   "./apuntes.css", "./apuntes.js", "./imagenes-apuntes.js",
   "./anotaciones.js", "./videos-apuntes.js",
   "./mis-preguntas.html", "./mis-preguntas.js",
+  "./mis-guardados.js",
   "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./data/documentos.json", "./data/documentos-propios.json",
   "./assets/documentos/2000-2001-examen-2-a-chart.png",
   "./assets/documentos/2000-2001-examen-2-b-cartoon.png",
@@ -43,6 +44,12 @@ const CORE = [
   "./assets/documentos/rafael-riego.jpg",
   "./assets/documentos/fusilamiento-torrijos-gisbert.jpg",
   "./assets/documentos/fernando-vii-isabel-ii-montaje.png",
+  "./assets/documentos/maximo-democrata-aportada.png",
+  "./assets/documentos/pucherazo-aportada.png",
+  "./assets/documentos/canovas-sagasta-afectisimo.png",
+  "./assets/documentos/pronunciamiento-riego-1820.png",
+  "./assets/documentos/tratado-fontainebleau-1807.svg",
+  "./assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",
   "./assets/documentos/goya-tres-de-mayo.png", "./assets/documentos/portada-constitucion-1812.png",
   "./assets/documentos/miembros-cortes-cadiz.png",
   "./assets/documentos/alfonso-xiii-directorio-militar-spaarnestad.jpg",

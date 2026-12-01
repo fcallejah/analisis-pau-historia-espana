@@ -355,7 +355,7 @@ class DocumentCorpusTests(unittest.TestCase):
                 if record["id"] == "goya-tres-de-mayo":
                     original[-1]["image"] = {
                         key: value for key, value in original[-1]["image"].items()
-                        if key != "additionalImages"
+                        if key not in ("additionalImages", "archivedImages")
                     }
             imported.extend(a for a in record["appearances"] if 2002 <= a["year"] <= 2007)
         digest = hashlib.sha256(json.dumps(
@@ -1233,7 +1233,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertNotIn("(…)", speech_text)
         self.assertEqual(records["elecciones-generales-1982-congreso-senado"]["table"]["rows"][0][1], 202)
         image = "assets/documentos/2000-2001-examen-1-mapa.png"
-        sample_image = next(image_data for image_data in records["mapa-ferrocarriles-siglo-xix"]["image"]["additionalImages"]
+        sample_image = next(image_data for image_data in records["mapa-ferrocarriles-siglo-xix"]["image"]["archivedImages"]
                             if image_data["src"] == image)
         self.assertEqual(image_dimensions(ROOT / image), (sample_image["width"], sample_image["height"]))
         election = records["elecciones-generales-1982-congreso-senado"]
@@ -1333,7 +1333,8 @@ class DocumentCorpusTests(unittest.TestCase):
                                  hashlib.sha256((ROOT / appearance["sourceUrl"]).read_bytes()).hexdigest())
                 if number > 1 and ordinal % 2 == 0:
                     images = [record.get("image"), record.get("tableImage"),
-                              *record.get("image", {}).get("additionalImages", [])]
+                              *record.get("image", {}).get("additionalImages", []),
+                              *record.get("image", {}).get("archivedImages", [])]
                     image = next(image for image in images if image
                                  and image.get("sourceUrl") == appearance["sourceUrl"] + f"#page={appearance['officialPage']}")
                     self.assertEqual(image_dimensions(ROOT / image["src"]), (image["width"], image["height"]))
@@ -1428,7 +1429,8 @@ class DocumentCorpusTests(unittest.TestCase):
                 self.assertTrue(document["blocks"])
                 self.assertTrue(all(isinstance(block, int) and 4 <= block <= 12 for block in document["blocks"]))
                 self.assertTrue(document["tags"])
-                self.assertTrue(document["quality"])
+                if document.get("origin") != "propio" or "quality" in document:
+                    self.assertTrue(document["quality"])
                 self.assertTrue(document["appearances"] or document.get("origin") == "propio")
                 if document.get("origin") == "propio":
                     self.assertEqual(document["appearances"], [])
@@ -2487,8 +2489,8 @@ class DocumentCorpusTests(unittest.TestCase):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         record = next(d for d in data["documents"] if d["id"] == "caricatura-turno-partidos")
         image = record["image"]
-        self.assertEqual(image_dimensions(ROOT / image["src"]), (1084, 1600))
-        self.assertEqual((image["width"], image["height"]), (1084, 1600))
+        self.assertEqual(image_dimensions(ROOT / image["src"]), (919, 1352))
+        self.assertEqual((image["width"], image["height"]), (919, 1352))
         self.assertNotIn("sourceUrl", image)
         self.assertEqual(hashlib.sha256((ROOT / image["originalSrc"]).read_bytes()).hexdigest(),
                          "99def11809b3680822e9a9c9781e8c6f53ca21ebe17431b30acd735557d8c9a6")

@@ -67,6 +67,7 @@
 @media(max-width:430px){
   .site-header-with-exam{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand tools toggle" "brand tools contact" "brand exam exam";row-gap:5px}
   .site-header-with-exam .header-tools{display:grid;grid-template-columns:auto 30px;grid-template-rows:30px 30px;gap:5px}
+  .site-header-with-exam .header-tools>.saved-nav{grid-row:1 / 3;align-self:center}
   .site-header-with-exam .saved-nav-stack{grid-row:1 / 3;grid-template-rows:30px 30px;gap:5px}
   .site-header-with-exam .saved-nav-stack .saved-nav{display:flex;align-items:center;justify-content:center}
 }

@@ -139,7 +139,9 @@
     }
     for (const item of items) {
       const article = document.createElement("article");
-      article.className = "saved-question";
+      article.className = "saved-question document-card";
+      const body = document.createElement("div");
+      body.className = "document-card-body";
       const meta = document.createElement("small");
       if (item.source === "Elaboración propia · puede caer") {
         const pill = document.createElement("span");
@@ -153,9 +155,10 @@
       const prompt = document.createElement("p");
       prompt.textContent = spelling(item.prompt);
       const answer = answerFor(item);
-      article.append(meta, prompt, window.pauPractice.render(answer ? spelling(answer) : answer));
+      body.append(meta, prompt, window.pauPractice.render(answer ? spelling(answer) : answer));
+      article.append(body);
       host.append(article);
-      attach(article, item);
+      attach(body, item);
     }
     refresh();
     if (oldIndex >= 0) {

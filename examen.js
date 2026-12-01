@@ -128,7 +128,7 @@
     return [...ids].map((id) => records.get(id)).filter((record) => {
       if (!record) return false;
       if (record.type === "texto") return examSourceParagraphs(record).length > 0;
-      return record.type === "imagen" && Boolean(record.image?.src);
+      return ["imagen", "grafico"].includes(record.type) && Boolean(record.image?.src);
     });
   }
 
@@ -144,7 +144,7 @@
   }
 
   function examSourceParagraphs(record) {
-    if (!Array.isArray(record.text) || !record.appearances?.length) return [];
+    if (!Array.isArray(record.text) || (!record.appearances?.length && record.origin !== "propio")) return [];
     return record.text.flatMap((text, index) =>
       typeof text === "string" && text.trim() ? [{ text, index }] : []);
   }
@@ -198,6 +198,7 @@
     if (record.type === "texto") {
       const text = make("div", "exam-source-text");
       if (record.textLayout === "verse-pair") text.classList.add("exam-verse-pair");
+      if (record.textLayout === "verse") text.classList.add("exam-verse");
       const attributionStart = record.text.length - (record.attributionParagraphs || 0);
       examSourceParagraphs(record).forEach(({ text: paragraph, index: paragraphIndex }) => {
         const attribution = paragraphIndex >= attributionStart;

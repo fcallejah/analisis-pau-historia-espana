@@ -18,6 +18,30 @@ Al imprimir, si ambos documentos son imágenes individuales, se limita la altura
 
 La guía «¿Cómo hacer un comentario histórico de 10?» está enlazada desde el banco, «Mis documentos», las claves de cada ficha y «Datos adicionales». La fotografía de Capa «Muerte de un miliciano» se incorpora como material de práctica sin apariciones de examen; al revelar personajes, «???» explica la incertidumbre de su identificación.
 
+La guía se destaca como botón en el banco, «Mis documentos» y las claves de cada ficha. Los accesos a las orientaciones 2026–27 abren la copia de Drive facilitada por el usuario, incluido el almacén.
+
+«Deberes para casa», en `documentos.html#deberes`, propone inicialmente el texto de la Constitución de 1812. Desde cada ficha se pueden añadir más documentos, marcarlos como hechos y quitarlos. La selección se guarda en `pau-he.documents.homework.v1` solo en ese navegador; no se envía al profesor ni se sincroniza entre dispositivos. Los fallos de lectura o escritura se notifican sin sobrescribir datos inválidos.
+
+El comité de huelga de 1917 añade «Revelar personajes». Se sustituyen las reproducciones de la viñeta de Máximo y del pucherazo por los adjuntos autorizados; los recortes anteriores de examen se conservan. Se añaden como práctica, sin sumar apariciones, la caricatura de Cánovas y Sagasta, el pronunciamiento de Riego, el fragmento aportado de *Soldadito español* y el mapa vectorial del proyecto de reparto de Portugal. La caricatura no se presenta como una carta auténtica ni como prueba documental del Pacto de El Pardo. El mapa de Furfur se conserva bajo CC BY-SA 4.0, con las dimensiones declaradas normalizadas, sin cambios gráficos; las claves distinguen el proyecto de reparto de la invasión efectiva y no afirman una anexión definitiva de la zona central.
+
+El esquema de monarquía absoluta aparece en los filtros de los bloques 4 y 5 y en los subbloques de Carlos IV y Fernando VII como antecedente. No se duplica su aparición en los totales generales. Las fichas de Goya y de los miembros de las Cortes muestran una sola reproducción —la mayor y el gráfico en color, respectivamente—; los escaneos anteriores se conservan en `image.archivedImages`, sin mostrarse como pareja.
+
+El mapa ferroviario se redibuja con `python3 scripts/vectorizar-mapa-ferrocarriles.py`: usa el mapa del examen de 2007 y la base cartográfica local, no la imagen de IA como fuente de datos. Conserva la periodización del documento y avisa de que las líneas son esquemáticas. Se mantienen los recortes de examen para cotejo.
+
+El simulacro admite los gráficos que tienen una imagen —incluidos los mapas vectoriales— y los textos de práctica identificados como elaboración propia, sin exigirles una aparición previa. No inventa frecuencias ni convierte las tablas sin imagen en documentos imprimibles.
+
+El almacén reserva los cursos 1993–94 a 1998–99 para los exámenes LOGSE pendientes de localizar. No inventa convocatorias, PDF ni apariciones; para los cursos anteriores al distrito único conserva la advertencia sobre la unificación de las pruebas.
+
+### Enlaces con miniatura por documento
+
+«Compartir» copia una página estática `compartir/<id>.html`, con metadatos Open Graph y una miniatura JPEG de la imagen, gráfico, tabla o texto del banco. Al abrirla, lleva a la ficha habitual. Las variantes de texto apuntan a su ficha agrupada. Los antiguos enlaces `documentos.html#documento=...` siguen funcionando, pero su fragmento no llega al servidor ni a los rastreadores: no pueden ofrecer miniaturas distintas por sí solos. WhatsApp puede conservar su propia caché de previsualizaciones.
+
+Después de cambiar materiales, ejecutar `python3 scripts/generar-enlaces-documentos.py` con Pillow y Playwright/Chromium instalados; `--check` verifica las páginas y dimensiones de miniaturas sin regenerar. Los gráficos SVG se rasterizan localmente. Las páginas y miniaturas se publican junto al sitio; no se precargan todas en el service worker.
+
+### Datos del INE
+
+El [MCP de es-ine](https://github.com/es-ine/mcp) consulta la API pública del INE sin credenciales y conserva las referencias de las tablas; su documentación advierte de que está en desarrollo y de que el endpoint alojado aún no está disponible. No se ha instalado ni conectado a la web. Para esta web estática se recomienda importar series concretas, conservar tabla, filtros, periodo y fecha de extracción, revisarlas y publicar una instantánea reproducible. Una fuente oficial no elimina errores de selección o interpretación: el censo electoral y los resultados de candidaturas deben contrastarse con sus fuentes competentes (INE/OCE y Ministerio del Interior/JEC, respectivamente), sin sustituir automáticamente las series históricas ya documentadas.
+
 Los cuatro textos de Mendizábal, el gráfico de desamortizaciones y el mapa de Madoz se clasifican en el bloque 8, dedicado a las transformaciones económicas del siglo XIX, no en el bloque 6.
 
 “Mis preguntas cortas” comparte con “Mis documentos” la cabecera, el panel de filtros, la búsqueda y las tarjetas. Ambos títulos llevan letras negras: “preguntas cortas” con marcado verde lima y “documentos” con marcado naranja–morado, usando los colores del carrusel. El margen conserva los extremos de la cursiva. Los tres filtros del banco y de la colección de documentos incorporan iconos de texto justificado, fotografía y gráfico ascendente. Se mantiene la separación de las dos colecciones y de sus marcas.
@@ -114,9 +138,11 @@ En 25 fichas se han unido renglones continuados sin cambiar sus palabras, manten
 
 Las comillas exteriores de los fragmentos se omiten en la presentación del lector y de la vista previa, sin eliminarlas de las transcripciones originales ni de las citas interiores.
 
-“Mis documentos” (`mis-documentos.html`) reúne las fichas marcadas con estrella o birrete en este navegador. Sus filtros “Todos”, “Favoritos” y “Pendientes de repaso” incluyen contadores y no duplican las fichas con ambas marcas. Comparte las marcas con el banco, pero mantiene su búsqueda, filtros y posición por separado. El acceso aparece debajo de “Mis preguntas cortas”, apilado en el mismo espacio de la cabecera para no añadir otra columna ni renglón en móvil. Ambas páginas de documentos muestran los iconos de estrella y birrete en sus filtros.
+«Mis guardados» (`mis-documentos.html`) reúne documentos y preguntas cortas marcados con estrella o birrete, con vistas «Todos», «Documentos» y «Preguntas cortas». Se conservan las colecciones existentes y sus filtros independientes; el antiguo enlace `mis-preguntas.html` abre la vista de preguntas. Las marcas permanecen solo en el navegador.
 
-En la portada móvil, «Generar examen» ocupa una fila bajo los accesos personales y los controles; la marca queda a su izquierda y se adapta al ancho disponible. En pantallas muy estrechas, los iconos se distribuyen en dos filas para darle más espacio. «Generar examen» destaca en verde lima y los accesos personales usan tonos neutros, también en modo oscuro. El icono de X tiene el mismo tamaño que el de cambio de tema.
+El banco y la colección permiten activar «Más frecuentes primero» y «Más recientes primero» por separado o juntos. El año es el de la última aparición en examen; si se activan ambos, prima el número de apariciones y el año desempata. Los materiales sin apariciones quedan al final.
+
+En la portada móvil, «Generar examen» ocupa una fila bajo el acceso personal y los controles; la marca queda a su izquierda y se adapta al ancho disponible. En pantallas muy estrechas, los iconos se distribuyen en dos filas para darle más espacio. «Generar examen» destaca en verde lima. El icono de X tiene el mismo tamaño que el de cambio de tema.
 
 Los separadores de bloque usan un título centrado en una caja no interactiva y un enlace “Ver apuntes” con aspecto de botón verde lima e icono de hoja, inmediatamente a la derecha del título, también en móvil. Este acceso aparece en todos los filtros de tipo y conserva la navegación al bloque correspondiente. Los títulos y el selector comparten el formato “Bloque 7 · La Restauración (1874–1902)”, con los años entre paréntesis.
 
