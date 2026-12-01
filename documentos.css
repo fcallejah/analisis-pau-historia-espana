@@ -23,8 +23,8 @@
 .documents-lead{max-width:720px;color:var(--muted);font-size:16px}
 .documents-links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13px;margin:18px 0 28px}
 .documents-links{align-items:center}
-.commentary-guide-button,.documents-links a[href*="14RSU5bD"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;max-width:100%;padding:12px 18px;border:1px solid #7350a3;border-radius:12px;background:#eee3ff;color:#45216e;font:700 14px/1.45 "DM Sans",Arial,sans-serif;text-decoration:none;text-align:center}
-.commentary-guide-button:hover,.documents-links a[href*="14RSU5bD"]:hover{background:#e2d0fc}
+.commentary-guide-button,.documents-links a[href="guia-comentario.html"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;max-width:100%;padding:12px 18px;border:1px solid #7350a3;border-radius:12px;background:#eee3ff;color:#45216e;font:700 14px/1.45 "DM Sans",Arial,sans-serif;text-decoration:none;text-align:center}
+.commentary-guide-button:hover,.documents-links a[href="guia-comentario.html"]:hover{background:#e2d0fc}
 .commentary-guide-button:focus-visible,#homework-list button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .document-homework{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:24px 0}
 .document-homework h2{margin-top:0}

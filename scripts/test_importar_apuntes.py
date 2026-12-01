@@ -279,6 +279,14 @@ class PageShellTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Ha cambiado"):
                 importer.describe_block_five_images(fixture, {"bloque-5-01.png": b"changed"})
 
+    def test_block_five_high_resolution_survives_reimport(self):
+        image = b"original"
+        fixture = '<p><span class="doc-image" role="figure"><img src="imagenes/bloque-5-12.png" alt=""></span></p>'
+        with patch.object(importer, "BLOCK_FIVE_IMAGES", ((hashlib.sha256(image).hexdigest(), "Pintura."),)):
+            result = importer.describe_block_five_images(fixture, {"bloque-5-12.png": image})
+        self.assertIn('src="imagenes/bloque-5-12.png"', result)
+        self.assertIn('srcset="../assets/documentos/mariana-pineda-vera-calvo.jpg"', result)
+
     def test_block_five_contains_every_reviewed_image_and_note(self):
         page = (importer.ROOT / "apuntes/bloque-5.html").read_text()
         names = re.findall(r'<img src="imagenes/(bloque-5-[^"]+)" alt="([^"]+)"', page)
@@ -286,6 +294,10 @@ class PageShellTests(unittest.TestCase):
         for (name, alt), (expected, description) in zip(names, importer.BLOCK_FIVE_IMAGES):
             self.assertEqual(hashlib.sha256((importer.ROOT / "apuntes/imagenes" / name).read_bytes()).hexdigest(), expected)
             self.assertEqual(alt, description)
+        for name, high_resolution in importer.BLOCK_FIVE_HIGH_RESOLUTION.items():
+            image = re.search(rf'<img src="imagenes/{re.escape(name)}"[^>]+>', page).group()
+            self.assertIn(f'srcset="{high_resolution}"', image)
+            self.assertTrue((importer.ROOT / "apuntes" / high_resolution).is_file())
         self.assertEqual(len(re.findall(r'id="ftnt_ref\d+"', page)), 18)
         self.assertIn('Documentos extra (textos, imágenes y gráficos) del bloque 5', page)
 

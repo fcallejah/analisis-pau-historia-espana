@@ -69,7 +69,8 @@
           "manifiesto-persas-portada-apuntes",
           "independencias-americanas-mapa-apuntes",
           "mariana-pineda-en-capilla",
-          "sucesion-fernando-vii-montaje-apuntes"
+          "sucesion-fernando-vii-montaje-apuntes",
+          "misa-campana-ejercito-norte-ferrer-dalmau"
         ]
       },
       {
@@ -23180,16 +23181,23 @@
       "tags": ["Mariana Pineda", "Liberalismo", "Fernando VII", "Represión"],
       "date": "Hecho representado: 1831; pintura del siglo XIX.",
       "sourceCaption": "Mariana Pineda en capilla, de Juan Antonio Vera Calvo, incluida en los apuntes del bloque 5.",
-      "quality": "La pintura es una representación posterior del acontecimiento, no una fotografía de los hechos.",
+      "quality": "La pintura es una representación posterior del acontecimiento, no una fotografía de los hechos. Reproducción de Wikimedia Commons; obra en dominio público.",
       "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
       "origin": "propio",
       "appearances": [],
       "image": {
-        "src": "apuntes/imagenes/bloque-5-12.png",
-        "width": 960,
-        "height": 715,
+        "src": "assets/documentos/mariana-pineda-vera-calvo.jpg",
+        "width": 2362,
+        "height": 1758,
         "alt": "Mariana Pineda en capilla, pintura de Juan Antonio Vera Calvo.",
-        "examCaption": {"text": "Juan Antonio Vera Calvo, Mariana Pineda en capilla.", "emphasis": ["Mariana Pineda en capilla"]}
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariana_Pineda_en_capilla_1862_Juan_Antonio_Vera_Calvo.jpg",
+        "examCaption": {"text": "Juan Antonio Vera Calvo, Mariana Pineda en capilla.", "emphasis": ["Mariana Pineda en capilla"]},
+        "attribution": {
+          "text": "Juan Antonio Vera Calvo · Congreso de los Diputados · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Mariana_Pineda_en_capilla_1862_Juan_Antonio_Vera_Calvo.jpg",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
       },
       "commentary": [
         {"title": "a) Análisis del documento", "text": "Describe la escena e identifica a Mariana Pineda. Distingue el hecho representado de la interpretación del pintor."},
@@ -23225,11 +23233,11 @@
       "title": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau",
       "titleEmphasis": ["Misa de campaña del Ejército del Norte"],
       "type": "imagen",
-      "blocks": [6],
+      "blocks": [5, 6],
       "tags": ["Primera guerra carlista", "Carlismo", "Augusto Ferrer-Dalmau", "Isabel II"],
       "date": "Primera guerra carlista: 1833–1840; pintura contemporánea.",
       "sourceCaption": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau, incluida en los apuntes del bloque 5.",
-      "quality": "Es una pintura contemporánea que recrea el conflicto, no una imagen realizada durante la guerra.",
+      "quality": "Es una pintura contemporánea que recrea el conflicto, no una imagen realizada durante la guerra. Se incluye también en el bloque 5 por su relación con la crisis sucesoria que precedió a la guerra.",
       "dataSourceUrl": "https://docs.google.com/document/d/1t0EUhAxR1nSi07E8uoPm_DrxW7EqnziCR4dNfcjpdJ8/edit",
       "origin": "propio",
       "appearances": [],

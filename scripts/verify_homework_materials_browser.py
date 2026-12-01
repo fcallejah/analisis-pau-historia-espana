@@ -98,6 +98,14 @@ def verify():
         card_pills = page.locator('.document-card[data-id="miembros-cortes-cadiz"] .document-exams .exam-pill').all_inner_texts()
         assert card_pills == pills
 
+        identity = "misa-campana-ejercito-norte-ferrer-dalmau"
+        for block, unit in (("5", "ii-3"), ("6", "ii-4")):
+            page.locator("#document-block").select_option(block)
+            page.locator("#document-unit").select_option(unit)
+            assert page.locator(f'.document-card[data-id="{identity}"]').count() == 1
+        page.locator("#document-block").select_option("")
+        assert page.locator(f'.document-card[data-id="{identity}"]').count() == 1
+
         for width in (320, 375, 1440):
             page.set_viewport_size({"width": width, "height": 900})
             ready(page)

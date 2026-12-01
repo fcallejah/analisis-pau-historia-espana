@@ -443,6 +443,12 @@ BLOCK_FIVE_IMAGES = (
     ("4dbc59b3091e9e61723bf2da6e0e7425dd97d51ab03b0677709674774514e551", "Fernando VII e Isabel II."),
 )
 
+BLOCK_FIVE_HIGH_RESOLUTION = {
+    "bloque-5-12.png": "../assets/documentos/mariana-pineda-vera-calvo.jpg",
+    "bloque-5-16.png": "../assets/documentos/carlos-iv-goya-rojo.jpg",
+    "bloque-5-22.png": "../assets/documentos/fusilamiento-torrijos-gisbert.jpg",
+}
+
 
 def describe_block_five_images(content, images):
     parser = Fragment()
@@ -458,6 +464,8 @@ def describe_block_five_images(content, images):
         if dict(image.attrs).get("src") != f"imagenes/{name}":
             raise ValueError(f"Orden inesperado de la imagen {name}")
         image.attrs = [(key, description if key == "alt" else value) for key, value in image.attrs]
+        if name in BLOCK_FIVE_HIGH_RESOLUTION:
+            image.attrs.append(("srcset", BLOCK_FIVE_HIGH_RESOLUTION[name]))
         figure.attrs.append(("aria-label", description))
         if index < 14 and not any(node.has_class("doc-image-caption") for node in figure.children if isinstance(node, Element)):
             caption = Element("span", [("class", "doc-image-caption")], figure)

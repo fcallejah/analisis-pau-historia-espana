@@ -1583,7 +1583,7 @@ class DocumentCorpusTests(unittest.TestCase):
             "independencias-americanas-mapa-apuntes": ("10.png", ["ii-3"], [5]),
             "mariana-pineda-en-capilla": ("12.png", ["ii-3"], [5]),
             "sucesion-fernando-vii-montaje-apuntes": ("13.png", ["ii-3", "ii-4"], [5, 6]),
-            "misa-campana-ejercito-norte-ferrer-dalmau": ("14.png", ["ii-4"], [6]),
+            "misa-campana-ejercito-norte-ferrer-dalmau": ("14.png", ["ii-3", "ii-4"], [5, 6]),
         }
         for document_id, (suffix, unit_ids, blocks) in expected.items():
             with self.subTest(document=document_id):
@@ -1593,7 +1593,10 @@ class DocumentCorpusTests(unittest.TestCase):
                 self.assertEqual(record["blocks"], blocks)
                 self.assertTrue(all(document_id in units[unit]["documentIds"] for unit in unit_ids))
                 image = record["image"]
-                self.assertEqual(image["src"], f"apuntes/imagenes/bloque-5-{suffix}")
+                expected_src = ("assets/documentos/mariana-pineda-vera-calvo.jpg"
+                                if document_id == "mariana-pineda-en-capilla"
+                                else f"apuntes/imagenes/bloque-5-{suffix}")
+                self.assertEqual(image["src"], expected_src)
                 self.assertEqual(image_dimensions(ROOT / image["src"]), (image["width"], image["height"]))
                 self.assertTrue(image["alt"])
                 self.assertTrue(record["dataSourceUrl"])

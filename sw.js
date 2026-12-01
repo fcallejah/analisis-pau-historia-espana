@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v647";
+const CACHE = "pau-he-v648";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -20,7 +20,7 @@ const CORE = [
   "./anotaciones.js", "./videos-apuntes.js",
   "./mis-preguntas.html", "./mis-preguntas.js",
   "./mis-guardados.js",
-  "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./data/documentos.json", "./data/documentos-propios.json",
+  "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./guia-comentario.html", "./guia-comentario.css", "./data/documentos.json", "./data/documentos-propios.json",
   "./assets/documentos/2000-2001-examen-2-a-chart.png",
   "./assets/documentos/2000-2001-examen-2-b-cartoon.png",
   "./assets/documentos/2000-2001-examen-3-a-chart.png",
@@ -43,6 +43,7 @@ const CORE = [
   "./assets/documentos/pepe-botella.jpg",
   "./assets/documentos/rafael-riego.jpg",
   "./assets/documentos/fusilamiento-torrijos-gisbert.jpg",
+  "./assets/documentos/mariana-pineda-vera-calvo.jpg",
   "./assets/documentos/fernando-vii-isabel-ii-montaje.png",
   "./apuntes/imagenes/bloque-5-02.jpg",
   "./apuntes/imagenes/bloque-5-03.png",
