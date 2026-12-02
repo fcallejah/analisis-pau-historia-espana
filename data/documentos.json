@@ -23067,6 +23067,14 @@
         "src": "apuntes/imagenes/bloque-5-02.jpg",
         "width": 1820,
         "height": 2048,
+        "crop": {
+          "width": 1470,
+          "height": 1420,
+          "imageWidth": 1820,
+          "imageHeight": 2048,
+          "left": -150,
+          "top": -310
+        },
         "alt": "Composición con retratos de Manuel Godoy y Napoleón Bonaparte.",
         "examCaption": {"text": "Manuel Godoy y Napoleón Bonaparte: composición de los apuntes."}
       },

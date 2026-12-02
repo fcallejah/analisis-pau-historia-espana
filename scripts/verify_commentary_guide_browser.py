@@ -25,7 +25,7 @@ def verify():
             context = page.locator(".guide-card-context").inner_text()
             for topic in ("Causas y antecedentes", "Desarrollo", "Consecuencias", "Conclusión y valoración"):
                 assert topic in context, topic
-            assert "no es una regla oficial" in page.locator(".guide-advice").inner_text()
+            assert "no una regla oficial" in page.locator(".guide-advice").inner_text()
             assert page.locator("#ejemplos details").count() == 2
             for example in page.locator("#ejemplos details").all():
                 example.locator("summary").focus()
@@ -52,7 +52,40 @@ def verify():
             image.evaluate("element => element.decode()")
             assert image.evaluate("element => element.naturalWidth") == 1280
             assert "no es un cuadro de época" in page.locator("figcaption").inner_text()
-            assert page.locator('a[href*="14RSU5bDSW92hiC7dcSY3bzjNSya7K6D1Dke3hWOkqJs"]').count() == 1
+            assert page.get_by_role("button", name="Guardar como PDF").count() == 2
+            page.evaluate("window.print = () => { window.guidePrintCalled = true; }")
+            for button in page.get_by_role("button", name="Guardar como PDF").all():
+                button.click()
+                assert page.evaluate("window.guidePrintCalled")
+                page.evaluate("window.guidePrintCalled = false")
+            examples = page.locator("#ejemplos details")
+            examples.nth(1).evaluate("element => element.open = false")
+            page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+            assert examples.nth(0).evaluate("element => element.open")
+            assert examples.nth(1).evaluate("element => element.open")
+            page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            assert examples.nth(0).evaluate("element => element.open")
+            assert not examples.nth(1).evaluate("element => element.open")
+            assert page.locator(".guide-separate").evaluate("""element => {
+                const text = element.querySelector("div").getBoundingClientRect();
+                const button = element.querySelector(".guide-print").getBoundingClientRect();
+                const box = element.getBoundingClientRect();
+                return innerWidth <= 700
+                    ? button.top >= text.bottom && Math.abs((button.left + button.right) - (box.left + box.right)) < 5
+                    : button.left >= text.right && Math.abs((button.top + button.bottom) - (text.top + text.bottom)) < 2;
+            }""")
+            for link in page.locator(".guide-image-link").all():
+                link.click()
+                dialog = page.locator(".guide-image-dialog")
+                assert dialog.evaluate("element => element.open")
+                assert dialog.locator("h2").inner_text() == link.get_attribute("data-title")
+                assert dialog.locator("img").evaluate("element => element.decode().then(() => element.naturalWidth > 0)")
+                assert dialog.locator(".guide-image-document").get_attribute("href").endswith(
+                    "#documento=" + link.get_attribute("data-document")
+                )
+                page.keyboard.press("Escape")
+                assert not dialog.evaluate("element => element.open")
+                assert link.evaluate("element => document.activeElement === element")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator("#theme-toggle").click()
             page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
@@ -67,7 +100,7 @@ def verify():
         for path in ("index.html", "documentos.html", "mis-documentos.html"):
             page.goto(f"{BASE}/{path}")
             link = page.locator('a[href="guia-comentario.html"]')
-            assert link.count() == 1 and link.get_attribute("href") == "guia-comentario.html"
+            assert link.count() == (2 if path == "index.html" else 1)
         page.goto(f"{BASE}/documentos.html#documento=manifiesto-persas-1814")
         page.wait_for_selector("#document-dialog[open]")
         link = page.locator("#document-dialog .commentary-guide-button")

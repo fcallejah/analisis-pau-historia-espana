@@ -1978,7 +1978,8 @@ def run():
         assert reset_button.evaluate("(button) => getComputedStyle(button).backgroundColor") == "rgb(251, 228, 225)"
         reset_button.hover()
         assert reset_button.evaluate("(button) => getComputedStyle(button).backgroundColor") == "rgb(217, 83, 74)"
-        assert page.locator(".document-results-bar #document-reset").count() == 1
+        assert page.locator(".document-search-control #document-reset").count() == 1
+        assert page.locator(".document-results-bar #document-reset").count() == 0
         assert topic_toggle.evaluate("(button) => button.parentElement.id === 'document-topics'")
         assert topic_toggle.evaluate("(button) => button === button.parentElement.lastElementChild")
         assert page.locator("#document-topics button.document-topic-bubble:visible").count() >= 8

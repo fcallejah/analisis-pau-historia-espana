@@ -52,8 +52,12 @@
 }
 @media(max-width:620px){
   .site-header{min-height:63px;padding-top:10px;padding-bottom:10px}
-  .site-header-with-exam{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand tools toggle contact" "brand exam exam exam";row-gap:6px}
-  .site-header-with-exam .exam-generator-nav{text-align:center}
+  .site-header-with-exam{grid-template-columns:minmax(0,1fr) max-content 30px 30px;grid-template-areas:"brand saved dictionary toggle" "brand exam rae contact";row-gap:5px}
+  .site-header-with-exam .header-tools{display:contents}
+  .site-header-with-exam .header-tools>.saved-nav{grid-area:saved;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:30px}
+  .site-header-with-exam .header-tool[href="https://dle.rae.es"]{grid-area:dictionary}
+  .site-header-with-exam .header-tool[href="https://x.com/RAEinforma"]{grid-area:rae}
+  .site-header-with-exam .exam-generator-nav{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:30px;padding:5px 6px;font-size:clamp(10px,2.7vw,12px);text-align:center}
   .site-header-with-exam .header-tools .header-tool{width:30px;height:30px;min-width:30px}
   .site-header .brand{gap:6px;font-size:11px}
   .site-header .brand-icon{width:24px;height:24px;font-size:16px}
@@ -63,13 +67,6 @@
   .site-header .header-tool .dle-logo,.site-header .header-tool .x-logo{width:18px;height:18px}
   .site-header .header-tool .x-logo{width:16px;height:16px}
   .site-header .header-tool.contact-tool .contact-symbol{width:18px;height:18px}
-}
-@media(max-width:430px){
-  .site-header-with-exam{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand tools toggle" "brand tools contact" "brand exam exam";row-gap:5px}
-  .site-header-with-exam .header-tools{display:grid;grid-template-columns:auto 30px;grid-template-rows:30px 30px;gap:5px}
-  .site-header-with-exam .header-tools>.saved-nav{grid-row:1 / 3;align-self:center}
-  .site-header-with-exam .saved-nav-stack{grid-row:1 / 3;grid-template-rows:30px 30px;gap:5px}
-  .site-header-with-exam .saved-nav-stack .saved-nav{display:flex;align-items:center;justify-content:center}
 }
 @media(max-width:360px){
   .site-header{column-gap:4px}

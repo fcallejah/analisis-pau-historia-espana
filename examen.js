@@ -506,6 +506,7 @@
     try {
       const nextExam = selectExam();
       renderExam(nextExam);
+      preview.querySelector(".exam-paper").classList.add("exam-paper-reveal");
       activeExam = nextExam;
       const storageWarning = persistExam(activeExam);
       setButtonState("Generar otro simulacro", true, false);

@@ -811,27 +811,17 @@ with sync_playwright() as playwright:
     for width in (320, 375, 401, 430, 620):
         mobile.set_viewport_size({"width": width, "height": 844})
         brand = mobile.locator(".site-header > .brand").bounding_box()
-        saved = mobile.locator(".saved-nav-stack").bounding_box()
+        saved = mobile.locator(".header-tools .saved-nav").bounding_box()
         contact = mobile.locator(".site-header .contact-tool").bounding_box()
         exam = mobile.locator(".exam-generator-nav").bounding_box()
         assert brand["x"] + brand["width"] <= saved["x"]
         assert mobile.locator(".site-header .brand-text").evaluate(
             "node => node.getBoundingClientRect().height <= parseFloat(getComputedStyle(node).lineHeight) * 3 + 1"
         )
-        assert exam["y"] >= saved["y"] + saved["height"]
         assert abs(exam["x"] - saved["x"]) < 1
-        assert abs(exam["x"] + exam["width"] - contact["x"] - contact["width"]) < 1
-        top = min(saved["y"], contact["y"])
-        bottom = exam["y"] + exam["height"]
-        assert abs(brand["y"] + brand["height"] / 2 - (top + bottom) / 2) < 1
-        if width <= 430:
-            for item, icon in zip(
-                mobile.locator(".saved-nav-stack a").all(),
-                (mobile.locator('.header-tool[href="https://dle.rae.es"]'), mobile.locator('.header-tool[href="https://x.com/RAEinforma"]')),
-            ):
-                saved_box, icon_box = item.bounding_box(), icon.bounding_box()
-                assert abs(saved_box["y"] - icon_box["y"]) < 1
-                assert abs(saved_box["height"] - icon_box["height"]) < 1
+        assert abs(exam["width"] - saved["width"]) < 1
+        assert exam["y"] >= saved["y"] + saved["height"]
+        assert abs(exam["y"] - contact["y"]) < 1
         assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
         x_icon = mobile.locator(".site-header .x-logo").bounding_box()
         moon = mobile.locator(".site-header .icon-moon").bounding_box()

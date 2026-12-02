@@ -541,8 +541,12 @@ html[data-theme="dark"] .hero-waves .w3{fill:rgba(205,232,110,.10)}
 .hero-actions a,.hero-orientaciones a{display:inline-flex;align-items:center;gap:5px;min-height:30px;max-width:100%;padding:5px 10px;border:1px solid #e4d9f1;border-radius:999px;background:#f6f1fc;color:var(--olive);text-decoration:none;font-size:11px;font-weight:500;line-height:1.4}
 .hero-actions a:hover,.hero-orientaciones a:hover{background:#e2d3f5;border-color:#b99cd9}
 .hero-actions .ext-icon,.hero-orientaciones .ext-icon{flex:none;margin:0}
+.hero-homework{align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.hero-homework::before,.hero-homework::after{content:"";flex:1;max-width:130px;height:1px;background:#d6c6e8}
+.hero-homework .homework-icon{width:16px;height:16px;flex:none}
 :root[data-theme=dark] .hero-actions a,:root[data-theme=dark] .hero-orientaciones a{background:#30253f;border-color:#65507f;color:#dfc9fa}
 :root[data-theme=dark] .hero-actions a:hover,:root[data-theme=dark] .hero-orientaciones a:hover{background:#403052;border-color:#9876bc}
+:root[data-theme=dark] .hero-homework::before,:root[data-theme=dark] .hero-homework::after{background:#65507f}
 :root[data-theme=dark] .hero-orientaciones a{color:#c4a8f0}
 .apuntes-controls .note-dots{max-width:100%;height:auto;min-height:30px;flex-wrap:wrap;justify-content:center}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){

@@ -184,7 +184,9 @@
     console.warn("No se pudieron recuperar los filtros guardados:", error);
   }
   let initialDocumentId = documentRouteId();
-  if (initialDocumentId && restoredView?.dialog) restoredView = { ...restoredView, dialog: null };
+  if (initialDocumentId && restoredView?.dialog && restoredView.dialog.id !== initialDocumentId) {
+    restoredView = { ...restoredView, dialog: null };
+  }
   function setType(value) {
     type = value;
     typeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.type === type)));
@@ -1480,6 +1482,21 @@
         audioLink.className = "document-audio-link";
         audioLink.target = "_blank";
         audioLink.rel = "noopener noreferrer";
+        const playIcon = window.document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        playIcon.setAttribute("viewBox", "0 0 24 24");
+        playIcon.setAttribute("aria-hidden", "true");
+        const playBackground = window.document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        playBackground.setAttribute("class", "youtube-icon-background");
+        playBackground.setAttribute("x", "2");
+        playBackground.setAttribute("y", "5");
+        playBackground.setAttribute("width", "20");
+        playBackground.setAttribute("height", "14");
+        playBackground.setAttribute("rx", "4");
+        const playPath = window.document.createElementNS("http://www.w3.org/2000/svg", "path");
+        playPath.setAttribute("class", "youtube-icon-play");
+        playPath.setAttribute("d", "M10 8v8l6-4z");
+        playIcon.append(playBackground, playPath);
+        audioLink.prepend(playIcon);
         box.append(audioLink);
       }
       if (!preview && document.historicalNote) {
@@ -2490,7 +2507,9 @@
     const id = documentRouteId();
     if (!loaded) {
       initialDocumentId = id;
-      if (initialDocumentId && restoredView?.dialog) restoredView = { ...restoredView, dialog: null };
+      if (initialDocumentId && restoredView?.dialog && restoredView.dialog.id !== initialDocumentId) {
+        restoredView = { ...restoredView, dialog: null };
+      }
       return;
     }
     if (id) {
