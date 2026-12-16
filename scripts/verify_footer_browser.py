@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "documentos.html", "mis-preguntas.html", "mis-documentos.html",
+PAGES = ["index.html", "documentos.html", "mis-preguntas.html", "mis-documentos.html", "guia-comentario.html",
          *[path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "apuntes").glob("bloque-*.html"))]]
 BASE = "http://127.0.0.1:8765"
 VIDEO = "https://youtu.be/dGbyNi_Z25c"
@@ -22,7 +22,16 @@ def run():
             footer = page.locator("footer.site-footer")
             assert footer.count() == 1, path
             assert footer.locator(".credit").inner_text().startswith("Página web creada por")
-            assert footer.locator('a[href="https://github.com/fcallejah"]').count() == 1
+            author = footer.locator('a[href="https://github.com/fcallejah"]')
+            assert author.count() == 1
+            assert author.inner_text() == "Francisco Calleja Hidalgo"
+            social = footer.locator('a[href="https://x.com/fcallejah"]')
+            assert social.count() == 1
+            assert " ".join(social.inner_text().split()) == "𝕏 @fcallejah"
+            assert social.get_attribute("aria-label") == "Perfil de @fcallejah en X (se abre en una pestaña nueva)"
+            assert social.get_attribute("title") == "Perfil de @fcallejah en X (se abre en una pestaña nueva)"
+            assert social.get_attribute("target") == "_blank"
+            assert set(social.get_attribute("rel").split()) >= {"noopener", "noreferrer"}
             assert footer.locator(".credit-place .ext-icon[aria-hidden=true] path").count() == 1
             assert footer.locator(".credit-emojis a").get_attribute("aria-label")
             assert footer.locator(".credit-emojis span").get_attribute("aria-hidden") == "true"

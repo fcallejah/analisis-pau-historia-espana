@@ -11,10 +11,11 @@ def footer_markup(home_url):
   <div class="footer-inner">
     <a class="brand" href="{home_url}"><span class="brand-icon" aria-hidden="true">H</span> PAU Andalucía <span class="muted">/</span> Historia de España</a>
     <p class="credit">
-      <span class="credit-part">Página web creada por <a href="https://github.com/fcallejah" target="_blank" rel="noopener noreferrer">fcallejah</a></span>
+      <span class="credit-part">Página web creada por <a href="https://github.com/fcallejah" target="_blank" rel="noopener noreferrer">Francisco Calleja Hidalgo</a></span>
       <span class="credit-part">con mucho cariño desde</span>
       <span class="credit-part credit-place"><a href="https://youtu.be/dGbyNi_Z25c" target="_blank" rel="noopener noreferrer" title="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)"><strong>Cuevas Bajas (Málaga)</strong><svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
       <span class="credit-part credit-emojis"><a href="https://youtu.be/dGbyNi_Z25c" target="_blank" rel="noopener noreferrer" title="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)" aria-label="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)"><span aria-hidden="true">🥕 💜 🫒 🏞️</span></a></span>
+      <span class="credit-part credit-social-part"><a class="credit-social" href="https://x.com/fcallejah" target="_blank" rel="noopener noreferrer" aria-label="Perfil de @fcallejah en X (se abre en una pestaña nueva)" title="Perfil de @fcallejah en X (se abre en una pestaña nueva)"><span class="social-icon" aria-hidden="true">𝕏</span><span>@fcallejah</span></a></span>
     </p>
   </div>
 </footer>'''
@@ -23,7 +24,7 @@ def footer_markup(home_url):
 def update_page(page, prefix="", home=False):
     if "</head>" not in page or "</body>" not in page:
         raise ValueError("La página no contiene un head y body completos")
-    stylesheet = f'<link rel="stylesheet" href="{prefix}site-footer.css?v=2">'
+    stylesheet = f'<link rel="stylesheet" href="{prefix}site-footer.css?v=3">'
     stylesheet_pattern = r'<link\b[^>]*href="[^"]*site-footer\.css[^"]*"[^>]*>'
     stylesheets = re.findall(stylesheet_pattern, page)
     if len(stylesheets) > 1:
@@ -44,6 +45,7 @@ def update_page(page, prefix="", home=False):
 
 def main():
     pages = [ROOT / "index.html", ROOT / "documentos.html", ROOT / "mis-preguntas.html", ROOT / "mis-documentos.html",
+             ROOT / "guia-comentario.html",
              *sorted((ROOT / "apuntes").glob("bloque-*.html"))]
     for path in pages:
         source = path.read_text(encoding="utf-8")

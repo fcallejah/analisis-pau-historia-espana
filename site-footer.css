@@ -5,12 +5,17 @@
 .site-footer .muted{color:#a5a69c}
 .site-footer .credit{order:0;min-width:0;width:auto;margin:0;padding:0;border:0;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
 .site-footer .credit a{color:var(--accent,var(--olive));font-weight:700;text-underline-offset:3px}
+.site-footer .credit-social{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;padding:6px 12px;border:1px solid #bad2c2;border-radius:999px;background:#f3f8f3;color:#245b46;font-size:12px;font-weight:700;text-decoration:none}
+.site-footer .credit-social:hover{background:#e2f0e5}
+.site-footer .credit-social .social-icon{font-size:16px;line-height:1}
 .site-footer .credit-part{white-space:nowrap}
 .site-footer .credit-part+.credit-part{margin-left:.35em}
 .site-footer .credit .credit-place,.site-footer .credit .credit-emojis{display:block;margin-left:0;white-space:nowrap}
 .site-footer .ext-icon{width:1em;height:1em;vertical-align:-.12em;margin-left:.3em;opacity:.7}
 .site-footer:has(~.phase-nav){padding-bottom:84px}
 :root[data-theme=dark] .site-footer .credit a{color:var(--accent,#c4a8f0)}
+:root[data-theme=dark] .site-footer .credit-social{background:#2b4235;border-color:#658673;color:#eef8ef}
+:root[data-theme=dark] .site-footer .credit-social:hover{background:#3a5946}
 @media(max-width:760px){
   .site-footer .credit-part{display:block}
   .site-footer .credit-part+.credit-part{margin-left:0}

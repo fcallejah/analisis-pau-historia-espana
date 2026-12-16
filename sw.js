@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v721";
+const CACHE = "pau-he-v722";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
