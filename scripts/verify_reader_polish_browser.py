@@ -1445,8 +1445,10 @@ def check_orientation_link_arrows(browser, options):
     page = context.new_page()
     page.goto(f"{BASE}/index.html#archivo-orientaciones")
     buttons = page.locator(".orientation-current, .orientation-courses button")
-    assert buttons.count() == 32
-    for year, button in zip(range(2027, 1995, -1), buttons.all()):
+    assert buttons.count() == 34
+    assert page.locator(".archive-coverage").inner_text() == "28 de 34 cursos con material"
+    expected_years = [2027, *range(2026, 1993, -1)]
+    for year, button in zip(expected_years, buttons.all()):
         assert button.inner_text().splitlines()[-1] == str(year)
         assert button.get_attribute("aria-label") == f"Abrir histórico de {year}"
         assert button.get_attribute("aria-haspopup") == "dialog"
@@ -1470,18 +1472,18 @@ def check_orientation_link_arrows(browser, options):
     assert dialog.locator(".archive-left").inner_text() == "← 2019–2020"
     assert dialog.locator(".archive-right").inner_text() == "2017–2018 →"
     dialog.locator(".archive-right").click()
-    assert dialog.locator("h3").inner_text() == "Curso 2017–18"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2017–2018"
     assert dialog.locator(".archive-left").inner_text() == "← 2018–2019"
     dialog.locator(".archive-left").click()
-    assert dialog.locator("h3").inner_text() == "Curso 2018–19"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2018–2019"
     page.keyboard.press("ArrowRight")
-    assert dialog.locator("h3").inner_text() == "Curso 2017–18"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2017–2018"
     page.keyboard.press("ArrowLeft")
-    assert dialog.locator("h3").inner_text() == "Curso 2018–19"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2018–2019"
     page.keyboard.press("ArrowRight")
-    assert dialog.locator("h3").inner_text() == "Curso 2017–18"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2017–2018"
     page.keyboard.press("ArrowLeft")
-    assert dialog.locator("h3").inner_text() == "Curso 2018–19"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2018–2019"
     dialog.evaluate("""node => {
       const start = new Event('touchstart', {bubbles: true});
       Object.defineProperty(start, 'touches', {value: [{clientX: 200, clientY: 100}]});
@@ -1490,7 +1492,7 @@ def check_orientation_link_arrows(browser, options):
       Object.defineProperty(end, 'changedTouches', {value: [{clientX: 100, clientY: 105}]});
       node.dispatchEvent(end);
     }""")
-    assert dialog.locator("h3").inner_text() == "Curso 2017–18"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2017–2018"
     dialog.evaluate("""node => {
       const start = new Event('touchstart', {bubbles: true});
       Object.defineProperty(start, 'touches', {value: [{clientX: 100, clientY: 100}]});
@@ -1499,7 +1501,7 @@ def check_orientation_link_arrows(browser, options):
       Object.defineProperty(end, 'changedTouches', {value: [{clientX: 200, clientY: 105}]});
       node.dispatchEvent(end);
     }""")
-    assert dialog.locator("h3").inner_text() == "Curso 2018–19"
+    assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 2018–2019"
     page.mouse.click(1, 1)
     assert not dialog.is_visible()
     for year, expected in (
@@ -1517,7 +1519,7 @@ def check_orientation_link_arrows(browser, options):
         page.keyboard.press("Escape")
     dialog_size = None
     for year, count in ((2001, 6), (2006, 6), (2014, 5), (2018, 5), (2025, 6), (2026, 4), (2027, 0)):
-        course = f"{year - 1}–{year % 100:02d}"
+        course = f"{year - 1}–{year}"
         page.get_by_role("button", name=f"Abrir histórico de {year}").click()
         page.wait_for_function(
             "() => !document.querySelector('#archive-dialog .archive-dialog-content').textContent.includes('Cargando exámenes')"
@@ -1550,26 +1552,39 @@ def check_orientation_link_arrows(browser, options):
         "node => node.getAttribute('aria-haspopup') === 'dialog'"
     )
     for year in range(1996, 2001):
-        course = f"{year - 1}–{year % 100:02d}"
+        course = f"{year - 1}–{year}"
         button = page.get_by_role("button", name=f"Abrir histórico de {year}")
-        assert "archive-no-material" in button.get_attribute("class")
+        has_exam = year in (1996, 2000)
+        assert ("archive-no-material" in (button.get_attribute("class") or "")) == (not has_exam)
         button.click()
-        assert dialog.locator("h3").inner_text() == f"Curso {course}"
-        assert dialog.get_by_text("Orientaciones no localizadas").is_visible()
+        assert dialog.locator(".archive-dialog-course").inner_text() == f"Curso {course}"
         page.wait_for_function(
             "() => !document.querySelector('#archive-dialog .archive-dialog-content').textContent.includes('Cargando exámenes')"
         )
-        assert dialog.get_by_text("Examen no localizado").count() == 6
-        assert dialog.locator(".archive-dialog-content ul a").count() == 0
+        assert dialog.get_by_text("Orientaciones no localizadas").is_visible()
+        exam_links = dialog.locator(".archive-dialog-content ul").nth(1).locator("a")
+        if has_exam:
+            expected_pdf = f"assets/documentos/{'1995-1996' if year == 1996 else '1999-2000'}-titular-ordinaria.pdf"
+            assert exam_links.count() == 1
+            assert exam_links.first.inner_text() == "Titular ordinaria"
+            assert exam_links.first.get_attribute("href") == expected_pdf
+            assert dialog.get_by_text("Examen no localizado").count() == 5
+        else:
+            assert "archive-no-material" in button.get_attribute("class")
+            assert dialog.get_by_text("Examen no localizado").count() == 6
+        assert dialog.locator(".archive-dialog-content ul a").count() == int(has_exam)
         if year == 1996:
-            assert dialog.get_by_text("En el curso 1995–96 se unificaron", exact=False).is_visible()
-            assert dialog.get_by_role("link", name="Las pruebas de Geología en la selectividad de Andalucía antes y después del distrito único").get_attribute("href") == "https://dialnet.unirioja.es/servlet/articulo?codigo=234674"
+            note = dialog.locator(".archive-dialog-content p").last
+            assert "El paso del COU" in note.inner_text()
+            assert "se unificaron las pruebas de acceso" not in note.inner_text()
             for width, height in ((1440, 900), (1024, 768), (390, 844), (320, 568)):
                 page.set_viewport_size({"width": width, "height": height})
                 assert dialog.evaluate("node => node.scrollHeight <= node.clientHeight + 1"), (width, height)
-            assert dialog.locator(".archive-right").is_disabled()
+            assert not dialog.locator(".archive-right").is_disabled()
+            assert dialog.locator(".archive-right").inner_text() == "1994–1995 →"
             page.keyboard.press("ArrowRight")
-            assert dialog.locator("h3").inner_text() == f"Curso {course}"
+            assert dialog.locator(".archive-dialog-year").inner_text() == "1995"
+            assert dialog.locator(".archive-dialog-course").inner_text() == "Curso 1994–1995"
         page.keyboard.press("Escape")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     context.close()
@@ -1605,6 +1620,10 @@ def check_archive_year_title(browser, options):
             title = dialog.locator("#archive-dialog-title")
             assert title.locator(".archive-dialog-year").inner_text() == str(year)
             assert title.locator(".archive-dialog-course").inner_text() == f"Curso {year - 1}–{year}"
+            assert title.evaluate("node => getComputedStyle(node).textAlign === 'center'")
+            assert dialog.locator(".archive-left").evaluate(
+                "node => { const button = getComputedStyle(node); const year = getComputedStyle(node.closest('dialog').querySelector('.archive-dialog-year')); return parseFloat(button.fontSize) < parseFloat(year.fontSize) && button.color !== year.color; }"
+            )
             assert title.locator(".archive-dialog-course").evaluate(
                 "node => parseFloat(getComputedStyle(node).fontSize) < parseFloat(getComputedStyle(node.parentElement).fontSize)"
             )
