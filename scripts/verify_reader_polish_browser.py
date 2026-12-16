@@ -1564,7 +1564,11 @@ def check_orientation_link_arrows(browser, options):
         assert dialog.get_by_text("Orientaciones no localizadas").is_visible()
         exam_links = dialog.locator(".archive-dialog-content ul").nth(1).locator("a")
         if has_exam:
-            expected_pdf = f"assets/documentos/{'1995-1996' if year == 1996 else '1999-2000'}-titular-ordinaria.pdf"
+            expected_pdf = (
+                "https://drive.google.com/file/d/1iYh19iGteOgmvEAqhmlzXXa9epmcn2wL/view?usp=drive_link"
+                if year == 1996 else
+                "https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link"
+            )
             assert exam_links.count() == 1
             assert exam_links.first.inner_text() == "Titular ordinaria"
             assert exam_links.first.get_attribute("href") == expected_pdf

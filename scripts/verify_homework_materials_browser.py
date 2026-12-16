@@ -261,10 +261,14 @@ def verify():
                 assert exam_links.count() == 1
                 assert exam_links.first.inner_text() == "Titular ordinaria"
                 pdf_url = exam_links.first.get_attribute("href")
-                expected_pdf = f"assets/documentos/{'1995-1996' if year == 1996 else '1999-2000'}-titular-ordinaria.pdf"
+                expected_pdf = (
+                    "https://drive.google.com/file/d/1iYh19iGteOgmvEAqhmlzXXa9epmcn2wL/view?usp=drive_link"
+                    if year == 1996 else
+                    "https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link"
+                )
                 assert pdf_url == expected_pdf
-                pdf_response = context.request.get(f"{BASE}/{pdf_url}")
-                assert pdf_response.ok and pdf_response.headers["content-type"].startswith("application/pdf")
+                assert exam_links.first.get_attribute("target") == "_blank"
+                assert exam_links.first.get_attribute("rel") == "noopener noreferrer"
             else:
                 assert page.locator(".archive-dialog-content li a").count() == 0
             if year < 1996:

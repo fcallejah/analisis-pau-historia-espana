@@ -92,10 +92,10 @@
   function getExams(documents, year) {
     const exams = new Map();
     if (year === 1996) {
-      exams.set("assets/documentos/1995-1996-titular-ordinaria.pdf", "Titular ordinaria");
+      exams.set("https://drive.google.com/file/d/1iYh19iGteOgmvEAqhmlzXXa9epmcn2wL/view?usp=drive_link", "Titular ordinaria");
     }
     if (year === 2000) {
-      exams.set("assets/documentos/1999-2000-titular-ordinaria.pdf", "Titular ordinaria");
+      exams.set("https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link", "Titular ordinaria");
     }
     if (year >= 2017 && year <= 2026) {
       for (const [reference, id] of shortExamDriveIds) {

@@ -22,9 +22,11 @@ def run():
             footer = page.locator("footer.site-footer")
             assert footer.count() == 1, path
             assert footer.locator(".credit").inner_text().startswith("Página web creada por")
-            author = footer.locator('a[href="https://github.com/fcallejah"]')
+            author = footer.locator('a[href="https://drive.google.com/file/d/1iYh19iGteOgmvEAqhmlzXXa9epmcn2wL/view?usp=drive_link"]')
             assert author.count() == 1
             assert author.inner_text() == "Francisco Calleja Hidalgo"
+            assert author.get_attribute("target") == "_blank"
+            assert set(author.get_attribute("rel").split()) >= {"noopener", "noreferrer"}
             social = footer.locator('a[href="https://x.com/fcallejah"]')
             assert social.count() == 1
             assert " ".join(social.inner_text().split()) == "𝕏 @fcallejah"
