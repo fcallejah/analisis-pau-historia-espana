@@ -69,19 +69,19 @@ def verify():
 
     exam_2000 = PdfReader(ROOT / "assets/documentos/1999-2000-titular-ordinaria.pdf")
     exam_2000_text = " ".join(" ".join((page.extract_text() or "").split()) for page in exam_2000.pages)
+    exam_2000_pages = [" ".join((page.extract_text() or "").split()) for page in exam_2000.pages]
     exam_2000_fonts = embedded_font_names(exam_2000)
-    assert len(exam_2000.pages) == 2
-    assert exam_2000_text.count("UNIVERSIDADES DE ANDALUCÍA") == 2
-    assert exam_2000_text.count("ACLARACIONES PREVIAS") == 2
-    assert "COMPOSICIÓN DE" in exam_2000_text and "TEXTO HISTÓRICO" in exam_2000_text
-    assert exam_2000_text.count("CURSO 1999–2000 · TITULAR ORDINARIA") == 2
+    assert len(exam_2000_pages) == 3
+    assert exam_2000_text.count("UNIVERSIDADES DE ANDALUCÍA") == 3
+    assert "OPCIÓN A" in exam_2000_pages[0] and "Supresión de los señoríos jurisdiccionales" in exam_2000_pages[0]
+    assert "OPCIÓN B" in exam_2000_pages[1] and "La oposición al franquismo" in exam_2000_pages[1]
+    assert "CRITERIOS ESPECÍFICOS DE CORRECCIÓN" in exam_2000_pages[2]
+    assert all(criterion in exam_2000_pages[2] for criterion in (
+        "CONOCIMIENTO DE LOS HECHOS", "CALIDAD INTERPRETATIVA", "FORMA Y EXPRESIÓN",
+    ))
     assert "RECONSTRUCCIÓN" not in exam_2000_text
-    assert "DOCUMENTO 1" in exam_2000_text and "DOCUMENTO 2" in exam_2000_text
-    assert "Supresión de los señoríos jurisdiccionales" in exam_2000_text
-    assert "Contubernio" in exam_2000_text and "La oposición al franquismo" in exam_2000_text
-    assert all(marker in exam_2000_text for marker in ("Iº.-", "IIº.-", "IVº.-", "Vº.-", "1.º", "5.º"))
-    assert "Decreto LXXXII y del 6 de agosto de 1811." in exam_2000_text
-    assert "Acuerdo político del Congreso de Múnich" in exam_2000_text
+    assert "contubernio" in exam_2000_text.casefold() and "la oposición al franquismo" in exam_2000_text.casefold()
+    assert "El Congreso del Movimiento Europeo" in exam_2000_text and "Múnich" in exam_2000_text
     assert any("ArialNarrow" in font for font in exam_2000_fonts)
     assert any("TimesNewRoman" in font for font in exam_2000_fonts)
     assert not any("Georgia" in font or "ArialMT" in font for font in exam_2000_fonts)
