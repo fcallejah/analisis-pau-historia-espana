@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v706";
+const CACHE = "pau-he-v719";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -22,6 +22,8 @@ const CORE = [
   "./mis-guardados.js",
   "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./guia-comentario.html", "./guia-comentario.css", "./guia-comentario.js", "./data/documentos.json", "./data/documentos-propios.json",
   "./assets/documentos/2000-2001-examen-2-a-chart.png",
+  "./assets/documentos/1995-1996-titular-ordinaria.pdf",
+  "./assets/documentos/1999-2000-titular-ordinaria.pdf",
   "./assets/documentos/2000-2001-examen-2-b-cartoon.png",
   "./assets/documentos/2000-2001-examen-3-a-chart.png",
   "./assets/documentos/2000-2001-examen-3-tabla.png",
@@ -61,6 +63,10 @@ const CORE = [
   "./assets/documentos/tratado-fontainebleau-1807.svg",
   "./assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",
   "./assets/documentos/goya-tres-de-mayo.png", "./assets/documentos/portada-constitucion-1812.png",
+  "./assets/documentos/goya-desastres-33-que-hay-que-hacer-mas.jpg",
+  "./assets/documentos/goya-desastres-30-estragos-de-la-guerra.jpg",
+  "./assets/documentos/goya-desastres-36-tampoco.jpg",
+  "./assets/documentos/goya-desastres-19-ya-no-hay-tiempo.jpg",
   "./assets/documentos/miembros-cortes-cadiz.png",
   "./assets/documentos/alfonso-xiii-directorio-militar-spaarnestad.jpg",
   "./assets/documentos/comite-huelga-1917-examen-2006.jpg",

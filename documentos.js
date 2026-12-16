@@ -1233,7 +1233,8 @@
       if (document.readingNote) box.append(element("p", document.readingNote, "document-reading-note"));
     }
     const series1977 = document.id === "elecciones-1977-diagrama";
-    if ((document.origin === "propio" && document.visualization && document.visualization !== "map") || series1977) {
+    if ((document.origin === "propio" && document.visualization
+      && !["map", "image"].includes(document.visualization)) || series1977) {
       box.append(studyChart(document, preview));
     }
     const cardImage = document.image || document.tableImage;
@@ -1339,7 +1340,8 @@
         figure.append(enlarged);
       }
       if (!preview && imageIndex === 0 && document.dataSourceUrl) {
-        const dataSource = sourceLink("Fuente de los datos", document.dataSourceUrl);
+        const label = document.visualization === "image" ? "Ficha de la obra" : "Fuente de los datos";
+        const dataSource = sourceLink(label, document.dataSourceUrl);
         dataSource.className = "document-image-caption";
         figure.append(dataSource);
       }
@@ -1371,7 +1373,7 @@
         box.append(original);
       }
     }
-    if (!preview && document.origin === "propio" && document.visualization === "map") {
+    if (!preview && document.origin === "propio" && ["map", "image"].includes(document.visualization)) {
       document.additionalSources?.forEach((item) => {
         const source = element("p", undefined, "document-image-caption");
         source.append(sourceLink(item.label, item.url));
@@ -2370,9 +2372,12 @@
         || !Array.isArray(record.tags) || !Array.isArray(record.commentary)
         || !Array.isArray(record.unitIds) || !record.unitIds.length
         || record.unitIds.some((id) => !thematicUnits.some((unit) => unit.id === id && record.blocks.includes(unit.block)))
-        || !["elections", "referendums", "municipal-turnout", "municipal-votes", "map"].includes(record.visualization)
-        || (record.visualization === "map"
+        || !["elections", "referendums", "municipal-turnout", "municipal-votes", "map", "image"].includes(record.visualization)
+        || (["map", "image"].includes(record.visualization)
           ? !record.image?.src || !record.image.alt || !(record.image.width > 0) || !(record.image.height > 0)
+            || (record.visualization === "image" && (!record.image.sourceUrl
+              || !record.image.attribution?.text || !record.image.attribution?.url
+              || !record.image.attribution?.license || !record.image.attribution?.licenseUrl))
           : !Array.isArray(record.tables) || !record.tables.length
         || record.tables.some((table) => !table.caption || !Array.isArray(table.headers)
           || !table.headers.length || !Array.isArray(table.rows) || !table.rows.length
@@ -2410,7 +2415,12 @@
         throw new Error("Falta la comparación de votos de las elecciones municipales");
       }
       for (const record of ownData.documents) {
-        documents.push({ ...record, origin: "propio", type: "grafico", appearances: [] });
+        documents.push({
+          ...record,
+          origin: "propio",
+          type: record.visualization === "image" ? "imagen" : "grafico",
+          appearances: [],
+        });
         for (const id of record.unitIds) thematicUnits.find((unit) => unit.id === id).documentIds.push(record.id);
       }
       try {

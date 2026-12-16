@@ -70,6 +70,147 @@
         {"title": "b) Contexto y consecuencias", "text": "Relaciona la invasión napoleónica con la guerra de la Independencia y la resistencia hispano-británica. Explica la importancia estratégica de Cádiz y las Cortes, y sitúa las juntas y los procesos de independencia americanos en la crisis de la monarquía."}
       ]
     },
+    {
+      "id": "propio-goya-desastres-33-que-hay-que-hacer-mas",
+      "visualization": "image",
+      "title": "Estampa n.º 33: «¿Qué hay que hacer más?»",
+      "date": "Ca. 1812–1815",
+      "blocks": [5],
+      "unitIds": ["ii-1"],
+      "tags": ["Francisco de Goya", "Guerra de la Independencia", "Los desastres de la guerra", "tortura", "violencia de guerra"],
+      "sourceCaption": "Grabado de Francisco de Goya; estampa n.º 33, fechada ca. 1812–1815.",
+      "dataSourceUrl": "https://fundaciongoyaenaragon.es/obra/775",
+      "quality": "La Fundación Goya en Aragón interpreta la escena como tortura de prisioneros; no identifica un episodio concreto.",
+      "image": {
+        "src": "assets/documentos/goya-desastres-33-que-hay-que-hacer-mas.jpg",
+        "alt": "Grabado de Goya: un hombre desnudo, cabeza abajo sobre un árbol, está sujeto por varios hombres armados; uno acerca una espada a su cuerpo.",
+        "width": 1280,
+        "height": 951,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._33_-_Que_hai_que_hacer_mas%3F.jpg",
+        "examCaption": {
+          "text": "Francisco de Goya, Los desastres de la guerra, n.º 33: «¿Qué hay que hacer más?» (ca. 1812–1815).",
+          "emphasis": ["Los desastres de la guerra"]
+        },
+        "attribution": {
+          "text": "Francisco de Goya · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._33_-_Que_hai_que_hacer_mas%3F.jpg",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe la escena de tortura: un prisionero desnudo y cabeza abajo es sujetado por varios soldados, mientras uno se dispone a mutilarlo. La ficha de la Fundación Goya en Aragón interpreta así la acción; evita atribuirla a un episodio concreto."},
+        {"title": "b) Contexto y consecuencias", "text": "Sitúa la estampa en la denuncia de la violencia de guerra que articula Los desastres de la guerra. Compara su tema con otras imágenes de la serie sobre cuerpos mutilados y explica cómo la violencia busca también humillar a la víctima."}
+      ]
+    },
+    {
+      "id": "propio-goya-desastres-30-estragos-de-la-guerra",
+      "visualization": "image",
+      "title": "Estampa n.º 30: «Estragos de la guerra»",
+      "date": "Ca. 1810–1812",
+      "blocks": [5],
+      "unitIds": ["ii-1"],
+      "tags": ["Francisco de Goya", "Guerra de la Independencia", "Los desastres de la guerra", "Sitios de Zaragoza", "población civil", "Guernica"],
+      "sourceCaption": "Grabado de Francisco de Goya; estampa n.º 30, fechada ca. 1810–1812.",
+      "dataSourceUrl": "https://fundaciongoyaenaragon.es/obra/771",
+      "additionalSources": [
+        {"label": "Comparación de la composición con el Guernica", "url": "https://es.wikipedia.org/wiki/Estragos_de_la_guerra"}
+      ],
+      "quality": "La relación con un bombardeo durante el primer sitio de Zaragoza es posible, no segura. El parecido con el Guernica se propone como comparación visual, no como influencia directa demostrada.",
+      "image": {
+        "src": "assets/documentos/goya-desastres-30-estragos-de-la-guerra.jpg",
+        "alt": "Grabado de Goya: interior derruido con vigas y muebles caídos, cuerpos amontonados y una figura que parece precipitarse.",
+        "width": 1280,
+        "height": 1068,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._30_-_Estragos_de_la_guerra.jpg",
+        "examCaption": {
+          "text": "Francisco de Goya, Los desastres de la guerra, n.º 30: «Estragos de la guerra» (ca. 1810–1812).",
+          "emphasis": ["Los desastres de la guerra"]
+        },
+        "attribution": {
+          "text": "Francisco de Goya · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._30_-_Estragos_de_la_guerra.jpg",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe el interior en ruinas, los muebles y las vigas desplazados y los cuerpos amontonados; observa la figura que parece caer y la composición caótica. La imagen representa los efectos de un bombardeo, aunque no identifica por sí sola el lugar."},
+        {"title": "b) Contexto y consecuencias", "text": "La Fundación Goya en Aragón considera posible una relación con los bombardeos del primer sitio de Zaragoza. Se ha comparado su composición fragmentada y el sufrimiento civil con el Guernica: es un posible precedente visual, no una influencia directa probada."}
+      ]
+    },
+    {
+      "id": "propio-goya-desastres-36-tampoco",
+      "visualization": "image",
+      "title": "Estampa n.º 36: «Tampoco»",
+      "date": "Ca. 1812–1815",
+      "blocks": [5],
+      "unitIds": ["ii-1"],
+      "tags": ["Francisco de Goya", "Guerra de la Independencia", "Los desastres de la guerra", "ahorcamiento", "violencia de guerra"],
+      "sourceCaption": "Grabado de Francisco de Goya; estampa n.º 36, fechada ca. 1812–1815.",
+      "dataSourceUrl": "https://fundaciongoyaenaragon.es/obra/778",
+      "additionalSources": [
+        {"label": "Museo Nacional del Prado: ficha de la obra", "url": "https://www.museodelprado.es/coleccion/obra-de-arte/tampoco/ea76b5ed-b37d-4acc-ac95-e077d92e70bd"}
+      ],
+      "quality": "La identificación del soldado como polaco y la relación con represalias concretas, como las de Lerma, son interpretaciones históricas, no datos confirmables solo a partir de la imagen.",
+      "image": {
+        "src": "assets/documentos/goya-desastres-36-tampoco.jpg",
+        "alt": "Grabado de Goya: un hombre ahorcado cuelga de un árbol, mientras un soldado sentado sobre una roca contempla la escena.",
+        "width": 1280,
+        "height": 970,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._36_-_Tampoco.jpg",
+        "examCaption": {
+          "text": "Francisco de Goya, Los desastres de la guerra, n.º 36: «Tampoco» (ca. 1812–1815).",
+          "emphasis": ["Los desastres de la guerra"]
+        },
+        "attribution": {
+          "text": "Francisco de Goya · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._36_-_Tampoco.jpg",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Observa el contraste entre el cuerpo ahorcado y el soldado que contempla la escena con aparente calma. La postura del observador y la dignidad negada a la víctima refuerzan la crítica de Goya a la violencia."},
+        {"title": "b) Contexto y consecuencias", "text": "El título «Tampoco» enlaza con la estampa anterior, «No se puede saber por qué», y prolonga la falta de justificación de los actos atroces. Las propuestas sobre un episodio de Lerma o la identidad del soldado deben presentarse como interpretaciones, no como certezas."}
+      ]
+    },
+    {
+      "id": "propio-goya-desastres-19-ya-no-hay-tiempo",
+      "visualization": "image",
+      "title": "Estampa n.º 19: «Ya no hay tiempo»",
+      "date": "Ca. 1810–1812",
+      "blocks": [5],
+      "unitIds": ["ii-1"],
+      "tags": ["Francisco de Goya", "Guerra de la Independencia", "Los desastres de la guerra", "mamelucos", "mujeres", "violencia de guerra"],
+      "sourceCaption": "Grabado de Francisco de Goya; estampa n.º 19, fechada ca. 1810–1812.",
+      "dataSourceUrl": "https://fundaciongoyaenaragon.es/obra/749",
+      "additionalSources": [
+        {"label": "Museo Nacional del Prado: ficha de la obra", "url": "https://www.museodelprado.es/coleccion/obra-de-arte/ya-no-hay-tiempo/2471cb34-6443-4e6e-84c7-3b116003cc09"}
+      ],
+      "quality": "La Fundación Goya en Aragón interpreta la escena como un ataque de soldados mamelucos que no llega a consumarse; no la identifica con un suceso concreto.",
+      "image": {
+        "src": "assets/documentos/goya-desastres-19-ya-no-hay-tiempo.jpg",
+        "alt": "Grabado de Goya: soldados armados rodean a mujeres y hombres; una mujer intenta detener una espada mientras otra junta las manos en gesto de súplica.",
+        "width": 1280,
+        "height": 905,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._19_-_Ya_no_hay_tiempo.jpg",
+        "examCaption": {
+          "text": "Francisco de Goya, Los desastres de la guerra, n.º 19: «Ya no hay tiempo» (ca. 1810–1812).",
+          "emphasis": ["Los desastres de la guerra"]
+        },
+        "attribution": {
+          "text": "Francisco de Goya · Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Prado_-_Los_Desastres_de_la_Guerra_-_No._19_-_Ya_no_hay_tiempo.jpg",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      },
+      "commentary": [
+        {"title": "a) Análisis del documento", "text": "Describe la tensión de la escena y cómo las figuras intentan detener la agresión. Relaciona el título con el gesto del atacante y observa la posición de quienes defienden o suplican."},
+        {"title": "b) Contexto y consecuencias", "text": "Sitúa la estampa en la denuncia de la violencia de guerra de Los desastres de la guerra. La Fundación Goya en Aragón interpreta que el ataque contra las mujeres no llega a consumarse; no deduzcas de la imagen un episodio histórico concreto."}
+      ]
+    },
         {
       "id": "propio-elecciones-municipales-1931",
       "visualization": "municipal-turnout",

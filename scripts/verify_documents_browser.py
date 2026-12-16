@@ -47,6 +47,16 @@ def grouped_records(data):
 
 
 DATA = {**RAW_DATA, "documents": grouped_records(RAW_DATA), "textGroups": []}
+OWN_RECORDS = [
+    {
+        **record,
+        "origin": "propio",
+        "type": "imagen" if record["visualization"] == "image" else "grafico",
+        "appearances": [],
+    }
+    for record in OWN_DATA["documents"]
+]
+ALL_DOCUMENTS = DATA["documents"] + OWN_RECORDS
 
 
 def reading_paragraphs(record, *, use_compilation=True):
@@ -81,6 +91,12 @@ TEXT_DOCUMENT = next(document for document in DATA["documents"]
                      if document["id"] == "constitucion-1812-articulos-2008")
 GOYA_DOCUMENT = next(document for document in DATA["documents"]
                      if document["id"] == "goya-tres-de-mayo")
+OWN_GOYA_PRINT_IDS = (
+    "propio-goya-desastres-19-ya-no-hay-tiempo",
+    "propio-goya-desastres-33-que-hay-que-hacer-mas",
+    "propio-goya-desastres-30-estragos-de-la-guerra",
+    "propio-goya-desastres-36-tampoco",
+)
 
 
 def normalize(value):
@@ -211,10 +227,12 @@ def check_reader_navigation(browser):
         page.locator(".document-previous").click()
         page.reload()
         page.wait_for_selector("#document-dialog[open]")
+        page.wait_for_function("!document.documentElement.hasAttribute('data-document-restoring')")
         assert page.locator("#document-dialog-title").inner_text() == records[identities[-2]]["title"]
         for identity in reversed(identities[:-2]):
             page.locator(".document-previous").click()
-            assert page.locator("#document-dialog-title").inner_text() == records[identity]["title"]
+            actual_title = page.locator("#document-dialog-title").inner_text()
+            assert actual_title == records[identity]["title"], (width, identity, actual_title)
         page.locator(".document-close").click()
         page.wait_for_function(
             "identity=>document.activeElement?.closest('.document-card')?.dataset.id===identity", arg=identities[0])
@@ -268,10 +286,12 @@ def check_text_content_ranking(browser):
     versions = ordered_versions(records, group)
     complete = versions[0]
     assert complete["id"] != shortest["id"]
-    assert page.locator(".document-full-source > blockquote p").all_text_contents() == reading_paragraphs(complete)
+    expected_text = reading_paragraphs(records[group[0]]["studyCompilation"] or complete)
+    assert page.locator(".document-full-source > blockquote p").all_text_contents() == expected_text
     page.locator(".document-text-versions > summary").click()
+    expected_versions = versions if records[group[0]].get("studyCompilation") else versions[1:]
     assert page.locator(".document-text-version").evaluate_all(
-        "nodes=>nodes.map(node=>node.dataset.versionId)") == [version["id"] for version in versions[1:]]
+        "nodes=>nodes.map(node=>node.dataset.versionId)") == [version["id"] for version in expected_versions]
     legacy = page.evaluate("JSON.parse(sessionStorage.getItem('pau-he.documents.view.v1'))")
     legacy["dialog"].pop("selectionsGrouped", None)
     legacy["dialog"]["details"] = [False, True, False, True]
@@ -307,9 +327,17 @@ def check_grouped_texts_and_exam_filters(browser):
         page.locator(f'.document-card[data-id="{canonical["id"]}"] .document-open').click()
         assert page.locator(".document-full-source > blockquote p").all_text_contents() == reading_paragraphs(
             canonical.get("studyCompilation") or primary)
-        expected_sources = [appearance["pdfUrl"] for identity in identities for appearance in raw_records[identity]["appearances"]]
-        assert sorted(page.locator("#document-dialog-content > .document-exams a").evaluate_all(
-            "(links)=>links.map(link=>link.href)")) == sorted(expected_sources)
+        expected_sources = [
+            f"{appearance['pdfUrl']}#page={appearance['officialPage']}"
+            if appearance.get("sourceReviewStatus") == "user-scan" and appearance.get("officialPage")
+            else appearance["pdfUrl"]
+            for identity in identities for appearance in raw_records[identity]["appearances"]
+        ]
+        actual_sources = page.locator("#document-dialog-content > .document-exams a").evaluate_all(
+            "(links)=>links.map(link=>link.getAttribute('href'))")
+        assert sorted(actual_sources) == sorted(expected_sources), (
+            canonical["id"], sorted(actual_sources), sorted(expected_sources)
+        )
         selections = {}
         for version in versions:
             text = (" ".join(" ".join(version["text"]).split()),
@@ -334,9 +362,24 @@ def check_grouped_texts_and_exam_filters(browser):
             assert main_sources.count() == 0
         else:
             assert main_sources.locator(".exam-pill").all_text_contents() == [
-                appearance_label(appearance) for appearance in main["appearances"]]
-            assert main_sources.locator("a").evaluate_all("(links)=>links.map(link=>link.href)") == [
-                appearance["pdfUrl"] for appearance in main["appearances"]]
+                appearance_label(appearance) for appearance in sorted(
+                    main["appearances"], key=lambda item: (item["year"], appearance_priority(item)),
+                )]
+            actual_version_sources = main_sources.locator("a").evaluate_all(
+                "(links)=>links.map(link=>link.getAttribute('href'))"
+            )
+            expected_version_sources = [
+                f"{appearance['pdfUrl']}#page={appearance['officialPage']}"
+                if appearance.get("sourceReviewStatus") == "user-scan" and appearance.get("officialPage")
+                else appearance["pdfUrl"]
+                for appearance in sorted(
+                    main["appearances"],
+                    key=lambda item: (item["year"], appearance_priority(item)),
+                )
+            ]
+            assert actual_version_sources == expected_version_sources, (
+                canonical["id"], actual_version_sources, expected_version_sources
+            )
         assert page.locator(".document-text-version").count() == len(alternatives)
         assert page.locator(".document-text-version").evaluate_all(
             "(nodes)=>nodes.map(node=>node.dataset.versionId)") == [version["id"] for version in alternatives]
@@ -346,9 +389,18 @@ def check_grouped_texts_and_exam_filters(browser):
             assert details.is_visible()
             assert details.locator("blockquote p").all_text_contents() == reading_paragraphs(version, use_compilation=False)
             assert details.locator(".exam-pill").all_text_contents() == [
-                appearance_label(appearance) for appearance in version["appearances"]]
-            assert details.locator("blockquote p:not(.document-attribution):not(.document-source-heading)").evaluate_all(
-                "(paragraphs)=>paragraphs.every(p=>getComputedStyle(p).textAlign==='justify')")
+                appearance_label(appearance) for appearance in sorted(
+                    version["appearances"], key=lambda item: (item["year"], appearance_priority(item)),
+                )]
+            expected_alignment = (
+                "center" if version.get("textLayout") in ("verse", "verse-pair") else "justify"
+            )
+            assert details.locator(
+                "blockquote p:not(.document-attribution):not(.document-source-heading)"
+            ).evaluate_all(
+                "(paragraphs,alignment)=>paragraphs.every(p=>getComputedStyle(p).textAlign===alignment)",
+                expected_alignment,
+            ), (canonical["id"], identity, expected_alignment)
         page.locator(".document-close").click()
 
     def exam_key(appearance):
@@ -380,7 +432,7 @@ def check_grouped_texts_and_exam_filters(browser):
                                for appearance in record["appearances"])}
             actual = page.locator(".document-card").evaluate_all("""cards=>Object.fromEntries(cards.map(card=>[
                 card.dataset.id,[...card.querySelectorAll('.exam-pill')].map(pill=>pill.textContent)]))""")
-            assert actual == {identity: [appearance_label(appearance) for appearance in appearances]
+            assert actual == {identity: appearance_labels(appearances)
                               for identity, appearances in expected.items()}, (year, selected)
             if year == 2001 and selected == options[1]:
                 assert len(actual) == 4
@@ -552,7 +604,7 @@ def check_document_attributions(browser):
                     }""")
                 else:
                     heading = starts[index] in content.get("headingParagraphs", [])
-                    align = ("center" if content.get("textLayout") == "verse-pair" else
+                    align = ("center" if content.get("textLayout") in ("verse", "verse-pair") else
                              ("center" if content.get("centerHeadings") is not False else "left") if heading else "justify")
                     assert style == {"align": align, "last": "center" if align == "center" else "left",
                                      "style": "normal"}, (identifier, style)
@@ -627,12 +679,19 @@ def check_full_content_search(browser):
 
 def check_collection_link(page, record):
     assert page.locator(".document-provenance, .document-full-source > .document-quality").count() == 0
+    if not record["appearances"]:
+        assert page.locator(".document-collection-link").count() == 0
+        return
     appearance = next(item for item in record["appearances"]
                       if item["id"] == record["examCaption"]["appearanceId"]) if record.get("examCaption") else record["appearances"][0]
-    label = ("Ver copia PDF de origen" if appearance.get("sourceReviewStatus") == "transcription-copy"
-             else "Ver PDF de origen") if appearance.get("sourceType") == "pdf" else "Ver en la recopilación"
+    label = (f"Ver PDF del modelo · p. {appearance['officialPage']}"
+             if appearance.get("sourceReviewStatus") == "orientation-model" else
+             "2007 · Examen 4 · Bloque II · Opción B"
+             if record["id"] == "elecciones-1977-diagrama" else
+             ("Ver copia PDF de origen" if appearance.get("sourceReviewStatus") == "transcription-copy"
+              else "Ver PDF de origen") if appearance.get("sourceType") == "pdf" else "Ver en la recopilación")
     collection = page.get_by_role("link", name=label, exact=True)
-    assert collection.count() == 1
+    assert collection.count() == 1, (record["id"], label, appearance.get("sourceUrl"))
     assert collection.get_attribute("href") == appearance["sourceUrl"]
     assert collection.inner_text().strip() == label
     icon = collection.locator("svg")
@@ -663,15 +722,34 @@ def appearance_label(appearance):
     ) if part != "")
 
 
+def appearance_priority(appearance):
+    name = normalize(re.sub(rf"^{appearance['year']}\s+", "", appearance["exam"]))
+    if "suplente" in name:
+        return 4
+    if "reserva" in name:
+        return 3
+    if appearance.get("sourceReviewStatus") == "orientation-model" or "orientaciones" in name:
+        return 2
+    if "extraordinaria" in name:
+        return 1
+    return 0
+
+
+def appearance_labels(appearances):
+    ordered = sorted(appearances, key=lambda item: (item["year"], appearance_priority(item)))
+    return [appearance_label(appearance) for appearance in ordered]
+
+
 def check_card_badges(page):
     badges = page.locator(".document-card").evaluate_all("""cards => Object.fromEntries(
         cards.map(card => [card.dataset.id,
             [...card.querySelectorAll('.document-exams .exam-pill')].map(pill => pill.textContent)])
     )""")
-    for record in DATA["documents"]:
-        assert badges[record["id"]] == [
-            appearance_label(appearance) for appearance in record["appearances"]
-        ], record["id"]
+    for record in ALL_DOCUMENTS:
+        expected = ["Elaboración propia · puede caer"] if record.get("origin") == "propio" else [
+            *appearance_labels(record["appearances"])
+        ]
+        assert badges[record["id"]] == expected, record["id"]
 
 
 def check_badges_without_repeated_exam_fields(browser):
@@ -696,8 +774,8 @@ def check_badges_without_repeated_exam_fields(browser):
         assert pill.get_attribute("title") == expected, (exam, route)
         card.locator(".document-open").click()
         assert page.locator("#document-dialog .exam-pill").inner_text() == expected
-        assert page.locator('script[src="documentos.js?v=105"]').count() == 1
-        assert page.locator('link[href="documentos.css?v=74"]').count() == 1
+        assert page.locator('script[src="documentos.js?v=118"]').count() == 1
+        assert page.locator('link[href="documentos.css?v=87"]').count() == 1
         context.close()
 
 def check_image_credits(browser):
@@ -724,10 +802,14 @@ def check_image_credits(browser):
             assert details.get_by_role("link", name=attribution["license"], exact=True).get_attribute("href") == attribution["licenseUrl"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.keyboard.press("Escape")
+        poster = next(record for record in DATA["documents"] if record["id"] == "cartel-ayuda-republica-francia")
         page.locator('.document-card[data-id="cartel-ayuda-republica-francia"] .document-open').click()
-        assert page.locator("#document-dialog .document-full-source img").get_attribute("src") == "assets/documentos/cartel-ayuda-republica-pares.jpg"
-        assert page.locator("#document-dialog .document-full-source img").evaluate("node => node.style.filter") == "saturate(0.7) contrast(0.9) brightness(1.04)"
-        assert page.locator("#document-dialog .document-reproduction-note").count() == 0
+        poster_image = page.locator("#document-dialog .document-full-source img")
+        assert poster_image.get_attribute("src") == poster["image"]["src"]
+        assert poster_image.evaluate("node => node.style.filter") == poster["image"].get("filter", "")
+        assert page.locator(".document-reproduction-note").count() == int(
+            bool(poster["image"].get("reproductionNote"))
+        )
         page.keyboard.press("Escape")
         cover = page.locator('.document-card[data-id="portada-constitucion-1812"]')
         assert cover.locator(".document-preview img").evaluate("node => getComputedStyle(node).filter") == "none"
@@ -744,13 +826,11 @@ def check_image_credits(browser):
         page.keyboard.press("Escape")
         page.locator("#document-reset").click()
         page.select_option("#document-block", "5")
-        page.locator('.document-card[data-id="juramento-cortes-constituyentes-isla-leon-1810"] .document-open').click()
+        juramento = next(record for record in DATA["documents"]
+                         if record["id"] == "juramento-cortes-constituyentes-isla-leon-1810")
+        page.locator(f'.document-card[data-id="{juramento["id"]}"] .document-open').click()
         caption = page.locator(".document-exam-caption")
-        assert caption.inner_text() == (
-            "Juramento de las Cortes Constituyentes en la Iglesia Mayor Parroquial de la Real Isla de León, "
-            "24 de Septiembre de 1810. (Óleo sobre lienzo de Casado del Alisal, conservado en el Salón de Plenos "
-            "del Congreso de los Diputados, Madrid)."
-        )
+        assert caption.inner_text() == juramento["examCaption"]["text"]
         assert caption.evaluate("node => node.scrollWidth <= node.clientWidth")
         context.close()
 
@@ -768,7 +848,8 @@ def check_fitted_media_and_people(browser):
                 continue
             card = page.locator(f'.document-card[data-id="{record["id"]}"]')
             card.locator(".document-preview-zoom").tap()
-            check_collection_link(page, record)
+            if record["appearances"]:
+                check_collection_link(page, record)
             box = page.locator(".document-full-source")
             assert not box.evaluate("(node) => node.classList.contains('is-zoomed')")
             for image in box.locator("img").all():
@@ -780,9 +861,10 @@ def check_fitted_media_and_people(browser):
                         height:visible.height, width:visible.width};
                 }""")
                 assert abs(geometry["ratio"] - geometry["natural"]) < 0.001, (record["id"], width, geometry)
-                assert geometry["height"] <= height * .52 + 1, (record["id"], geometry)
+                max_height = height * (.6 if record.get("image", {}).get("kind") == "chart" else .52) + 1
+                assert geometry["height"] <= max_height, (record["id"], geometry)
                 assert geometry["width"] <= box.evaluate("(node) => node.clientWidth"), record["id"]
-            visible_images = [
+            visible_images = [] if record["id"] == "elecciones-1977-diagrama" else [
                 image for image in [
                     record.get("image"),
                     *(record.get("image", {}).get("additionalImages") or []),
@@ -795,8 +877,10 @@ def check_fitted_media_and_people(browser):
                     "(image) => getComputedStyle(image).filter"
                 ) == record["image"]["filter"]
             feet = box.locator(".document-exam-caption")
-            assert feet.count() == len(visible_images)
-            for foot, image_data in zip(feet.all(), visible_images):
+            caption_images = visible_images[:1] if record.get("sharedImageCaption") else visible_images
+            caption_images = [image for image in caption_images if not image.get("hideExamCaption")]
+            assert feet.count() == len(caption_images), (record["id"], width, feet.count(), len(caption_images))
+            for foot, image_data in zip(feet.all(), caption_images):
                 caption = image_data.get("examCaption", record.get("examCaption"))
                 caption_text = foot.locator("p").first
                 assert caption_text.inner_text() == (caption["text"] if caption else "(Sin descripción)")
@@ -814,11 +898,16 @@ def check_fitted_media_and_people(browser):
                 assert foot.evaluate("""node => {
                     const p = node.querySelector('p');
                     const style = getComputedStyle(p);
-                    const media = node.closest('figure').querySelector('.document-person-stage, .doc-image-crop, img, object');
+                    const source = node.closest('.document-full-source');
+                    const figure = node.closest('figure');
+                    const holder = figure || source.querySelector('.document-image-pair');
+                    const mediaBottom = figure
+                        ? figure.querySelector('.document-person-stage, .doc-image-crop, img, object').getBoundingClientRect().bottom
+                        : holder.getBoundingClientRect().bottom;
                     return parseFloat(style.fontSize) >= 18 && style.fontWeight === '400'
                         && style.fontStyle === 'normal' && style.fontFamily.startsWith('"PAU Caption"')
-                        && node.getBoundingClientRect().top >= media.getBoundingClientRect().bottom - 1
-                        && !!node.closest('.document-full-source');
+                        && node.getBoundingClientRect().top >= mediaBottom - 1
+                        && !!source;
                 }"""), record["id"]
             toggle = box.locator(".document-person-toggle")
             assert toggle.count() == bool(data), record["id"]
@@ -831,12 +920,29 @@ def check_fitted_media_and_people(browser):
                 assert abs(before["width"] - after["width"]) < 1 and abs(before["height"] - after["height"]) < 1
                 assert toggle.inner_text() == ("Ocultar símbolos" if "symbols" in data else "Ocultar personajes")
                 assert box.locator(".document-person-overlay").is_visible()
-                assert box.locator(".document-person-name").all_text_contents() == [
-                    person["name"] for person in data.get("symbols", data.get("people"))
-                ]
+                subjects = data.get("symbols", data.get("people"))
+                by_row = not data.get("symbols") and any(person.get("row") for person in subjects)
+                expected_names = []
+                for person in subjects:
+                    name = person["name"]
+                    if by_row and (person.get("region") or person.get("emphasis") == "strong"):
+                        name += "*"
+                    if person.get("region"):
+                        name += f" ({person['region']})"
+                    expected_names.append(name)
+                actual_names = box.locator(".document-person-name").all_text_contents()
+                assert actual_names == expected_names, (record["id"], actual_names, expected_names)
                 margins = width == 1440
-                assert box.locator(".document-person-bubble").first.is_visible()
-                assert box.locator(".document-person-names").is_visible()
+                assert box.locator(".document-person-bubble:not([hidden])").first.is_visible(), (
+                    record["id"], width
+                )
+                names = box.locator(".document-person-names")
+                if any(person.get("primary") for person in subjects):
+                    assert not names.is_visible(), record["id"]
+                    box.locator(".document-person-more").tap()
+                    assert names.is_visible(), record["id"]
+                else:
+                    assert names.is_visible(), record["id"]
                 assert box.locator(".document-person-point").count() == 0
                 assert page.locator(".document-person-sources").count() == 0
                 assert sorted(box.locator(".document-person-role").all_text_contents()) == sorted(
@@ -963,25 +1069,41 @@ def search_matches(query):
     def content(record):
         images = [image for image in [record.get("image"), record.get("tableImage")] if image]
         images += record.get("image", {}).get("additionalImages", [])
-        fields = [record["title"], record["date"], record["sourceCaption"], record["quality"], *record["tags"],
+        fields = [record.get("title", ""), record.get("date", ""), record.get("sourceCaption", ""),
+                  record.get("quality", ""), record.get("readingNote", ""), record.get("historicalNote", ""),
+                  *record.get("tags", []),
                   *record.get("text", []), record.get("examCaption", {}).get("text", "")]
+        if record.get("origin") == "propio":
+            fields += ["material propio", "resultados"]
+            if record.get("visualization") in ("elections", "municipal-turnout", "municipal-votes"):
+                fields.append("electorales")
         fields += [str(value) for appearance in record["appearances"] for value in (appearance["year"], appearance["exam"], appearance["route"])]
-        fields += [section[key] for section in record["commentary"] for key in ("title", "text")]
+        fields += [section.get(key, "") for section in record.get("commentary", [])
+                   for key in ("title", "text")]
         for image in images:
-            fields += [image.get(key, "") for key in ("alt", "reproductionNote")]
-            fields += [image.get("examCaption", {}).get("text", ""), image.get("attribution", {}).get("text", "")]
+            fields += [image.get(key, "") for key in ("alt", "reproductionNote", "editorialNote")]
+            fields += [image.get("examCaption", {}).get(key, "") for key in ("text", "note")]
+            fields += [image.get("attribution", {}).get("text", "")]
             annotations = image.get("annotations", {})
             fields += [annotations.get("note", "")]
             fields += [item[key] for item in annotations.get("people", []) + annotations.get("symbols", [])
                        for key in ("name", "role", "position")]
+        exam_caption = record.get("examCaption", {})
+        fields += [exam_caption.get("note", "")]
         table = record.get("table", {})
         fields += [table.get("caption", ""), *table.get("headers", []), *table.get("notes", [])]
         fields += [str(cell) for row in table.get("rows", []) for cell in row]
+        fields += [value for table in record.get("tables", []) for value in (
+            table.get("caption", ""), *table.get("headers", []),
+            *(str(cell) for row in table.get("rows", []) for cell in row),
+            *table.get("notes", []),
+        )]
+        fields += record.get("questions", [])
         fields += [content(version) for version in record.get("textVersions", [])]
         fields += record.get("studyCompilation", {}).get("text", []) if record.get("studyCompilation") else []
         return " ".join(fields)
     return [
-        document for document in DATA["documents"]
+        document for document in ALL_DOCUMENTS
         if all(normalize(word) in normalize(content(document)) for word in normalize(query).split())
     ]
 
@@ -1032,6 +1154,7 @@ def check_text_card(page):
         ).count()
         page.keyboard.press("Escape")
         assert opener.evaluate("(button) => button === document.activeElement")
+    page.wait_for_function("!location.hash.startsWith('#documento=')")
     opener.focus()
     page.keyboard.press("Enter")
     assert page.locator("#document-dialog").is_visible()
@@ -1592,7 +1715,29 @@ def run():
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"{BASE}/documentos.html")
         page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
-        assert page.locator(".document-card").count() == len(DATA["documents"])
+        expected_card_count = len(ALL_DOCUMENTS)
+        assert page.locator(".document-card").count() == expected_card_count
+        own_records = {record["id"]: record for record in OWN_DATA["documents"]}
+        for document_id in OWN_GOYA_PRINT_IDS:
+            record = own_records[document_id]
+            card = page.locator(f'.document-card[data-id="{document_id}"]')
+            assert card.count() == 1
+            preview_image = card.locator(".document-preview img")
+            assert preview_image.count() == 1
+            preview_image.evaluate("(image) => { image.loading = 'eager'; }")
+            preview_image.evaluate("(image) => image.decode()")
+            assert preview_image.evaluate("(image) => image.complete && image.naturalWidth === 1280")
+            card.locator(".document-open").click()
+            content = page.locator("#document-dialog-content")
+            assert record["title"] in content.inner_text()
+            assert "Ficha de la obra" in content.inner_text()
+            assert "Dominio público" in content.locator(".document-image-credits").text_content()
+            source_links = content.locator("a").evaluate_all("(links) => links.map(link => link.href)")
+            assert record["image"]["sourceUrl"] in source_links
+            assert record["dataSourceUrl"] in source_links
+            detail_image = content.locator("img").last
+            assert detail_image.evaluate("(image) => image.complete && image.naturalWidth === 1280")
+            page.locator(".document-close").click()
         check_card_badges(page)
         scope_text = page.locator("#document-scope").inner_text()
         exams = len({appearance["pdfUrl"] for record in DATA["documents"] for appearance in record["appearances"]})
@@ -1608,6 +1753,7 @@ def run():
         assert "fuera del comentario de documento del modelo 2026–27" in page.locator("#document-dialog-content").inner_text()
         assert "2013 · Reserva B extraordinaria · Opción A · Documento 2" in page.locator("#document-dialog .exam-pill").all_text_contents()
         page.locator(".document-close").click()
+        page.wait_for_function("!location.hash.startsWith('#documento=')")
         page.reload()
         page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
         assert page.locator("#document-block").input_value() == "4"
@@ -1618,7 +1764,7 @@ def run():
             for option in page.locator("#document-block option").evaluate_all(
                 "(options) => options.filter(option => option.value).map(option => ({value:option.value,text:option.textContent}))"
             )
-            if any(int(option["value"]) in document["blocks"] for document in DATA["documents"])
+            if any(int(option["value"]) in document["blocks"] for document in ALL_DOCUMENTS)
         ]
         check_dialog_scroll(page)
         check_reader_navigation(browser)
@@ -1626,7 +1772,9 @@ def run():
         page.locator('.document-card[data-id="mapa-desamortizacion-madoz"] .document-open').click()
         map_record = next(d for d in DATA["documents"] if d["id"] == "mapa-desamortizacion-madoz")
         assert page.locator("#document-dialog .document-exams .exam-pill").all_text_contents() == [
-            appearance_label(appearance) for appearance in map_record["appearances"]
+            appearance_label(appearance) for appearance in sorted(
+                map_record["appearances"], key=lambda item: (item["year"], appearance_priority(item)),
+            )
         ]
         assert page.locator(".document-original-link").get_attribute("href") == map_record["image"]["originalSrc"]
         assert page.locator(".document-corpus-link").get_attribute("href") == map_record["image"]["corpusSrc"]
@@ -1660,8 +1808,8 @@ def run():
             page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
             assert page.locator(f'[data-type="{selected_type}"]').get_attribute("aria-pressed") == "true"
             assert page.evaluate("sessionStorage.getItem('pau-he.document-type')") == selected_type
-            expected_count = len(DATA["documents"]) if selected_type == "all" else sum(
-                document["type"] == selected_type for document in DATA["documents"]
+            expected_count = len(ALL_DOCUMENTS) if selected_type == "all" else sum(
+                document["type"] == selected_type for document in ALL_DOCUMENTS
             )
             assert page.locator(".document-card").count() == expected_count
             heading = page.locator(".document-block-heading h2").first
@@ -1761,7 +1909,7 @@ def run():
                     }));
                 }""")
                 for geometry in geometries:
-                    document = next(item for item in DATA["documents"] if item["id"] == geometry["id"])
+                    document = next(item for item in ALL_DOCUMENTS if item["id"] == geometry["id"])
                     expected_table = bool(document.get("tableImage") or document.get("image", {}).get("kind") == "table")
                     assert geometry["table"] == expected_table, (width, geometry)
                     assert geometry["horizontal"] <= 1, (width, geometry)
@@ -1815,7 +1963,7 @@ def run():
         assert page.get_by_role("link", name="Ver reproducción anterior de El Debate", exact=True).get_attribute("href") == casas_viejas["image"]["corpusSrc"]
         page.locator(".document-close").click()
         page.locator('[data-type="imagen"]').click()
-        assert page.locator(".document-card").count() == sum(document["type"] == "imagen" for document in DATA["documents"])
+        assert page.locator(".document-card").count() == sum(document["type"] == "imagen" for document in ALL_DOCUMENTS)
         page.locator("#document-search").fill("GOYA")
         assert page.locator(".document-card").count() == len(search_matches("GOYA"))
         opener = page.locator(f'.document-card[data-id="{GOYA_DOCUMENT["id"]}"] .document-open')
@@ -1857,15 +2005,7 @@ def run():
         assert "Formato histórico, anterior a 2026" not in page.locator("#document-dialog-content").inner_text()
         pills = page.locator("#document-dialog-content > .document-exams .exam-pill")
         assert pills.count() == len(GOYA_DOCUMENT["appearances"])
-        assert pills.all_text_contents() == [
-            " · ".join(part for part in (
-                str(appearance["year"]),
-                re.sub(rf"^{appearance['year']}\s+", "", appearance["exam"]),
-                "" if appearance["route"].endswith("sin cotejar") else appearance["route"],
-                f"Documento {appearance['document']}",
-            ) if part)
-            for appearance in GOYA_DOCUMENT["appearances"]
-        ]
+        assert pills.all_text_contents() == appearance_labels(GOYA_DOCUMENT["appearances"])
         assert pills.locator("a").count() == 0
         assert "DM Mono" in pills.first.evaluate("(node) => getComputedStyle(node).fontFamily")
         assert pills.first.evaluate("(node) => getComputedStyle(node).borderRadius") == "999px"
@@ -1928,7 +2068,9 @@ def run():
         assert page.locator(".document-reproduction-note").inner_text() == official["image"]["reproductionNote"]
         assert page.get_by_role("link", name="Ver recorte del PDF original", exact=True).get_attribute("href") == official["image"]["originalSrc"]
         assert page.locator("#document-dialog-content > .document-exams .exam-pill").all_text_contents() == [
-            appearance_label(appearance) for appearance in official["appearances"]
+            appearance_label(appearance) for appearance in sorted(
+                official["appearances"], key=lambda item: (item["year"], appearance_priority(item)),
+            )
         ]
         official_details = page.locator(".document-table-details")
         official_details.locator("summary").click()
@@ -1941,7 +2083,8 @@ def run():
         image = page.locator(".document-full-source img")
         assert image.evaluate("(node) => [node.naturalWidth, node.naturalHeight]") == [1492, 1088]
         check_collection_link(page, desamortizaciones)
-        assert page.locator("#document-dialog-content > .document-exams .exam-pill").first.inner_text() == "2008 · Examen 6 · Opción A · Documento 2"
+        assert page.locator("#document-dialog-content > .document-exams .exam-pill").all_text_contents() == \
+            appearance_labels(desamortizaciones["appearances"])
         page.locator(".document-close").click()
         page.locator("#document-reset").click()
         page.locator("#document-search").fill("constitucion")
@@ -1962,14 +2105,15 @@ def run():
         topic_search = page.locator("#document-topic-search")
         topic_sort = page.locator("#document-topic-sort")
         topic_toggle = page.locator("#document-topic-toggle")
-        all_topics = {tag for document in DATA["documents"] for tag in document["tags"]}
+        all_topics = {tag for document in ALL_DOCUMENTS for tag in document["tags"]}
         topic_stats = topic_statistics()
         representation_count = topic_stats["Representación política"][0]
         representation_label = (
             f"Representación política: {representation_count} "
             f"{'aparición' if representation_count == 1 else 'apariciones'} en 1 ficha del corpus"
         )
-        assert page.locator("#document-topics button").nth(1).inner_text().startswith("1808 (")
+        assert any(label.startswith("1808 (") for label in
+                   page.locator("#document-topics button.document-topic-bubble").all_text_contents())
         assert topic_toggle.is_visible()
         assert topic_toggle.inner_text() == "Ver más ↓"
         reset_button = page.locator("#document-reset")
@@ -2006,7 +2150,8 @@ def run():
         assert topic_stats[first_chronological][1] == min(dated_topics)
         topic_sort.select_option("alphabetical")
         assert topic_toggle.get_attribute("aria-expanded") == "true"
-        assert page.locator("#document-topics button").nth(1).inner_text().startswith("1808 (")
+        assert any(label.startswith("1808 (") for label in
+                   page.locator("#document-topics button.document-topic-bubble").all_text_contents())
         assert page.locator("#document-topics button.document-topic-bubble").count() == len(all_topics)
         topic_search.fill("representacion")
         assert page.locator("#document-topics button.document-topic-bubble").count() == 1
@@ -2037,7 +2182,7 @@ def run():
         assert len(paragraphs) == 9
         page.locator(".document-close").click()
         page.select_option("#document-block", "12")
-        assert page.locator(".document-card").count() == sum(12 in document["blocks"] for document in DATA["documents"])
+        assert page.locator(".document-card").count() == sum(12 in document["blocks"] for document in ALL_DOCUMENTS)
         page.get_by_role("button", name="Ver documento: El preámbulo de la Constitución de 1978", exact=True).click()
         paragraphs = page.locator(".document-full-source > blockquote p").all_text_contents()
         assert "orden económico y social justo." in paragraphs[2]
@@ -2046,7 +2191,7 @@ def run():
         assert len(paragraphs) == 9
         page.locator(".document-close").click()
         page.select_option("#document-block", "11")
-        assert page.locator(".document-card").count() == sum(11 in document["blocks"] for document in DATA["documents"])
+        assert page.locator(".document-card").count() == sum(11 in document["blocks"] for document in ALL_DOCUMENTS)
         page.locator("#document-search").fill("zzsincoincidenciaszz")
         assert page.locator(".document-card").count() == 0
         assert page.locator("#document-empty").is_visible()
@@ -2058,6 +2203,7 @@ def run():
         page.locator(f'.document-card[data-id="{TEXT_DOCUMENT["id"]}"] .document-open').click()
         assert page.locator(".document-full-source > blockquote p").count() == len(reading_paragraphs(TEXT_DOCUMENT))
         page.locator(".document-close").click()
+        page.wait_for_function("!location.hash.startsWith('#documento=')")
         page.goto(f"{BASE}/documentos.html?bloque=5")
         page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
         assert page.locator("#document-block").input_value() == "5"
@@ -2119,7 +2265,7 @@ def run():
         multi_page.route("**/data/documentos.json", lambda route: route.fulfill(json=multi))
         multi_page.goto(f"{BASE}/documentos.html")
         multi_page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
-        assert multi_page.locator(".document-card").count() == len(DATA["documents"])
+        assert multi_page.locator(".document-card").count() == len(ALL_DOCUMENTS)
         assert multi_page.locator(
             f'.document-card[data-id="{multi_target["id"]}"] .document-exams .exam-pill'
         ).count() == expected_appearances
@@ -2131,7 +2277,7 @@ def run():
         multi_page.locator(".document-close").click()
         multi_page.select_option("#document-block", "6")
         assert multi_page.locator(".document-card").count() == sum(
-            6 in document["blocks"] for document in DATA["documents"]
+            6 in document["blocks"] for document in ALL_DOCUMENTS
         ) + 1
         assert multi_page.locator(".document-block-heading h2").inner_text().startswith("Bloque 6 ·")
         multi_context.close()
@@ -2177,7 +2323,7 @@ def run():
         offline.set_offline(True)
         offline_page.goto(f"{BASE}/documentos.html")
         offline_page.wait_for_selector("#document-grid[aria-busy=false]", state="attached")
-        assert offline_page.locator(".document-card").count() == len(DATA["documents"])
+        assert offline_page.locator(".document-card").count() == len(ALL_DOCUMENTS)
         offline_page.locator(".document-preview img").evaluate_all("(images) => images.forEach(image => image.loading = 'eager')")
         offline_page.wait_for_function("Array.from(document.querySelectorAll('.document-preview img')).every(image => image.complete && image.naturalWidth > 0)")
         assert offline_page.locator(".site-footer .credit").evaluate("(node) => getComputedStyle(node).fontSize") == "13px"

@@ -2127,5 +2127,77 @@
     ],
     "solucion": null,
     "revisada": false
+  },
+  {
+    "id": "q-1996-titular-ordinaria-guerra-cuba-crisis-1898",
+    "bloque": 7,
+    "agrupacion": "II",
+    "anio": 1996,
+    "anios": [
+      1996
+    ],
+    "convocatoria": "1996 · Titular ordinaria",
+    "pregunta": "Relaciona la Guerra de Cuba con la crisis ideológica que atraviesa España en 1898.",
+    "subpregunta": "",
+    "tags": [
+      "Guerra de Cuba",
+      "Crisis de 1898"
+    ],
+    "solucion": null,
+    "revisada": false
+  },
+  {
+    "id": "q-1996-titular-ordinaria-intervencion-norteamericana-cuba",
+    "bloque": 7,
+    "agrupacion": "II",
+    "anio": 1996,
+    "anios": [
+      1996
+    ],
+    "convocatoria": "1996 · Titular ordinaria",
+    "pregunta": "¿Cómo se explica la intervención norteamericana en la guerra de Cuba?",
+    "subpregunta": "",
+    "tags": [
+      "Guerra de Cuba",
+      "Intervención norteamericana"
+    ],
+    "solucion": null,
+    "revisada": false
+  },
+  {
+    "id": "q-1996-titular-ordinaria-balance-guerra-civil",
+    "bloque": 10,
+    "agrupacion": "III",
+    "anio": 1996,
+    "anios": [
+      1996
+    ],
+    "convocatoria": "1996 · Titular ordinaria",
+    "pregunta": "Establece un balance económico, social, político e ideológico de la Guerra Civil.",
+    "subpregunta": "",
+    "tags": [
+      "Guerra Civil española",
+      "Consecuencias de la Guerra Civil"
+    ],
+    "solucion": null,
+    "revisada": false
+  },
+  {
+    "id": "q-1996-titular-ordinaria-espana-segunda-guerra-mundial",
+    "bloque": 11,
+    "agrupacion": "III",
+    "anio": 1996,
+    "anios": [
+      1996
+    ],
+    "convocatoria": "1996 · Titular ordinaria",
+    "pregunta": "¿Cómo se vivió desde España la Segunda Guerra Mundial?",
+    "subpregunta": "",
+    "tags": [
+      "España durante la Segunda Guerra Mundial",
+      "Segunda Guerra Mundial"
+    ],
+    "solucion": null,
+    "revisada": false
   }
 ]

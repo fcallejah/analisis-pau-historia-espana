@@ -75,7 +75,7 @@ class DocumentCorpusTests(unittest.TestCase):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         own = json.loads((ROOT / "data/documentos-propios.json").read_text())["documents"]
         records = {record["id"]: record for record in own}
-        self.assertEqual(len(records), 23)
+        self.assertEqual(len(records), 27)
         self.assertFalse(set(records) & {record["id"] for record in data["documents"]})
         self.assertTrue(all("appearances" not in record for record in own))
         general_years = {1931, 1933, 1936, 1979, 1982, 1986, 1989, 1993,
@@ -167,6 +167,30 @@ class DocumentCorpusTests(unittest.TestCase):
         caption = exam["image"]["examCaption"]
         self.assertIn("Artola, Miguel: Enciclopedia de Historia de España. Alianza Ed. 1993", caption["text"])
         self.assertEqual(caption["emphasis"], ["Enciclopedia de Historia de España"])
+
+    def test_goya_disaster_prints_are_local_sourced_images(self):
+        own = json.loads((ROOT / "data/documentos-propios.json").read_text())["documents"]
+        records = {record["id"]: record for record in own}
+        expected = {
+            "propio-goya-desastres-33-que-hay-que-hacer-mas": (1280, 951, "https://fundaciongoyaenaragon.es/obra/775"),
+            "propio-goya-desastres-30-estragos-de-la-guerra": (1280, 1068, "https://fundaciongoyaenaragon.es/obra/771"),
+            "propio-goya-desastres-36-tampoco": (1280, 970, "https://fundaciongoyaenaragon.es/obra/778"),
+            "propio-goya-desastres-19-ya-no-hay-tiempo": (1280, 905, "https://fundaciongoyaenaragon.es/obra/749"),
+        }
+        sw = (ROOT / "sw.js").read_text()
+        for document_id, (width, height, source_url) in expected.items():
+            with self.subTest(document=document_id):
+                record = records[document_id]
+                image = record["image"]
+                self.assertEqual(record["visualization"], "image")
+                self.assertEqual((record["blocks"], record["unitIds"]), ([5], ["ii-1"]))
+                self.assertEqual((image["width"], image["height"]), (width, height))
+                self.assertEqual(image_dimensions(ROOT / image["src"]), (width, height))
+                self.assertEqual(record["dataSourceUrl"], source_url)
+                self.assertTrue(image["sourceUrl"].startswith("https://commons.wikimedia.org/wiki/File:"))
+                self.assertEqual(image["attribution"]["license"], "Dominio público")
+                self.assertEqual(image["examCaption"]["emphasis"], ["Los desastres de la guerra"])
+                self.assertIn(f'"./{image["src"]}"', sw)
 
     def test_fernando_vii_reveal_context(self):
         data = json.loads((ROOT / "data/documentos.json").read_text())
@@ -1620,6 +1644,7 @@ class DocumentCorpusTests(unittest.TestCase):
             "exaltacion-franco": (207.11, 315.99, 521.67, 315.99, -162.05, 0),
             "general-valeriano-weyler": (467.92, 627.5, 467.92, 671.21, 0, 0),
             "isabel-ii-jura-constitucion-1837": (425, 355, 508, 434.32, -42, -41.26),
+            "godoy-napoleon-montaje-apuntes": (1470, 1420, 1820, 2048, -150, -310),
             "azana-homenaje-coruna-franco": (548.5, 362.12, 1068.6, 617.73, -520.1, -23.08),
             "nuncio-antoniutti-1956": (864, 644, 878, 658, -5, -8),
             "casas-viejas-detenciones-1933": (490, 432, 771, 567, -112, -128),

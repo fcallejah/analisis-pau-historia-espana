@@ -4,7 +4,10 @@
   const status = document.getElementById("exam-generator-status");
   const error = document.getElementById("exam-generator-error");
   const preview = document.getElementById("exam-preview");
-  const generateButtons = [...document.querySelectorAll(".exam-generate")];
+  const generateButtons = [...document.querySelectorAll(".exam-generate:not(.exam-custom-submit)")];
+  const customButton = document.getElementById("exam-generate-custom");
+  const includeCustomQuestions = document.getElementById("exam-custom-include-questions");
+  const customQuestionFields = document.getElementById("exam-custom-question-fields");
   const saveButtons = [...document.querySelectorAll(".exam-save-pdf")];
   const saveFooter = document.getElementById("exam-save-footer");
   const headerTemplate = document.getElementById("exam-paper-header-template");
@@ -31,6 +34,7 @@
   let records;
   let questions;
   let activeExam = null;
+  let pendingGeneration = "random";
 
   function centerDocumentRows() {
     if (!mobileDocuments.matches) return;
@@ -47,6 +51,7 @@
       generateButton.querySelector(".exam-generate-icon").toggleAttribute("hidden", !canRegenerate);
       generateButton.disabled = disabled;
     });
+    customButton.disabled = disabled;
     const hasExam = Boolean(activeExam);
     saveButtons.forEach((saveButton) => { saveButton.hidden = !hasExam; });
     saveFooter.hidden = !hasExam;
@@ -60,6 +65,12 @@
   function showNotice(message) {
     error.replaceChildren(make("p", "", message));
     error.hidden = false;
+  }
+
+  function showCustomizerError(message) {
+    error.replaceChildren(make("p", "", message));
+    error.hidden = false;
+    status.textContent = "Revisa las opciones del simulacro personalizado.";
   }
 
   function showError(message) {
@@ -77,6 +88,7 @@
     error.hidden = true;
     status.textContent = "Cargando las preguntas y los documentos disponibles…";
     generateButtons.forEach((generateButton) => { generateButton.disabled = true; });
+    customButton.disabled = true;
     try {
       if (!Array.isArray(window.pauPracticeBank) || window.pauPracticeBank.length === 0) {
         throw new Error("No está disponible el banco de preguntas cortas.");
@@ -106,9 +118,12 @@
       if (!curriculum.some((unit) => unit.group === "II") || !curriculum.some((unit) => unit.group === "III")) {
         throw new Error("No se han encontrado temas de las Agrupaciones II y III.");
       }
+      initializeCustomizer();
+      customButton.disabled = false;
       const restored = restoreStoredExam();
       if (restored.exam) {
         activeExam = restored.exam;
+        restoreCustomizer(activeExam);
         renderExam(activeExam);
         setButtonState("Generar otro simulacro", true, false);
         status.textContent = "Se ha recuperado el último simulacro guardado.";
@@ -130,6 +145,129 @@
       if (record.type === "texto") return examSourceParagraphs(record).length > 0;
       return ["imagen", "grafico"].includes(record.type) && Boolean(record.image?.src);
     });
+  }
+
+  function populateSelect(id, items, label, valueForItem, searchTextForItem = label) {
+    const select = document.getElementById(id);
+    select.replaceChildren(new Option("Selecciona…", ""));
+    items.forEach((item) => {
+      const option = new Option(label(item), valueForItem(item));
+      option.dataset.search = searchTextForItem(item);
+      select.add(option);
+    });
+  }
+
+  function bindSelectSearch(searchId, selectId) {
+    const search = document.getElementById(searchId);
+    const select = document.getElementById(selectId);
+    const options = [...select.options].map((option) => ({
+      label: option.textContent,
+      value: option.value,
+      searchText: option.dataset.search || option.textContent,
+    }));
+    const filter = () => {
+      const query = normalize(search.value);
+      const selectedValue = select.value;
+      const matches = options.filter((option, index) =>
+        index === 0 || !query || normalize(option.searchText).includes(query));
+      if (selectedValue && !matches.some((option) => option.value === selectedValue)) {
+        const selected = options.find((option) => option.value === selectedValue);
+        if (selected) matches.splice(1, 0, selected);
+      }
+      select.replaceChildren(...matches.map((option) => new Option(option.label, option.value)));
+      select.value = matches.some((option) => option.value === selectedValue) ? selectedValue : "";
+    };
+    search.addEventListener("input", filter);
+    select.addEventListener("change", () => {
+      search.value = "";
+      filter();
+    });
+  }
+
+  function initializeCustomizer() {
+    questions.forEach(({ block, bank }) => {
+      const selectId = `exam-custom-question-choice-${block}`;
+      populateSelect(selectId, bank, (prompt) => prompt, (prompt) => prompt);
+      bindSelectSearch(`exam-custom-question-search-${block}`, selectId);
+      document.getElementById(selectId).addEventListener("change", (event) => {
+        if (event.currentTarget.value) {
+          document.getElementById(`exam-custom-question-${block}`).value = event.currentTarget.value;
+        }
+      });
+    });
+    const specifications = [
+      { route: "a", documentGroup: "II", themeGroup: "III" },
+      { route: "b", documentGroup: "III", themeGroup: "II" },
+    ];
+    specifications.forEach(({ route, documentGroup, themeGroup }) => {
+      const documents = getDocuments(documentGroup);
+      const themes = curriculum.filter((unit) => unit.group === themeGroup);
+      [1, 2].forEach((number) => {
+        const documentId = `exam-custom-${route}-document-${number}`;
+        const themeId = `exam-custom-${route}-theme-${number}`;
+        populateSelect(
+          documentId,
+          documents,
+          (record) => record.title,
+          (record) => record.id,
+          (record) => [
+            record.title,
+            record.date,
+            record.sourceCaption,
+            ...(record.tags || []),
+            ...(record.commentary || []).flatMap((section) => [section.title, section.text]),
+          ].join(" "),
+        );
+        bindSelectSearch(`${documentId}-search`, documentId);
+        populateSelect(
+          themeId,
+          themes,
+          (unit) => `Bloque ${unit.block} · Subbloque ${unit.number}: ${unit.title}`,
+          (unit) => unit.id,
+        );
+        bindSelectSearch(`${themeId}-search`, themeId);
+      });
+    });
+    includeCustomQuestions.addEventListener("change", () => {
+      customQuestionFields.hidden = !includeCustomQuestions.checked;
+      customQuestionFields.querySelectorAll("input, select, textarea").forEach((field) => {
+        field.disabled = !includeCustomQuestions.checked;
+      });
+    });
+    customQuestionFields.querySelectorAll("input, select, textarea").forEach((field) => {
+      field.disabled = !includeCustomQuestions.checked;
+    });
+    customQuestionFields.hidden = !includeCustomQuestions.checked;
+  }
+
+  function restoreCustomizer(exam) {
+    if (exam.mode !== "custom") return;
+    includeCustomQuestions.checked = exam.questions.length > 0;
+    customQuestionFields.hidden = !includeCustomQuestions.checked;
+    customQuestionFields.querySelectorAll("input, select, textarea").forEach((field) => {
+      field.disabled = !includeCustomQuestions.checked;
+    });
+    customQuestionFields.querySelectorAll('input[type="search"]').forEach((field) => {
+      field.value = "";
+    });
+    customQuestionFields.querySelectorAll("textarea").forEach((field, index) => {
+      field.value = exam.questions[index]?.prompt || "";
+    });
+    questions.forEach(({ block, bank }) => {
+      const prompt = exam.questions.find((question) => question.block === block)?.prompt;
+      const select = document.getElementById(`exam-custom-question-choice-${block}`);
+      select.value = prompt ? bank.find((option) => normalize(option) === normalize(prompt)) || "" : "";
+    });
+    exam.routes.forEach(({ route, documents, themes }) => {
+      const key = route.toLocaleLowerCase("es");
+      documents.forEach((record, index) => {
+        document.getElementById(`exam-custom-${key}-document-${index + 1}`).value = record.id;
+      });
+      themes.forEach((unit, index) => {
+        document.getElementById(`exam-custom-${key}-theme-${index + 1}`).value = unit.id;
+      });
+    });
+    document.getElementById("exam-customizer").open = true;
   }
 
   function makeQuestionList(selectedQuestions) {
@@ -236,6 +374,7 @@
     themes.forEach((unit) => {
       const item = make("li", "exam-theme");
       item.dataset.group = unit.group;
+      item.dataset.themeId = unit.id;
       const title = unit.title.trim();
       item.append(make("p", "", /[.!?…]$/.test(title) ? title : `${title}.`));
       list.append(item);
@@ -273,16 +412,18 @@
     return table;
   }
 
-  function makeExamInstructions() {
+  function makeExamInstructions(includeQuestions) {
     const box = make("table", "exam-paper-instructions");
     box.setAttribute("aria-label", "Instrucciones del examen");
     const body = make("tbody");
     const instructions = [
       "a) Duración: 1 hora y 30 minutos.",
-      "b) Todas las cuestiones deben responderse en el papel entregado para la realización del examen y nunca en los folios que contienen los enunciados.",
+      includeQuestions
+        ? "b) Todas las cuestiones deben responderse en el papel entregado para la realización del examen y nunca en los folios que contienen los enunciados."
+        : "b) Todas las respuestas deben escribirse en el papel entregado para la realización del examen y nunca en los folios que contienen los enunciados.",
       "c) Este examen está estructurado en bloques. Deberá responder a lo que se indica en cada bloque.",
       "d) La valoración de cada apartado se indica en este.",
-      "e) La falta de adecuación a lo solicitado en el enunciado de las distintas preguntas, la coherencia, cohesión, corrección gramatical, léxica y ortográfica, así como su presentación de las respuestas dadas por el alumnado podrán reducir la puntuación del conjunto de los tres bloques hasta 1 punto.",
+      `e) La falta de adecuación a lo solicitado en el enunciado de las distintas preguntas, la coherencia, cohesión, corrección gramatical, léxica y ortográfica, así como su presentación de las respuestas dadas por el alumnado podrán reducir la puntuación del conjunto de los ${includeQuestions ? "tres" : "dos"} bloques hasta 1 punto.`,
     ];
     const firstRow = make("tr");
     const heading = make("th", "exam-paper-instructions-title", "Instrucciones:");
@@ -354,15 +495,16 @@
   }
 
   function hydrateExam(saved) {
-    if (!saved || saved.version !== 1 || !Array.isArray(saved.questions) || !Array.isArray(saved.routes)
-        || saved.questions.length !== 4 || saved.routes.length !== 2) {
+    if (!saved || ![1, 2].includes(saved.version) || !Array.isArray(saved.questions) || !Array.isArray(saved.routes)
+        || saved.routes.length !== 2 || (saved.version === 1 && saved.questions.length !== 4)
+        || (saved.version === 2 && (saved.mode !== "custom" || ![0, 4].includes(saved.questions.length)))) {
       throw new Error("El simulacro guardado tiene un formato no válido.");
     }
     const selectedQuestions = saved.questions.map((entry, index) => {
       const expectedBlock = index + 1;
-      if (!entry || entry.block !== expectedBlock || typeof entry.prompt !== "string"
-          || !questions[index].bank.includes(entry.prompt)) {
-        throw new Error("El simulacro guardado ya no coincide con el banco de preguntas.");
+      if (!entry || entry.block !== expectedBlock || typeof entry.prompt !== "string" || !entry.prompt.trim()
+          || (saved.version === 1 && !questions[index].bank.includes(entry.prompt))) {
+        throw new Error("El simulacro guardado ya no coincide con las preguntas disponibles.");
       }
       return { block: expectedBlock, prompt: entry.prompt };
     });
@@ -398,7 +540,7 @@
       }
       return { ...specification, documents, themes };
     });
-    return { version: 1, questions: selectedQuestions, routes };
+    return { version: saved.version, mode: saved.version === 2 ? "custom" : "random", questions: selectedQuestions, routes };
   }
 
   function restoreStoredExam() {
@@ -423,7 +565,8 @@
 
   function persistExam(exam) {
     const saved = {
-      version: 1,
+      version: exam.mode === "custom" ? 2 : 1,
+      ...(exam.mode === "custom" ? { mode: "custom" } : {}),
       questions: exam.questions,
       routes: exam.routes.map(({ route, documentGroup, themeGroup, documents: routeDocuments, themes: routeThemes }) => ({
         route,
@@ -461,29 +604,80 @@
       if (routeThemes.length < 2) throw new Error(`No quedan dos temas para la Agrupación ${themeGroup}.`);
       return { route, documentGroup, themeGroup, documents: routeDocuments, themes: routeThemes };
     });
-    return { version: 1, questions: selectedQuestions, routes };
+    return { version: 1, mode: "random", questions: selectedQuestions, routes };
+  }
+
+  function readCustomExam() {
+    const selectedQuestions = includeCustomQuestions.checked
+      ? [1, 2, 3, 4].map((block) => ({
+        block,
+        prompt: document.getElementById(`exam-custom-question-${block}`).value.trim(),
+      }))
+      : [];
+    if (selectedQuestions.some(({ prompt }) => !prompt)) {
+      throw new Error("Escribe las cuatro cuestiones o desactiva «Incluir las cuatro cuestiones».");
+    }
+
+    const specifications = [
+      { route: "A", key: "a", documentGroup: "II", themeGroup: "III" },
+      { route: "B", key: "b", documentGroup: "III", themeGroup: "II" },
+    ];
+    const usedDocuments = new Set();
+    const routes = specifications.map(({ route, key, documentGroup, themeGroup }) => {
+      const availableDocuments = new Map(getDocuments(documentGroup).map((record) => [record.id, record]));
+      const availableThemes = new Map(curriculum
+        .filter((unit) => unit.group === themeGroup)
+        .map((unit) => [unit.id, unit]));
+      const documentIds = [1, 2].map((number) =>
+        document.getElementById(`exam-custom-${key}-document-${number}`).value);
+      const themeIds = [1, 2].map((number) =>
+        document.getElementById(`exam-custom-${key}-theme-${number}`).value);
+      const documents = documentIds.map((id) => availableDocuments.get(id));
+      const themes = themeIds.map((id) => availableThemes.get(id));
+      if (documents.some((record) => !record) || new Set(documentIds).size !== 2) {
+        throw new Error(`Elige dos documentos distintos para el itinerario ${route}.`);
+      }
+      if (documents.some((record) => usedDocuments.has(record.id))) {
+        throw new Error("No se puede repetir un documento en los dos itinerarios.");
+      }
+      documents.forEach((record) => usedDocuments.add(record.id));
+      if (themes.some((unit) => !unit) || new Set(themeIds).size !== 2) {
+        throw new Error(`Elige dos subbloques distintos para el itinerario ${route}.`);
+      }
+      return { route, documentGroup, themeGroup, documents, themes };
+    });
+    return { version: 2, mode: "custom", questions: selectedQuestions, routes };
   }
 
   function renderExam(exam) {
     const paper = make("article", "exam-paper");
     paper.setAttribute("aria-label", "Simulacro de examen completo");
     paper.append(headerTemplate.content.cloneNode(true));
-    paper.append(makeExamInstructions());
-    paper.append(make("p", "exam-block-intro", "El examen consta de TRES BLOQUES (CUESTIONES, DOCUMENTO Y TEMA) que deberán responderse según lo indicado"));
-    paper.append(make("h3", "exam-route-title exam-common-title", "COMÚN A AMBOS ITINERARIOS"));
-    const common = make("section", "exam-common");
-    const commonInstruction = make("p", "exam-instruction");
-    commonInstruction.append(
-      "Responda a ",
-      make("strong", "", "DOS de las cuatro cuestiones"),
-      " planteadas:",
-    );
-    common.append(
-      make("h3", "exam-part-title", "I. CUESTIONES (hasta 3 puntos en total, de 0 a 1,5 puntos por pregunta respondida)"),
-      commonInstruction,
-      makeQuestionList(exam.questions),
-    );
-    paper.append(common);
+    const hasQuestions = exam.questions.length > 0;
+    const statusLabel = paper.querySelector(".exam-paper-status");
+    statusLabel.textContent = exam.mode === "custom"
+      ? "SIMULACRO PERSONALIZADO · MATERIAL DE PRÁCTICA"
+      : "SIMULACRO ALEATORIO · MATERIAL DE PRÁCTICA";
+    paper.append(makeExamInstructions(hasQuestions));
+    paper.append(make("p", "exam-block-intro", hasQuestions
+      ? "El examen consta de TRES BLOQUES (CUESTIONES, DOCUMENTO Y TEMA) que deberán responderse según lo indicado"
+      : "El examen consta de DOS BLOQUES (DOCUMENTO Y TEMA) que deberán responderse según lo indicado"));
+    if (hasQuestions) {
+      paper.append(make("h3", "exam-route-title exam-common-title", "COMÚN A AMBOS ITINERARIOS"));
+      const common = make("section", "exam-common");
+      const commonInstruction = make("p", "exam-instruction");
+      commonInstruction.append(
+        "Responda a ",
+        make("strong", "", "DOS de las cuatro cuestiones"),
+        " planteadas:",
+      );
+      common.append(
+        make("h3", "exam-part-title", "I. CUESTIONES (hasta 3 puntos en total, de 0 a 1,5 puntos por pregunta respondida)"),
+        commonInstruction,
+        makeQuestionList(exam.questions),
+      );
+      paper.append(common);
+    }
     const routeChoice = make("p", "exam-route-choice");
     routeChoice.append(
       "Elija\u00a0",
@@ -519,16 +713,50 @@
     }
   }
 
+  function generateCustom() {
+    if (customButton.disabled) return;
+    let nextExam;
+    try {
+      nextExam = readCustomExam();
+    } catch (reason) {
+      showCustomizerError(reason instanceof Error ? reason.message : "No se pudo validar el simulacro personalizado.");
+      return;
+    }
+    setButtonState("Preparando simulacro…", false, true);
+    error.hidden = true;
+    try {
+      renderExam(nextExam);
+      preview.querySelector(".exam-paper").classList.add("exam-paper-reveal");
+      activeExam = nextExam;
+      const storageWarning = persistExam(activeExam);
+      setButtonState("Generar otro simulacro", true, false);
+      status.textContent = storageWarning
+        ? "Simulacro personalizado generado, pero no se conservará al recargar."
+        : "Simulacro personalizado generado y guardado en este navegador.";
+      if (storageWarning) showNotice(storageWarning);
+    } catch (reason) {
+      showError(reason instanceof Error ? reason.message : "No se pudo generar el simulacro personalizado.");
+    }
+  }
+
   generateButtons.forEach((generateButton) => generateButton.addEventListener("click", () => {
+    pendingGeneration = "random";
     if (activeExam) confirmDialog.showModal();
     else generate();
   }));
+  customButton.addEventListener("click", () => {
+    pendingGeneration = "custom";
+    if (activeExam) confirmDialog.showModal();
+    else generateCustom();
+  });
   saveButtons.forEach((saveButton) => saveButton.addEventListener("click", saveExamAsPdf));
   confirmDialog.addEventListener("submit", (event) => {
-    if (event.submitter?.value !== "regenerate") return;
+    const action = event.submitter?.value;
+    if (action !== "regenerate") return;
     event.preventDefault();
-    confirmDialog.close("regenerate");
-    generate();
+    confirmDialog.close(action);
+    if (pendingGeneration === "custom") generateCustom();
+    else generate();
   });
 
   load();

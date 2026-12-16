@@ -57,15 +57,22 @@
     content.append(note);
   }
 
-  function addUnificationNote() {
+  function addLogseArchiveNote(year, placeholderCount) {
     const note = document.createElement("p");
-    const link = document.createElement("a");
-    note.append("En el curso 1995–96 se unificaron las pruebas de acceso a la universidad en Andalucía. Fuente: \"");
-    link.href = "https://dialnet.unirioja.es/servlet/articulo?codigo=234674";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Las pruebas de Geología en la selectividad de Andalucía antes y después del distrito único";
-    note.append(link, "\"");
+    note.append("El paso del COU (Historia del Mundo Contemporáneo) a la LOGSE (Historia de España) fue gradual, entre 1993–94 y 2000–01. Este almacén reconstruye solo los modelos LOGSE andaluces.");
+    if (year <= 1999 && placeholderCount > 0) {
+      const count = placeholderCount === 6 ? "seis" : placeholderCount === 5 ? "cinco" : placeholderCount;
+      note.append(` Los ${count} huecos son orientativos.`);
+    }
+    if (year < 1996) {
+      note.append(" En 1995–96 se unificaron las pruebas de acceso a la universidad en Andalucía. Fuente: ");
+      const link = document.createElement("a");
+      link.href = "https://dialnet.unirioja.es/servlet/articulo?codigo=234674";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Las pruebas de Geología en la selectividad de Andalucía antes y después del distrito único";
+      note.append(link, ".");
+    }
     content.append(note);
   }
 
@@ -84,6 +91,12 @@
 
   function getExams(documents, year) {
     const exams = new Map();
+    if (year === 1996) {
+      exams.set("assets/documentos/1995-1996-titular-ordinaria.pdf", "Titular ordinaria");
+    }
+    if (year === 2000) {
+      exams.set("assets/documentos/1999-2000-titular-ordinaria.pdf", "Titular ordinaria");
+    }
     if (year >= 2017 && year <= 2026) {
       for (const [reference, id] of shortExamDriveIds) {
         if (!reference.startsWith(`${year} · `) || reference.endsWith("· Modelo PAU")) continue;
@@ -103,7 +116,7 @@
     }
     return [...exams].map(([url, label]) => ({
       url,
-      label: `${label}${year === 2001 || year === 2006 ? " · reconstruido" : ""}`,
+      label: `${label}${[2001, 2006].includes(year) ? " · reconstruido" : ""}`,
     })).sort((a, b) => examOrder(a.label) - examOrder(b.label)
       || sessionOrder(a.label) - sessionOrder(b.label)
       || a.label.localeCompare(b.label, "es", { numeric: true }));
@@ -117,7 +130,14 @@
     right.disabled = !orientations.has(year - 1);
     left.textContent = left.disabled ? "← Sin curso" : `← ${year}–${year + 1}`;
     right.textContent = right.disabled ? "Sin curso →" : `${year - 2}–${year - 1} →`;
-    title.textContent = `Curso ${year - 1}–${String(year).slice(-2)}`;
+    title.replaceChildren();
+    const yearLabel = document.createElement("span");
+    yearLabel.className = "archive-dialog-year";
+    yearLabel.textContent = year;
+    const courseLabel = document.createElement("small");
+    courseLabel.className = "archive-dialog-course";
+    courseLabel.textContent = `Curso ${year - 1}–${year}`;
+    title.append(yearLabel, courseLabel);
     content.replaceChildren();
     addHeading("Orientaciones");
     addList([{ label: orientationUrl ? "Orientaciones del curso" : "Orientaciones no localizadas", url: orientationUrl }]);
@@ -136,13 +156,12 @@
       if (year === 2027) addNote("Los exámenes de esta convocatoria aún no están disponibles.");
       if (year === 2001) addNote("Reconstrucciones para lectura a partir del escaneo; incluyen criterios de 2001–02 como referencia.");
       if (year === 2006) addNote("Reconstrucciones para lectura, no oficiales y pendientes de cotejo con los originales.");
-      if (year >= 1994 && year <= 1999) addNote("Espacio preparado para los exámenes de selectividad LOGSE. Los seis huecos son orientativos: pendientes de localizar y comprobar, aún no se incorporan al banco ni a las frecuencias.");
       if ([2014, 2016, 2018, 2026].includes(year)) addNote("La colección de exámenes disponibles para este curso está incompleta.");
+      if (year >= 1994 && year <= 2001) addLogseArchiveNote(year, placeholders.length);
     } catch (error) {
       if (!dialog.open || sequence !== openSequence) return;
       content.lastElementChild.textContent = `No se pudieron cargar los exámenes (${error.message}). Cierra y vuelve a abrir el curso para reintentar.`;
     }
-    if (year >= 1994 && year <= 1996) addUnificationNote();
   }
 
   function navigate(offset) {

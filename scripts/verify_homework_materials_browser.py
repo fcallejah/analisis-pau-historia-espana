@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
 
 BASE = "http://localhost:8765"
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,80 @@ def saved(page):
     return page.evaluate("key => JSON.parse(localStorage.getItem(key))", KEY)
 
 
+def embedded_font_names(reader):
+    names = set()
+    for page in reader.pages:
+        fonts = page["/Resources"].get_object().get("/Font", {}).get_object()
+        names.update(str(font.get_object().get("/BaseFont")) for font in fonts.values())
+    return names
+
+
 def verify():
+    exam_pdf = ROOT / "assets/documentos/1995-1996-titular-ordinaria.pdf"
+    pdf_reader = PdfReader(exam_pdf)
+    pdf_text = " ".join(" ".join((page.extract_text() or "").split()) for page in pdf_reader.pages)
+    pdf_fonts = embedded_font_names(pdf_reader)
+    assert len(pdf_reader.pages) == 2
+    assert pdf_text.count("UNIVERSIDADES DE ANDALUCÍA") == 2
+    assert pdf_text.count("Aclaraciones previas") == 2
+    assert "OPCIÓN A" in pdf_text and "OPCIÓN B" in pdf_text
+    assert pdf_text.count("CURSO 1995–1996 · TITULAR ORDINARIA") == 2
+    assert "RECONSTRUCCIÓN" not in pdf_text
+    assert any("ArialNarrow" in font for font in pdf_fonts)
+    assert any("TimesNewRoman" in font for font in pdf_fonts)
+    assert not any("Georgia" in font or "ArialMT" in font for font in pdf_fonts)
+    assert "BOE del 24-10-1939" in pdf_text
+    assert "B.O.E." not in pdf_text
+    assert "Ultimátum norteamericano a España" in pdf_text
+    expected_prompts = (
+        "¿Cómo se vivió desde España la Segunda Guerra Mundial?",
+        "Establece un balance económico, social, político e ideológico de la Guerra Civil.",
+        "Comenta la Ley de Reforma Agraria de la II República.",
+        "La situación de España en el contexto de la crisis de 1898.",
+        "¿Cómo transcurre en España el ciclo revolucionario de 1820?",
+        "Explica los desequilibrios regionales en el desarrollo económico y social español.",
+        "Presenta la incidencia del proceso de industrialización del siglo XX en Andalucía.",
+        "Relaciona la Guerra de Cuba con la crisis ideológica que atraviesa España en 1898.",
+        "¿Cómo se explica la intervención norteamericana en la guerra de Cuba?",
+        "1917: la descomposición del sistema canovista.",
+        "Comenta la dimensión interna e internacional de la guerra civil española.",
+        "¿Qué son las Internacionales obreras y cómo se inserta el obrerismo español en el contexto de la I Internacional?",
+        "Principales opciones políticas de la I República: liberales moderados y progresistas, los demócratas.",
+        "Destaca los principales cambios socioeconómicos y culturales por los que ha atravesado España en la década de los ochenta de este siglo (siglo XX).",
+    )
+    assert all(prompt in pdf_text for prompt in expected_prompts)
+
+    exam_2000 = PdfReader(ROOT / "assets/documentos/1999-2000-titular-ordinaria.pdf")
+    exam_2000_text = " ".join(" ".join((page.extract_text() or "").split()) for page in exam_2000.pages)
+    exam_2000_fonts = embedded_font_names(exam_2000)
+    assert len(exam_2000.pages) == 2
+    assert exam_2000_text.count("UNIVERSIDADES DE ANDALUCÍA") == 2
+    assert exam_2000_text.count("ACLARACIONES PREVIAS") == 2
+    assert "COMPOSICIÓN DE" in exam_2000_text and "TEXTO HISTÓRICO" in exam_2000_text
+    assert exam_2000_text.count("CURSO 1999–2000 · TITULAR ORDINARIA") == 2
+    assert "RECONSTRUCCIÓN" not in exam_2000_text
+    assert "DOCUMENTO 1" in exam_2000_text and "DOCUMENTO 2" in exam_2000_text
+    assert "Supresión de los señoríos jurisdiccionales" in exam_2000_text
+    assert "Contubernio" in exam_2000_text and "La oposición al franquismo" in exam_2000_text
+    assert all(marker in exam_2000_text for marker in ("Iº.-", "IIº.-", "IVº.-", "Vº.-", "1.º", "5.º"))
+    assert "Decreto LXXXII y del 6 de agosto de 1811." in exam_2000_text
+    assert "Acuerdo político del Congreso de Múnich" in exam_2000_text
+    assert any("ArialNarrow" in font for font in exam_2000_fonts)
+    assert any("TimesNewRoman" in font for font in exam_2000_fonts)
+    assert not any("Georgia" in font or "ArialMT" in font for font in exam_2000_fonts)
+
+    questions = json.loads((ROOT / "data/preguntas-cortas.json").read_text())
+    historical = [question for question in questions if question["anio"] == 1996]
+    assert len(historical) == 4
+    expected_blocks = {
+        "Relaciona la Guerra de Cuba con la crisis ideológica que atraviesa España en 1898.": 7,
+        "¿Cómo se explica la intervención norteamericana en la guerra de Cuba?": 7,
+        "Establece un balance económico, social, político e ideológico de la Guerra Civil.": 10,
+        "¿Cómo se vivió desde España la Segunda Guerra Mundial?": 11,
+    }
+    assert {question["pregunta"]: question["bloque"] for question in historical} == expected_blocks
+    assert all(question["convocatoria"] == "1996 · Titular ordinaria" for question in historical)
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(args=["--disable-gpu"])
         context = browser.new_context(viewport={"width": 375, "height": 812}, service_workers="block")
@@ -163,13 +237,42 @@ def verify():
         assert page.url.endswith(f"#documento={group[0]}")
 
         page.goto(f"{BASE}/index.html")
-        for year in range(1994, 2000):
+        for year in range(1994, 2001):
             page.get_by_role("button", name=f"Abrir histórico de {year}", exact=True).click()
-            page.locator(".archive-dialog-content").get_by_text("Espacio preparado para los exámenes de selectividad LOGSE.", exact=False).wait_for()
-            assert "LOGSE" in page.locator(".archive-dialog-content").inner_text()
-            assert page.locator(".archive-dialog-content li span").filter(has_text="Examen no localizado").count() == 6
-            assert "huecos son orientativos" in page.locator(".archive-dialog-content").inner_text()
-            assert page.locator(".archive-dialog-content li a").count() == 0
+            note = page.locator(".archive-dialog-content > p")
+            note.get_by_text("El paso del COU", exact=False).wait_for()
+            assert "solo los modelos LOGSE andaluces" in note.inner_text()
+            assert note.evaluate(
+                "node => node.previousElementSibling.matches('ul') && node.previousElementSibling.querySelectorAll('li').length === 6"
+            )
+            missing_count = 5 if year in (1996, 2000) else 6
+            assert page.locator(".archive-dialog-content li span").filter(has_text="Examen no localizado").count() == missing_count
+            assert page.locator(".archive-dialog-content li span").first.evaluate(
+                "node => getComputedStyle(node).boxShadow !== 'none'"
+            )
+            note_text = page.locator(".archive-dialog-content").inner_text()
+            if year == 2000:
+                assert "huecos" not in note_text
+            else:
+                expected_huecos = "cinco huecos" if year == 1996 else "seis huecos"
+                assert expected_huecos in note_text
+            exam_links = page.locator(".archive-dialog-content > ul").nth(1).locator("a")
+            if year in (1996, 2000):
+                assert exam_links.count() == 1
+                assert exam_links.first.inner_text() == "Titular ordinaria"
+                pdf_url = exam_links.first.get_attribute("href")
+                expected_pdf = f"assets/documentos/{'1995-1996' if year == 1996 else '1999-2000'}-titular-ordinaria.pdf"
+                assert pdf_url == expected_pdf
+                pdf_response = context.request.get(f"{BASE}/{pdf_url}")
+                assert pdf_response.ok and pdf_response.headers["content-type"].startswith("application/pdf")
+            else:
+                assert page.locator(".archive-dialog-content li a").count() == 0
+            if year < 1996:
+                assert "se unificaron las pruebas de acceso a la universidad en Andalucía" in note.inner_text()
+                assert note.locator("a").get_attribute("href") == "https://dialnet.unirioja.es/servlet/articulo?codigo=234674"
+            else:
+                assert "se unificaron las pruebas de acceso a la universidad en Andalucía" not in note.inner_text()
+                assert note.locator("a").count() == 0
             page.locator(".archive-close").click()
         browser.close()
     print("Homework persistence, errors, cross-tab updates, materials and static sharing: OK")

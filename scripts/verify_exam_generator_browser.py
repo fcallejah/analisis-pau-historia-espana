@@ -712,8 +712,8 @@ with sync_playwright() as playwright:
     assert page.locator("#exam-save-footer").is_hidden()
     warning = page.locator(".exam-generator .alert-warn p").inner_text()
     assert warning == (
-        "La selección es aleatoria y no predice el examen. "
-        "La estructura sigue como referencia las orientaciones 2026–27."
+        "El modo aleatorio no predice el examen. "
+        "La estructura sigue como referencia las orientaciones PAU 2026–27."
     )
     document_captions = page.evaluate("""async () => {
       const data = await fetch("data/documentos.json").then(response => response.json());
@@ -729,12 +729,14 @@ with sync_playwright() as playwright:
       }]));
     }""")
     assert page.locator(".exam-generator-nav").get_attribute("href") == "#generador-examen"
-    assert page.locator(".saved-nav-stack a").all_text_contents() == ["Mis preguntas cortas", "Mis documentos"]
-    assert page.locator(".exam-generator-nav").bounding_box()["x"] < page.locator(".saved-nav-stack").bounding_box()["x"]
+    saved_link = page.locator(".header-tools .saved-nav")
+    assert saved_link.inner_text() == "Mis guardados"
+    assert saved_link.get_attribute("href").endswith("mis-documentos.html")
+    assert page.locator(".exam-generator-nav").bounding_box()["x"] < saved_link.bounding_box()["x"]
     for theme in ("light", "dark"):
         page.evaluate("theme => theme === 'dark' ? document.documentElement.dataset.theme = 'dark' : delete document.documentElement.dataset.theme", theme)
         primary = page.locator(".exam-generator-nav").evaluate("node => getComputedStyle(node).backgroundColor")
-        secondary = page.locator(".saved-nav-stack a").first.evaluate("node => getComputedStyle(node).backgroundColor")
+        secondary = saved_link.evaluate("node => getComputedStyle(node).backgroundColor")
         assert primary == "rgb(214, 238, 122)"
         assert secondary == ("rgb(249, 248, 244)" if theme == "light" else "rgb(41, 45, 47)")
     page.evaluate("delete document.documentElement.dataset.theme")

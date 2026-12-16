@@ -22,16 +22,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>PAU Andalucía · Historia de España</title>
     <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=144">
+    <link rel="stylesheet" href="styles.css?v=146">
     <link rel="stylesheet" href="site-header.css?v=13">
-    <link rel="stylesheet" href="examen.css?v=48">
+    <link rel="stylesheet" href="examen.css?v=50">
     <script src="imagenes-apuntes.js?v=4" defer></script>
     <script src="mark-feedback.js?v=1" defer></script><script src="mis-preguntas.js?v=6" defer></script>
     <script src="site-header.js?v=3" defer></script>
     <script src="app.js?v=54" defer></script>
-    <script src="archivo-examenes.js?v=16" defer></script>
+    <script src="archivo-examenes.js?v=23" defer></script>
     <script     src="generador.js?v=29" defer></script>
-    <script src="examen.js?v=23" defer></script>
+    <script src="examen.js?v=25" defer></script>
   <link rel="stylesheet" href="site-footer.css?v=2">
 </head>
   <body>
@@ -333,7 +333,7 @@
           <div><p class="eyebrow">PAU ANDALUCÍA · HISTORIA DE ESPAÑA / SIMULACRO</p><h2 id="exam-generator-title">Generador de exámenes completos</h2></div>
           <p>Siguiendo escrupulosamente los criterios de las orientaciones PAU 2026–27.</p>
         </div>
-        <aside class="alert-warn" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-5.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0Z"/></svg><div><strong>Simulacro no oficial</strong><p>La selección es <b>aleatoria</b> y <b>no predice el examen</b>. La estructura sigue como referencia las orientaciones 2026–27.</p></div></aside>
+        <aside class="alert-warn" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-5.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0Z"/></svg><div><strong>Simulacro no oficial</strong><p>El modo aleatorio <b>no predice el examen</b>. La estructura sigue como referencia las orientaciones PAU 2026–27.</p></div></aside>
         <div class="exam-generator-controls">
           <div class="exam-generator-action-row">
             <button type="button" class="exam-generate" id="exam-generate" disabled>
@@ -344,6 +344,105 @@
           </div>
           <p class="exam-generator-status" id="exam-generator-status" role="status" aria-live="polite">Cargando las preguntas y los documentos disponibles…</p>
         </div>
+        <details class="exam-customizer" id="exam-customizer">
+          <summary>Personalizar un simulacro para imprimir</summary>
+          <p>Busca preguntas de convocatorias anteriores o escribe las tuyas; filtra los documentos y subbloques por palabras. Los campos vacíos solo se omiten si desactivas las cuestiones cortas.</p>
+          <fieldset class="exam-custom-questions">
+            <legend>Cuestiones cortas</legend>
+            <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-include-questions" checked> Incluir las cuatro cuestiones</label>
+            <div class="exam-custom-question-grid" id="exam-custom-question-fields">
+              <div class="exam-custom-question-field">
+                <label for="exam-custom-question-search-1">Buscar pregunta · bloque 1</label>
+                <input type="search" id="exam-custom-question-search-1" autocomplete="off" placeholder="Busca por palabras…">
+                <label for="exam-custom-question-choice-1">Pregunta del banco</label>
+                <select id="exam-custom-question-choice-1"><option value="">Selecciona una pregunta…</option></select>
+                <label for="exam-custom-question-1">Pregunta para el simulacro (editable)</label>
+                <textarea id="exam-custom-question-1" rows="2" placeholder="O escribe tu propia pregunta" required></textarea>
+              </div>
+              <div class="exam-custom-question-field">
+                <label for="exam-custom-question-search-2">Buscar pregunta · bloque 2</label>
+                <input type="search" id="exam-custom-question-search-2" autocomplete="off" placeholder="Busca por palabras…">
+                <label for="exam-custom-question-choice-2">Pregunta del banco</label>
+                <select id="exam-custom-question-choice-2"><option value="">Selecciona una pregunta…</option></select>
+                <label for="exam-custom-question-2">Pregunta para el simulacro (editable)</label>
+                <textarea id="exam-custom-question-2" rows="2" placeholder="O escribe tu propia pregunta" required></textarea>
+              </div>
+              <div class="exam-custom-question-field">
+                <label for="exam-custom-question-search-3">Buscar pregunta · bloque 3</label>
+                <input type="search" id="exam-custom-question-search-3" autocomplete="off" placeholder="Busca por palabras…">
+                <label for="exam-custom-question-choice-3">Pregunta del banco</label>
+                <select id="exam-custom-question-choice-3"><option value="">Selecciona una pregunta…</option></select>
+                <label for="exam-custom-question-3">Pregunta para el simulacro (editable)</label>
+                <textarea id="exam-custom-question-3" rows="2" placeholder="O escribe tu propia pregunta" required></textarea>
+              </div>
+              <div class="exam-custom-question-field">
+                <label for="exam-custom-question-search-4">Buscar pregunta · bloque 4</label>
+                <input type="search" id="exam-custom-question-search-4" autocomplete="off" placeholder="Busca por palabras…">
+                <label for="exam-custom-question-choice-4">Pregunta del banco</label>
+                <select id="exam-custom-question-choice-4"><option value="">Selecciona una pregunta…</option></select>
+                <label for="exam-custom-question-4">Pregunta para el simulacro (editable)</label>
+                <textarea id="exam-custom-question-4" rows="2" placeholder="O escribe tu propia pregunta" required></textarea>
+              </div>
+            </div>
+          </fieldset>
+          <div class="exam-custom-route-grid">
+            <fieldset class="exam-custom-route">
+              <legend>Itinerario A · documentos (Agrupación II)</legend>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-a-document-1-search">Buscar documento 1</label>
+                <input type="search" id="exam-custom-a-document-1-search" autocomplete="off" placeholder="Busca por título o contenido">
+                <label for="exam-custom-a-document-1">Documento 1</label>
+                <select id="exam-custom-a-document-1" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-a-document-2-search">Buscar documento 2</label>
+                <input type="search" id="exam-custom-a-document-2-search" autocomplete="off" placeholder="Busca por título o contenido">
+                <label for="exam-custom-a-document-2">Documento 2</label>
+                <select id="exam-custom-a-document-2" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-a-theme-1-search">Buscar subbloque 1</label>
+                <input type="search" id="exam-custom-a-theme-1-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
+                <label for="exam-custom-a-theme-1">Subbloque 1 (Agrupación III)</label>
+                <select id="exam-custom-a-theme-1" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-a-theme-2-search">Buscar subbloque 2</label>
+                <input type="search" id="exam-custom-a-theme-2-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
+                <label for="exam-custom-a-theme-2">Subbloque 2 (Agrupación III)</label>
+                <select id="exam-custom-a-theme-2" required></select>
+              </div>
+            </fieldset>
+            <fieldset class="exam-custom-route">
+              <legend>Itinerario B · documentos (Agrupación III)</legend>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-b-document-1-search">Buscar documento 1</label>
+                <input type="search" id="exam-custom-b-document-1-search" autocomplete="off" placeholder="Busca por título o contenido">
+                <label for="exam-custom-b-document-1">Documento 1</label>
+                <select id="exam-custom-b-document-1" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-b-document-2-search">Buscar documento 2</label>
+                <input type="search" id="exam-custom-b-document-2-search" autocomplete="off" placeholder="Busca por título o contenido">
+                <label for="exam-custom-b-document-2">Documento 2</label>
+                <select id="exam-custom-b-document-2" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-b-theme-1-search">Buscar subbloque 1</label>
+                <input type="search" id="exam-custom-b-theme-1-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
+                <label for="exam-custom-b-theme-1">Subbloque 1 (Agrupación II)</label>
+                <select id="exam-custom-b-theme-1" required></select>
+              </div>
+              <div class="exam-custom-searchable-field">
+                <label for="exam-custom-b-theme-2-search">Buscar subbloque 2</label>
+                <input type="search" id="exam-custom-b-theme-2-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
+                <label for="exam-custom-b-theme-2">Subbloque 2 (Agrupación II)</label>
+                <select id="exam-custom-b-theme-2" required></select>
+              </div>
+            </fieldset>
+          </div>
+          <button type="button" class="exam-generate exam-custom-submit" id="exam-generate-custom" disabled>Generar simulacro personalizado</button>
+        </details>
         <div class="exam-generator-error" id="exam-generator-error" role="alert" hidden></div>
         <dialog class="gen-dialog exam-confirm-dialog" id="exam-confirm-dialog" aria-labelledby="exam-confirm-title">
           <form method="dialog">

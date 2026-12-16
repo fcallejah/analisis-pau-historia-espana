@@ -30,16 +30,21 @@ def check_compact_bank_header(browser, options):
         if path == "documentos.html":
             exams_count = len({appearance["pdfUrl"] for record in DATA["documents"] for appearance in record["appearances"]})
             assert page.locator("#document-scope").inner_text() == (
-                f"{DATA['coverage']['sourceDocumentOccurrences']} documentos recopilados · {exams_count} exámenes · Desde 2001-02 hasta 2026-27, ambos inclusive.")
-            assert page.locator(".documents-lead, .document-saving-hint, .document-topic-hint").count() == 0
+                f"{DATA['coverage']['sourceDocumentOccurrences']} documentos recopilados · {exams_count} exámenes · Desde 2000-01 hasta 2026-27, ambos inclusive.")
+            assert page.locator(".documents-lead, .document-saving-hint").count() == 0
+            assert page.locator(".document-topic-hint").is_visible()
             assert page.locator("#document-topic-label").text_content() == "Explora por temática"
             assert "no implica que todos sus exámenes estén incorporados" in page.locator("#cobertura").inner_text()
         assert page.locator("#document-exam-hint").is_hidden()
         assert page.locator("#document-exam-hint").inner_text() == ""
         reset = page.get_by_role("button", name="Limpiar filtros", exact=True)
         assert reset.locator('svg[aria-hidden="true"] rect').is_visible()
-        for name in ("Año de examen", "Examen", "Bloque"):
-            select = page.get_by_role("combobox", name=name, exact=True)
+        for name, selector in (
+            ("Año de examen", "#document-year"),
+            ("Examen", "#document-exam"),
+            ("Bloque", "#document-block"),
+        ):
+            select = page.locator(selector)
             assert select.is_visible()
             label = page.locator(f'label[for="{select.get_attribute("id")}"]')
             assert abs(label.bounding_box()["height"] - select.bounding_box()["height"]) < 1
@@ -1583,6 +1588,33 @@ def check_orientation_link_arrows(browser, options):
     context.close()
 
 
+def check_archive_year_title(browser, options):
+    context = browser.new_context(service_workers="block", reduced_motion="reduce", **options)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    for width, height in ((1440, 900), (320, 568)):
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(f"{BASE}/index.html#archivo-orientaciones")
+        for year in (2006, 1996):
+            page.get_by_role("button", name=f"Abrir histórico de {year}").click()
+            page.wait_for_function(
+                "() => !document.querySelector('#archive-dialog .archive-dialog-content').textContent.includes('Cargando exámenes')"
+            )
+            dialog = page.locator("#archive-dialog")
+            title = dialog.locator("#archive-dialog-title")
+            assert title.locator(".archive-dialog-year").inner_text() == str(year)
+            assert title.locator(".archive-dialog-course").inner_text() == f"Curso {year - 1}–{year}"
+            assert title.locator(".archive-dialog-course").evaluate(
+                "node => parseFloat(getComputedStyle(node).fontSize) < parseFloat(getComputedStyle(node.parentElement).fontSize)"
+            )
+            assert title.is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.keyboard.press("Escape")
+    assert not errors, errors
+    context.close()
+
+
 def check_falange_source_arrow(browser, options):
     context = browser.new_context(service_workers="block", reduced_motion="reduce", **options)
     page = context.new_page()
@@ -1667,6 +1699,7 @@ if __name__ == "__main__":
             check_first_republic_presidents(browser, options)
             check_song_verses_layout(browser, options)
             check_1978_compilation(browser, options)
+            check_archive_year_title(browser, options)
             check_falange_source_arrow(browser, options)
             check_orientation_link_arrows(browser, options)
             check_1812_compilation_and_2004_reproductions(browser, options)
