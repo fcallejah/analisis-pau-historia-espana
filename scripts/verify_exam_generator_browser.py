@@ -349,6 +349,24 @@ def verify_exam(page, document_captions):
     assert page.locator("#exam-preview").evaluate("node => node.scrollWidth <= node.clientWidth")
 
 
+def verify_print_table_right_borders(page):
+    page.emulate_media(media="print")
+    for selector, color in (
+        (".exam-masthead td:last-child", "rgb(34, 34, 34)"),
+        (".exam-paper-instructions tr>:last-child", "rgb(17, 17, 17)"),
+        (".exam-part-table tr>:last-child", "rgb(17, 17, 17)"),
+    ):
+        assert page.locator(selector).evaluate_all(
+            """(nodes, expectedColor) => nodes.length > 0 && nodes.every(node => {
+              const style = getComputedStyle(node);
+              return style.borderRightStyle === 'solid' && style.borderRightWidth === '1px'
+                && style.borderRightColor === expectedColor;
+            })""",
+            color,
+        ), selector
+    page.emulate_media(media="screen")
+
+
 def exam_snapshot(page):
     return page.locator(".exam-paper").evaluate("""node => ({
       questions: [...node.querySelectorAll('.exam-short-question p')].map(item => item.textContent),
@@ -742,6 +760,7 @@ with sync_playwright() as playwright:
     page.evaluate("delete document.documentElement.dataset.theme")
     page.locator("#exam-generate").click()
     verify_exam(page, document_captions)
+    verify_print_table_right_borders(page)
     page.evaluate("document.documentElement.dataset.theme = 'dark'")
     assert page.locator(".exam-paper").evaluate("""node =>
       [node, ...node.querySelectorAll('.exam-masthead, .exam-common, .exam-part-table')]

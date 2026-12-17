@@ -149,6 +149,8 @@
   #generador-examen>:not(#exam-preview){display:none!important}
   #exam-preview{display:block!important}
   .exam-paper{max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .exam-masthead td:last-child{border-right:1px solid #222!important}
+  .exam-paper-instructions tr>:last-child,.exam-part-table tr>:last-child{border-right:1px solid #111!important}
   .exam-paper :is(.exam-masthead,.exam-paper-status,.exam-paper-instructions,.exam-block-intro,.exam-part-title,.exam-instruction,.exam-route-choice,.exam-part-table .exam-part-title,.exam-part-table .exam-instruction,.exam-document h4,.exam-document-title,.exam-document-final-instruction,.exam-source-text,.exam-image-caption,.exam-image-error,.exam-theme p){font-size:12px}
   .exam-paper :is(.exam-paper-overline,.exam-common .exam-part-title,.exam-route-title){font-size:13.5px}
   .exam-print-matched-image{container-type:inline-size}
