@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v723";
+const CACHE = "pau-he-v729";
 const CORE = [
   "./", "./index.html", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -13,6 +13,7 @@ const CORE = [
   "./assets/social-preview.png",
   "./assets/dle-logo.jpg",
   "./assets/pau-andalucia-u.png",
+  "./assets/ies-portada-alta.jpg",
   "./assets/apuntes/bloque-02-alhambra.jpg",
   "./assets/apuntes/bloque-06-amadeo-i.jpg",
   "./assets/apuntes/bloque-10-republica.jpg",

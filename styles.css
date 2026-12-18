@@ -537,6 +537,8 @@ html[data-theme="dark"] .hero-waves .w3{fill:rgba(205,232,110,.10)}
 @keyframes documents-cta-color{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.documents-cta{animation:none;transition:none}}
 .hero-orientaciones{margin:10px 0 0;font-size:12px}
+.hero-guidelines-link{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+.hero-guidelines-link:hover{text-decoration:underline}
 @media(max-width:620px){.hero{padding-top:32px;padding-bottom:64px}}
 .hero-orientaciones a{color:var(--olive)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:8px}

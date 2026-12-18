@@ -7,6 +7,8 @@
   const generateButtons = [...document.querySelectorAll(".exam-generate:not(.exam-custom-submit)")];
   const customButton = document.getElementById("exam-generate-custom");
   const includeCustomQuestions = document.getElementById("exam-custom-include-questions");
+  const followGuidelines = document.getElementById("exam-custom-follow-guidelines");
+  const schoolLogo = document.getElementById("exam-custom-school-logo");
   const customQuestionFields = document.getElementById("exam-custom-question-fields");
   const saveButtons = [...document.querySelectorAll(".exam-save-pdf")];
   const saveFooter = document.getElementById("exam-save-footer");
@@ -32,9 +34,12 @@
   };
   let curriculum;
   let records;
+  let textGroups;
   let questions;
   let activeExam = null;
   let pendingGeneration = "random";
+  const customSearchRefreshers = new Map();
+  const customVariantControls = new Map();
 
   function centerDocumentRows() {
     if (!mobileDocuments.matches) return;
@@ -107,6 +112,7 @@
       const data = await response.json();
       curriculum = data.curriculum?.units;
       records = new Map(data.documents?.map((record) => [record.id, record]));
+      textGroups = new Map((data.textGroups || []).map((group) => [group[0], group]));
       if (!Array.isArray(curriculum) || records.size === 0) {
         throw new Error("El banco de documentos no contiene agrupaciones y fichas utilizables.");
       }
@@ -160,11 +166,13 @@
   function bindSelectSearch(searchId, selectId) {
     const search = document.getElementById(searchId);
     const select = document.getElementById(selectId);
-    const options = [...select.options].map((option) => ({
+    let options = [];
+    const refresh = () => { options = [...select.options].map((option) => ({
       label: option.textContent,
       value: option.value,
       searchText: option.dataset.search || option.textContent,
-    }));
+    })); };
+    refresh();
     const filter = () => {
       const query = normalize(search.value);
       const selectedValue = select.value;
@@ -182,29 +190,92 @@
       search.value = "";
       filter();
     });
+    return refresh;
   }
 
-  function initializeCustomizer() {
-    questions.forEach(({ block, bank }) => {
-      const selectId = `exam-custom-question-choice-${block}`;
-      populateSelect(selectId, bank, (prompt) => prompt, (prompt) => prompt);
-      bindSelectSearch(`exam-custom-question-search-${block}`, selectId);
-      document.getElementById(selectId).addEventListener("change", (event) => {
-        if (event.currentTarget.value) {
-          document.getElementById(`exam-custom-question-${block}`).value = event.currentTarget.value;
-        }
-      });
+  function customDocuments(group) {
+    if (group) return getDocuments(group);
+    return [...new Map(["II", "III"].flatMap(getDocuments).map((record) => [record.id, record])).values()];
+  }
+
+  function documentVariants(record) {
+    if (!record || record.type !== "texto") return [];
+    const ids = textGroups.get(record.id);
+    if (!ids) return [];
+    const selections = new Map();
+    ids.forEach((id) => {
+      const variant = records.get(id);
+      if (!variant || !examSourceParagraphs(variant).length) return;
+      const key = JSON.stringify([
+        variant.text.join(" ").replace(/\s+/g, " ").trim(),
+        variant.appearances?.some((appearance) => appearance.sourceReviewStatus === "transcription-copy") || false,
+      ]);
+      if (!selections.has(key)) selections.set(key, variant);
     });
+    return [...selections.values()];
+  }
+
+  function createVariantControl(select) {
+    const navigation = make("div", "exam-custom-variants");
+    navigation.hidden = true;
+    navigation.setAttribute("role", "group");
+    navigation.setAttribute("aria-label", `Variaciones de ${select.previousElementSibling.textContent.toLowerCase()}`);
+    const previous = make("button", "", "←");
+    const label = make("span", "exam-custom-variant-label");
+    const next = make("button", "", "→");
+    previous.type = next.type = "button";
+    previous.setAttribute("aria-label", "Variación anterior");
+    next.setAttribute("aria-label", "Variación siguiente");
+    label.setAttribute("aria-live", "polite");
+    navigation.append(previous, label, next);
+    select.after(navigation);
+    let variants = [];
+    let index = 0;
+    function render() {
+      navigation.hidden = variants.length < 2;
+      if (!variants.length) return;
+      const years = [...new Set((variants[index].appearances || []).map((appearance) => appearance.year))].sort();
+      label.textContent = `Variación ${index + 1} de ${variants.length}${years.length ? ` · ${years.join(", ")}` : ""}`;
+      previous.disabled = index === 0;
+      next.disabled = index === variants.length - 1;
+    }
+    previous.addEventListener("click", () => { index--; render(); });
+    next.addEventListener("click", () => { index++; render(); });
+    return {
+      update() {
+        variants = documentVariants(records.get(select.value));
+        index = 0;
+        render();
+      },
+      get() { return variants.length > 1 ? variants[index].id : null; },
+      set(id) {
+        const selected = variants.findIndex((variant) => variant.id === id);
+        index = selected < 0 ? 0 : selected;
+        render();
+      },
+    };
+  }
+
+  function updateCustomizerOptions() {
     const specifications = [
       { route: "a", documentGroup: "II", themeGroup: "III" },
       { route: "b", documentGroup: "III", themeGroup: "II" },
     ];
     specifications.forEach(({ route, documentGroup, themeGroup }) => {
-      const documents = getDocuments(documentGroup);
-      const themes = curriculum.filter((unit) => unit.group === themeGroup);
+      const strict = followGuidelines.checked;
+      const documents = customDocuments(strict ? documentGroup : null);
+      const themes = curriculum.filter((unit) => !strict || unit.group === themeGroup);
+      document.getElementById(`exam-custom-${route}-legend`).textContent =
+        `Itinerario ${route.toUpperCase()} · documentos${strict ? ` (Agrupación ${documentGroup})` : ""}`;
       [1, 2].forEach((number) => {
         const documentId = `exam-custom-${route}-document-${number}`;
         const themeId = `exam-custom-${route}-theme-${number}`;
+        document.getElementById(`${themeId}-label`).textContent =
+          `Subbloque ${number}${strict ? ` (Agrupación ${themeGroup})` : ""}`;
+        const documentSelect = document.getElementById(documentId);
+        const themeSelect = document.getElementById(themeId);
+        const selectedDocument = documentSelect.value;
+        const selectedTheme = themeSelect.value;
         populateSelect(
           documentId,
           documents,
@@ -218,16 +289,46 @@
             ...(record.commentary || []).flatMap((section) => [section.title, section.text]),
           ].join(" "),
         );
-        bindSelectSearch(`${documentId}-search`, documentId);
         populateSelect(
           themeId,
           themes,
-          (unit) => `Bloque ${unit.block} · Subbloque ${unit.number}: ${unit.title}`,
+          (unit) => `${strict ? "" : `Agrupación ${unit.group} · `}Bloque ${unit.block} · Subbloque ${unit.number}: ${unit.title}`,
           (unit) => unit.id,
         );
-        bindSelectSearch(`${themeId}-search`, themeId);
+        documentSelect.value = [...documentSelect.options].some((option) => option.value === selectedDocument) ? selectedDocument : "";
+        themeSelect.value = [...themeSelect.options].some((option) => option.value === selectedTheme) ? selectedTheme : "";
+        let variantControl = customVariantControls.get(documentId);
+        if (!variantControl) {
+          variantControl = createVariantControl(documentSelect);
+          customVariantControls.set(documentId, variantControl);
+          documentSelect.addEventListener("change", () => variantControl.update());
+        }
+        const previousVariant = variantControl.get();
+        variantControl.update();
+        if (documentSelect.value === selectedDocument) variantControl.set(previousVariant);
+        [documentId, themeId].forEach((id) => {
+          document.getElementById(`${id}-search`).value = "";
+          const refresh = customSearchRefreshers.get(id);
+          if (refresh) refresh();
+          else customSearchRefreshers.set(id, bindSelectSearch(`${id}-search`, id));
+        });
       });
     });
+  }
+
+  function initializeCustomizer() {
+    questions.forEach(({ block, bank }) => {
+      const selectId = `exam-custom-question-choice-${block}`;
+      populateSelect(selectId, bank, (prompt) => prompt, (prompt) => prompt);
+      bindSelectSearch(`exam-custom-question-search-${block}`, selectId);
+      document.getElementById(selectId).addEventListener("change", (event) => {
+        if (event.currentTarget.value) {
+          document.getElementById(`exam-custom-question-${block}`).value = event.currentTarget.value;
+        }
+      });
+    });
+    updateCustomizerOptions();
+    followGuidelines.addEventListener("change", updateCustomizerOptions);
     includeCustomQuestions.addEventListener("change", () => {
       customQuestionFields.hidden = !includeCustomQuestions.checked;
       customQuestionFields.querySelectorAll("input, select, textarea").forEach((field) => {
@@ -242,6 +343,9 @@
 
   function restoreCustomizer(exam) {
     if (exam.mode !== "custom") return;
+    followGuidelines.checked = exam.followGuidelines;
+    schoolLogo.checked = exam.schoolLogo;
+    updateCustomizerOptions();
     includeCustomQuestions.checked = exam.questions.length > 0;
     customQuestionFields.hidden = !includeCustomQuestions.checked;
     customQuestionFields.querySelectorAll("input, select, textarea").forEach((field) => {
@@ -258,10 +362,14 @@
       const select = document.getElementById(`exam-custom-question-choice-${block}`);
       select.value = prompt ? bank.find((option) => normalize(option) === normalize(prompt)) || "" : "";
     });
-    exam.routes.forEach(({ route, documents, themes }) => {
+    exam.routes.forEach(({ route, documents, documentVariantIds, themes }) => {
       const key = route.toLocaleLowerCase("es");
       documents.forEach((record, index) => {
-        document.getElementById(`exam-custom-${key}-document-${index + 1}`).value = record.id;
+        const id = `exam-custom-${key}-document-${index + 1}`;
+        document.getElementById(id).value = record.id;
+        const control = customVariantControls.get(id);
+        control.update();
+        control.set(documentVariantIds?.[index]);
       });
       themes.forEach((unit, index) => {
         document.getElementById(`exam-custom-${key}-theme-${index + 1}`).value = unit.id;
@@ -500,6 +608,11 @@
         || (saved.version === 2 && (saved.mode !== "custom" || ![0, 4].includes(saved.questions.length)))) {
       throw new Error("El simulacro guardado tiene un formato no válido.");
     }
+    if ((saved.followGuidelines !== undefined && typeof saved.followGuidelines !== "boolean")
+        || (saved.schoolLogo !== undefined && typeof saved.schoolLogo !== "boolean")) {
+      throw new Error("Las opciones del simulacro guardado no son válidas.");
+    }
+    const strict = saved.version === 1 || saved.followGuidelines !== false;
     const selectedQuestions = saved.questions.map((entry, index) => {
       const expectedBlock = index + 1;
       if (!entry || entry.block !== expectedBlock || typeof entry.prompt !== "string" || !entry.prompt.trim()
@@ -522,25 +635,33 @@
           || !Array.isArray(entry.themeIds) || entry.themeIds.length !== 2) {
         throw new Error("El simulacro guardado ya no coincide con los itinerarios disponibles.");
       }
-      const availableDocuments = new Map(getDocuments(specification.documentGroup).map((record) => [record.id, record]));
+      const availableDocuments = new Map(customDocuments(strict ? specification.documentGroup : null).map((record) => [record.id, record]));
       const documents = entry.documentIds.map((id) => {
         const record = availableDocuments.get(id);
-        if (typeof id !== "string" || !record || usedDocuments.has(id)) {
+        if (typeof id !== "string" || !record || (strict && usedDocuments.has(id))) {
           throw new Error("Un documento del simulacro guardado ya no está disponible.");
         }
         usedDocuments.add(id);
         return record;
       });
+      const documentVariantIds = entry.documentVariantIds === undefined ? [null, null] : entry.documentVariantIds;
+      if (!Array.isArray(documentVariantIds) || documentVariantIds.length !== 2
+          || documentVariantIds.some((id, i) => id !== null
+            && (typeof id !== "string" || !documentVariants(documents[i]).some((variant) => variant.id === id)))) {
+        throw new Error("Una variación del simulacro guardado ya no está disponible.");
+      }
       const availableThemes = new Map(curriculum
-        .filter((unit) => unit.group === specification.themeGroup)
+        .filter((unit) => !strict || unit.group === specification.themeGroup)
         .map((unit) => [unit.id, unit]));
       const themes = entry.themeIds.map((id) => availableThemes.get(id));
-      if (themes.some((unit) => !unit) || new Set(entry.themeIds).size !== 2) {
+      if (themes.some((unit) => !unit) || (strict && new Set(entry.themeIds).size !== 2)) {
         throw new Error("Un tema del simulacro guardado ya no está disponible.");
       }
-      return { ...specification, documents, themes };
+      return { ...specification, documents, documentVariantIds, themes };
     });
-    return { version: saved.version, mode: saved.version === 2 ? "custom" : "random", questions: selectedQuestions, routes };
+    return { version: saved.version, mode: saved.version === 2 ? "custom" : "random",
+      followGuidelines: strict, schoolLogo: saved.version === 2 && saved.schoolLogo === true,
+      questions: selectedQuestions, routes };
   }
 
   function restoreStoredExam() {
@@ -567,12 +688,14 @@
     const saved = {
       version: exam.mode === "custom" ? 2 : 1,
       ...(exam.mode === "custom" ? { mode: "custom" } : {}),
+      ...(exam.mode === "custom" ? { followGuidelines: exam.followGuidelines, schoolLogo: exam.schoolLogo } : {}),
       questions: exam.questions,
-      routes: exam.routes.map(({ route, documentGroup, themeGroup, documents: routeDocuments, themes: routeThemes }) => ({
+      routes: exam.routes.map(({ route, documentGroup, themeGroup, documents: routeDocuments, documentVariantIds, themes: routeThemes }) => ({
         route,
         documentGroup,
         themeGroup,
         documentIds: routeDocuments.map((record) => record.id),
+        ...(exam.mode === "custom" ? { documentVariantIds } : {}),
         themeIds: routeThemes.map((unit) => unit.id),
       })),
     };
@@ -624,35 +747,44 @@
     ];
     const usedDocuments = new Set();
     const routes = specifications.map(({ route, key, documentGroup, themeGroup }) => {
-      const availableDocuments = new Map(getDocuments(documentGroup).map((record) => [record.id, record]));
+      const availableDocuments = new Map(customDocuments(followGuidelines.checked ? documentGroup : null).map((record) => [record.id, record]));
       const availableThemes = new Map(curriculum
-        .filter((unit) => unit.group === themeGroup)
+        .filter((unit) => !followGuidelines.checked || unit.group === themeGroup)
         .map((unit) => [unit.id, unit]));
       const documentIds = [1, 2].map((number) =>
         document.getElementById(`exam-custom-${key}-document-${number}`).value);
+      const documentVariantIds = [1, 2].map((number) =>
+        customVariantControls.get(`exam-custom-${key}-document-${number}`).get());
       const themeIds = [1, 2].map((number) =>
         document.getElementById(`exam-custom-${key}-theme-${number}`).value);
       const documents = documentIds.map((id) => availableDocuments.get(id));
       const themes = themeIds.map((id) => availableThemes.get(id));
-      if (documents.some((record) => !record) || new Set(documentIds).size !== 2) {
-        throw new Error(`Elige dos documentos distintos para el itinerario ${route}.`);
+      if (documents.some((record) => !record) || (followGuidelines.checked && new Set(documentIds).size !== 2)) {
+        throw new Error(`Elige dos documentos${followGuidelines.checked ? " distintos" : ""} para el itinerario ${route}.`);
       }
-      if (documents.some((record) => usedDocuments.has(record.id))) {
+      if (followGuidelines.checked && documents.some((record) => usedDocuments.has(record.id))) {
         throw new Error("No se puede repetir un documento en los dos itinerarios.");
       }
       documents.forEach((record) => usedDocuments.add(record.id));
-      if (themes.some((unit) => !unit) || new Set(themeIds).size !== 2) {
-        throw new Error(`Elige dos subbloques distintos para el itinerario ${route}.`);
+      if (themes.some((unit) => !unit) || (followGuidelines.checked && new Set(themeIds).size !== 2)) {
+        throw new Error(`Elige dos subbloques${followGuidelines.checked ? " distintos" : ""} para el itinerario ${route}.`);
       }
-      return { route, documentGroup, themeGroup, documents, themes };
+      return { route, documentGroup, themeGroup, documents, documentVariantIds, themes };
     });
-    return { version: 2, mode: "custom", questions: selectedQuestions, routes };
+    return { version: 2, mode: "custom", followGuidelines: followGuidelines.checked,
+      schoolLogo: schoolLogo.checked, questions: selectedQuestions, routes };
   }
 
   function renderExam(exam) {
     const paper = make("article", "exam-paper");
     paper.setAttribute("aria-label", "Simulacro de examen completo");
     paper.append(headerTemplate.content.cloneNode(true));
+    if (exam.schoolLogo) {
+      const logo = paper.querySelector(".exam-logo-cell img");
+      logo.src = "assets/ies-portada-alta.jpg?v=3";
+      logo.alt = "IES Portada Alta";
+      logo.classList.add("exam-school-logo");
+    }
     const hasQuestions = exam.questions.length > 0;
     const statusLabel = paper.querySelector(".exam-paper-status");
     statusLabel.textContent = exam.mode === "custom"
@@ -687,8 +819,14 @@
       " y responda en ellos a lo que se le solicita en los apartados II. DOCUMENTOS y III. TEMAS:"
     );
     paper.append(routeChoice);
-    exam.routes.forEach(({ route, documents: routeDocuments, documentGroup, themes }) =>
-      paper.append(makeRoute(route, routeDocuments, documentGroup, themes)));
+    exam.routes.forEach(({ route, documents: routeDocuments, documentVariantIds, documentGroup, themes }) => {
+      const selectedDocuments = routeDocuments.map((record, index) => {
+        const variantId = documentVariantIds?.[index];
+        const variant = variantId && documentVariants(record).find((item) => item.id === variantId);
+        return variant ? { ...variant, id: record.id } : record;
+      });
+      paper.append(makeRoute(route, selectedDocuments, documentGroup, themes));
+    });
     preview.replaceChildren(paper);
     centerDocumentRows();
   }

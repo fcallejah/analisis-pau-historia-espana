@@ -17,22 +17,17 @@ def verify():
                 assert abs(exam["x"] - saved["x"]) < 1 and abs(exam["width"] - saved["width"]) < 1
                 assert exam["y"] >= saved["y"] + saved["height"]
             shortcuts = page.locator("#inicio .hero-shortcuts a")
-            assert shortcuts.all_text_contents() == [
-                "Banco de documentos PAU",
-                "Guía · cómo hacer un comentario de 10",
-                "Generador de exámenes",
-                "Generador de preguntas",
-                "Orientaciones oficiales 2026–27",
-            ]
-            assert shortcuts.evaluate_all("links => links.slice(0, 4).map(link => link.getAttribute('href'))") == [
-                "documentos.html",
-                "guia-comentario.html", "#generador-examen", "#generador"
-            ]
+            assert shortcuts.all_text_contents() == ["Cómo hacer un comentario histórico de 10"]
+            assert shortcuts.first.get_attribute("href") == "guia-comentario.html"
+            guidelines = page.locator("#inicio .hero-guidelines-link")
+            assert guidelines.inner_text() == "Orientaciones oficiales 2026–27"
+            assert guidelines.get_attribute("href") == "https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view"
+            assert guidelines.get_attribute("target") == "_blank"
+            assert guidelines.locator("svg.ext-icon").count() == 1
             homework = page.locator(".hero-homework")
             assert homework.count() == 1
             assert homework.locator("a").inner_text() == "Deberes para casa"
             assert homework.locator("svg.homework-icon").count() == 1
-            assert shortcuts.last.get_attribute("target") == "_blank"
             assert homework.evaluate("""element => {
                 const box = element.getBoundingClientRect();
                 const button = element.querySelector('a').getBoundingClientRect();

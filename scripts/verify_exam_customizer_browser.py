@@ -22,6 +22,8 @@ with sync_playwright() as playwright:
         " && !document.querySelector('#exam-generate-custom').disabled"
     )
     page.locator("#exam-customizer").locator("summary").click()
+    assert page.locator("#exam-custom-follow-guidelines").is_checked()
+    assert not page.locator("#exam-custom-school-logo").is_checked()
     page.locator("#exam-generate-custom").click()
     assert "Escribe las cuatro cuestiones" in page.locator("#exam-generator-error").inner_text()
     assert not page.locator("#exam-generate").is_disabled()
@@ -85,6 +87,76 @@ with sync_playwright() as playwright:
     assert page.locator("#exam-customizer").evaluate("node => node.open")
     for selector, value in selections.items():
         assert page.locator(selector).input_value() == value
+    page.evaluate("""() => {
+      const saved = JSON.parse(localStorage.getItem('pau-he-generated-exam-v1'));
+      delete saved.followGuidelines;
+      delete saved.schoolLogo;
+      localStorage.setItem('pau-he-generated-exam-v1', JSON.stringify(saved));
+    }""")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
+    assert page.locator("#exam-custom-follow-guidelines").is_checked()
+    assert not page.locator("#exam-custom-school-logo").is_checked()
+    for selector, value in selections.items():
+        assert page.locator(selector).input_value() == value
+    default_logo = page.locator(".exam-logo-cell img")
+    default_logo.wait_for(state="visible")
+    page.wait_for_function("() => document.querySelector('.exam-logo-cell img').complete")
+    default_logo_size = default_logo.bounding_box()
+
+    page.locator("#exam-custom-follow-guidelines").uncheck()
+    page.locator("#exam-custom-school-logo").check()
+    block_materials = page.evaluate("""async () => {
+      const {curriculum} = await (await fetch("data/documentos.json")).json();
+      return [6, 7].map(block => ({
+        themes: curriculum.units.filter(unit => unit.block === block).map(unit => unit.id),
+        documents: curriculum.units.filter(unit => unit.block === block).flatMap(unit => unit.documentIds || []),
+      }));
+    }""")
+    free_selections = {}
+    for route in ("a", "b"):
+        for kind in ("document", "theme"):
+            for number in (1, 2):
+                selector = f"#exam-custom-{route}-{kind}-{number}"
+                available = page.locator(selector).evaluate(
+                    "node => [...node.options].map(option => option.value)"
+                )
+                candidates = block_materials[number - 1]["documents" if kind == "document" else "themes"]
+                value = next(value for value in candidates if value in available)
+                page.locator(selector).select_option(value=value)
+                free_selections[selector] = value
+    page.locator("#exam-generate-custom").click()
+    page.locator("#exam-confirm-dialog").get_by_role("button", name="Sí, generar otro").click()
+    assert page.locator(".exam-logo-cell img").get_attribute("alt") == "IES Portada Alta"
+    page.wait_for_function("() => document.querySelector('.exam-logo-cell img').complete && document.querySelector('.exam-logo-cell img').naturalWidth > 0")
+    logo_size = page.locator(".exam-logo-cell img").bounding_box()
+    assert abs(logo_size["width"] - default_logo_size["width"]) < 1
+    assert abs(logo_size["height"] - default_logo_size["height"]) < 1
+    for route in ("a", "b"):
+        section = page.locator(f'.exam-route[data-route="{route.upper()}"]')
+        for kind in ("document", "theme"):
+            assert section.locator(f".exam-{kind}").evaluate_all(
+                f"nodes => nodes.map(node => node.dataset.{kind}Id)"
+            ) == [free_selections[f"#exam-custom-{route}-{kind}-{number}"] for number in (1, 2)]
+    saved = page.evaluate("() => JSON.parse(localStorage.getItem('pau-he-generated-exam-v1'))")
+    assert saved["followGuidelines"] is False and saved["schoolLogo"] is True
+    page.emulate_media(media="print")
+    assert page.locator(".exam-logo-cell img").evaluate("node => node.complete && node.naturalWidth > 0")
+    assert page.pdf(prefer_css_page_size=True).startswith(b"%PDF-")
+    page.emulate_media(media="screen")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
+    assert not page.locator("#exam-custom-follow-guidelines").is_checked()
+    assert page.locator("#exam-custom-school-logo").is_checked()
+    assert page.locator(".exam-logo-cell img").get_attribute("alt") == "IES Portada Alta"
+    for selector, value in free_selections.items():
+        assert page.locator(selector).input_value() == value
+    page.locator("#exam-custom-follow-guidelines").check()
+    assert page.locator("#exam-custom-a-theme-1").input_value() == ""
+    assert page.locator("#exam-custom-b-document-1").input_value() == ""
+    for selector, value in selections.items():
+        page.locator(selector).select_option(value=value)
+    page.locator("#exam-custom-school-logo").uncheck()
 
     page.locator("#exam-custom-include-questions").uncheck()
     assert page.locator("#exam-custom-question-fields").is_hidden()

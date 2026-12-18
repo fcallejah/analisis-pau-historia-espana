@@ -22,16 +22,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>PAU Andalucía · Historia de España</title>
     <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=146">
+    <link rel="stylesheet" href="styles.css?v=147">
     <link rel="stylesheet" href="site-header.css?v=13">
-    <link rel="stylesheet" href="examen.css?v=50">
+    <link rel="stylesheet" href="examen.css?v=53">
     <script src="imagenes-apuntes.js?v=4" defer></script>
     <script src="mark-feedback.js?v=1" defer></script><script src="mis-preguntas.js?v=6" defer></script>
     <script src="site-header.js?v=3" defer></script>
     <script src="app.js?v=54" defer></script>
     <script src="archivo-examenes.js?v=23" defer></script>
     <script     src="generador.js?v=29" defer></script>
-    <script src="examen.js?v=25" defer></script>
+    <script src="examen.js?v=29" defer></script>
   <link rel="stylesheet" href="site-footer.css?v=3">
 </head>
   <body>
@@ -67,9 +67,9 @@
         <svg class="wave w3" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 90 C200 10 400 10 600 90 S1000 170 1200 90 S1600 10 1800 90 S2200 170 2400 90 V200 H0Z"/></svg>
       </div>
       <div>
-          <p class="eyebrow"><span class="dot"></span> APUNTES COMPLETOS · GENERADOR DE PREGUNTAS</p>
+          <p class="eyebrow"><span class="dot"></span><a class="hero-guidelines-link" href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer">Orientaciones oficiales 2026–27<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></p>
           <h1>PAU <span class="andalucia-title">Andalucía</span><br><em>Historia de España</em></h1>
-          <p class="hero-actions hero-shortcuts"><a href="documentos.html">Banco de documentos PAU<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a><a href="guia-comentario.html">Guía · cómo hacer un comentario de 10<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a><a href="#generador-examen">Generador de exámenes<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a><a href="#generador">Generador de preguntas<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a><a href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer">Orientaciones oficiales 2026–27<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></p>
+          <p class="hero-actions hero-shortcuts"><a href="guia-comentario.html">Cómo hacer un comentario histórico de 10<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></p>
           <p class="hero-actions hero-homework"><a href="documentos.html#deberes"><svg class="homework-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.5 3 5.5v13c3-1 6.5-1 9 1 2.5-2 6-2 9-1v-13c-3-1-6.5-1-9-1Zm0 0v13"/></svg>Deberes para casa</a></p>
         </div>
         <div class="hero-apuntes" id="apuntes">
@@ -346,10 +346,14 @@
         </div>
         <details class="exam-customizer" id="exam-customizer">
           <summary>Personalizar un simulacro para imprimir</summary>
-          <p>Busca preguntas de convocatorias anteriores o escribe las tuyas; filtra los documentos y subbloques por palabras. Los campos vacíos solo se omiten si desactivas las cuestiones cortas.</p>
+          <p>Busca preguntas de convocatorias anteriores o escribe las tuyas; filtra los documentos y subbloques por palabras. Sin las pautas puedes elegir materiales de ambas agrupaciones en cualquier itinerario.</p>
           <fieldset class="exam-custom-questions">
             <legend>Cuestiones cortas</legend>
-            <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-include-questions" checked> Incluir las cuatro cuestiones</label>
+            <div class="exam-custom-toggles">
+              <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-include-questions" checked> Incluir las cuatro cuestiones</label>
+              <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-follow-guidelines" checked> Seguir pautas 26-27</label>
+              <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-school-logo"> Logo del IES Portada Alta</label>
+            </div>
             <div class="exam-custom-question-grid" id="exam-custom-question-fields">
               <div class="exam-custom-question-field">
                 <label for="exam-custom-question-search-1">Buscar pregunta · bloque 1</label>
@@ -387,7 +391,7 @@
           </fieldset>
           <div class="exam-custom-route-grid">
             <fieldset class="exam-custom-route">
-              <legend>Itinerario A · documentos (Agrupación II)</legend>
+              <legend id="exam-custom-a-legend">Itinerario A · documentos (Agrupación II)</legend>
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-a-document-1-search">Buscar documento 1</label>
                 <input type="search" id="exam-custom-a-document-1-search" autocomplete="off" placeholder="Busca por título o contenido">
@@ -403,18 +407,18 @@
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-a-theme-1-search">Buscar subbloque 1</label>
                 <input type="search" id="exam-custom-a-theme-1-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
-                <label for="exam-custom-a-theme-1">Subbloque 1 (Agrupación III)</label>
+                <label for="exam-custom-a-theme-1" id="exam-custom-a-theme-1-label">Subbloque 1 (Agrupación III)</label>
                 <select id="exam-custom-a-theme-1" required></select>
               </div>
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-a-theme-2-search">Buscar subbloque 2</label>
                 <input type="search" id="exam-custom-a-theme-2-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
-                <label for="exam-custom-a-theme-2">Subbloque 2 (Agrupación III)</label>
+                <label for="exam-custom-a-theme-2" id="exam-custom-a-theme-2-label">Subbloque 2 (Agrupación III)</label>
                 <select id="exam-custom-a-theme-2" required></select>
               </div>
             </fieldset>
             <fieldset class="exam-custom-route">
-              <legend>Itinerario B · documentos (Agrupación III)</legend>
+              <legend id="exam-custom-b-legend">Itinerario B · documentos (Agrupación III)</legend>
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-b-document-1-search">Buscar documento 1</label>
                 <input type="search" id="exam-custom-b-document-1-search" autocomplete="off" placeholder="Busca por título o contenido">
@@ -430,13 +434,13 @@
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-b-theme-1-search">Buscar subbloque 1</label>
                 <input type="search" id="exam-custom-b-theme-1-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
-                <label for="exam-custom-b-theme-1">Subbloque 1 (Agrupación II)</label>
+                <label for="exam-custom-b-theme-1" id="exam-custom-b-theme-1-label">Subbloque 1 (Agrupación II)</label>
                 <select id="exam-custom-b-theme-1" required></select>
               </div>
               <div class="exam-custom-searchable-field">
                 <label for="exam-custom-b-theme-2-search">Buscar subbloque 2</label>
                 <input type="search" id="exam-custom-b-theme-2-search" autocomplete="off" placeholder="Busca por bloque, número o tema">
-                <label for="exam-custom-b-theme-2">Subbloque 2 (Agrupación II)</label>
+                <label for="exam-custom-b-theme-2" id="exam-custom-b-theme-2-label">Subbloque 2 (Agrupación II)</label>
                 <select id="exam-custom-b-theme-2" required></select>
               </div>
             </fieldset>

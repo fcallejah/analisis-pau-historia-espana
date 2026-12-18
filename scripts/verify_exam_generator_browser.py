@@ -3,6 +3,7 @@ from io import BytesIO
 
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from pypdf.generic import ContentStream
 
 
 URL = "http://localhost:8765/index.html"
@@ -364,6 +365,32 @@ def verify_print_table_right_borders(page):
             })""",
             color,
         ), selector
+    for margin in (12, 20):
+        style = page.add_style_tag(content=f"@page {{ size: A4; margin: {margin}mm }}")
+        pdf = PdfReader(BytesIO(page.pdf(prefer_css_page_size=True)))
+        pages_with_borders = 0
+        for pdf_page in pdf.pages:
+            operations = ContentStream(pdf_page.get_contents(), pdf).operations
+            clip_index = next(i for i, (_, op) in enumerate(operations) if op in (b"W", b"W*"))
+            clip = operations[clip_index - 1][0]
+            transform_index = next(i for i in range(clip_index + 1, len(operations))
+                                   if operations[i][1] == b"cm")
+            transform = operations[transform_index][0]
+            end = next(i for i in range(transform_index + 1, len(operations))
+                       if operations[i][1] == b"Q")
+            verticals = [args for args, op in operations[transform_index + 1:end]
+                         if op == b"re" and len(args) == 4 and args[2] == 1 and args[3] > 10]
+            if not verticals:
+                continue
+            left = min(rect[0] for rect in verticals)
+            right = max(rect[0] + rect[2] for rect in verticals)
+            left_gap = float(transform[4] + transform[0] * left - clip[0])
+            right_gap = float(clip[0] + clip[2] - transform[4] - transform[0] * right)
+            assert left_gap >= 0 and right_gap >= 0, (margin, left_gap, right_gap)
+            assert abs(left_gap - right_gap) < float(transform[0]), (margin, left_gap, right_gap)
+            pages_with_borders += 1
+        assert pages_with_borders > 0
+        style.evaluate("node => node.remove()")
     page.emulate_media(media="screen")
 
 
