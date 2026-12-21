@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Almacén de exámenes y orientaciones de Historia de España de la PAU de Andalucía.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Almacén de exámenes · PAU Historia de España</title>
+  <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=150">
+  <link rel="stylesheet" href="site-header.css?v=14">
+  <link rel="stylesheet" href="site-footer.css?v=5">
+  <link rel="stylesheet" href="almacen-examenes.css?v=4">
+  <script src="datos-examenes.js?v=1" defer></script>
+  <script src="archivo-examenes.js?v=24" defer></script>
+  <script src="almacen-examenes.js?v=2" defer></script>
+  <script src="site-header.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header site-header-with-exam">
+    <a class="brand" href="index.html#apuntes"><span class="brand-icon" aria-hidden="true">H</span><span class="brand-text">PAU Andalucía <span class="muted">/</span> Historia de España</span></a>
+    <a href="index.html#generador-examen" class="exam-generator-nav">Generar examen</a>
+    <nav class="header-tools" aria-label="Preguntas personales, diccionario y RAE">
+      <a href="mis-documentos.html" class="saved-nav">Mis guardados</a>
+      <a class="header-tool" aria-label="Diccionario de la lengua española" title="Diccionario de la lengua española" href="https://dle.rae.es" target="_blank" rel="noopener noreferrer"><img class="dle-logo" src="assets/dle-logo.jpg" alt="" width="592" height="592"><span>Diccionario</span></a>
+      <a class="header-tool" aria-label="Preguntar a @RAEinforma en X" title="Preguntar a @RAEinforma en X" href="https://x.com/RAEinforma" target="_blank" rel="noopener noreferrer"><svg class="x-logo" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span><b>@RAEinforma</b></span></a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar modo claro/oscuro">
+      <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+      <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="header-tool contact-tool" href="https://forms.gle/QoCjZw2A3EdgHps8A" target="_blank" rel="noopener noreferrer" aria-label="Enviar una duda mediante el formulario" title="Enviar una duda mediante el formulario"><svg class="contact-symbol" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.4 2.4 0 1 1 4.1 1.7c-1.1 1-1.7 1.5-1.7 3"/><path d="M12 17.4h.01"/></svg><span class="contact-label">Dudas</span></a>
+  </header>
+  <main id="contenido" class="sources">
+    <a href="index.html#datos-adicionales">← Volver a la página principal</a>
+    <section class="archive-explore" aria-labelledby="archive-explore-title">
+      <h2 id="archive-explore-title">Explora más recursos</h2>
+      <nav class="archive-quick-links" aria-label="Otros recursos de Historia de España">
+        <a class="archive-quick-link archive-quick-exam" href="index.html#generador-examen">
+          <span class="archive-quick-kicker">PRACTICA A TU MANERA</span>
+          <strong>Generador de exámenes</strong>
+          <span class="archive-quick-action">Crear un simulacro <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="archive-quick-link archive-quick-notes" href="index.html#apuntes">
+          <span class="archive-quick-kicker">ESTUDIA POR BLOQUES</span>
+          <strong>Apuntes y temario</strong>
+          <span class="archive-quick-action">Consultar los apuntes <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="archive-quick-link archive-quick-documents" href="documentos.html">
+          <span class="archive-quick-kicker">TEXTOS, IMÁGENES Y MAPAS</span>
+          <strong>Banco de documentos PAU</strong>
+          <span class="archive-quick-action">Explorar los documentos <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+      <details class="archive-image-credit">
+        <summary>Créditos de la imagen</summary>
+        <p>Imagen de la República: <a href="https://commons.wikimedia.org/wiki/File:Rep%C3%BAblica_Espa%C3%B1ola_1931,_Teodoro_Andreu.jpg" target="_blank" rel="noopener noreferrer">Noulas / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>; recortada y con degradado.</p>
+      </details>
+    </section>
+    <div id="archive-container" aria-live="polite">Cargando almacén de exámenes…</div>
+    <noscript><p>Para consultar el almacén, activa JavaScript o visita la <a href="index.html#archivo-orientaciones">página principal</a>.</p></noscript>
+  </main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand" href="index.html#inicio"><span class="brand-icon" aria-hidden="true">H</span> PAU Andalucía <span class="muted">/</span> Historia de España</a>
+    <p class="credit">
+      <span class="credit-part">Página web creada por <a href="https://github.com/fcallejah/analisis-pau-historia-espana" target="_blank" rel="noopener noreferrer">Francisco Calleja Hidalgo<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+      <span class="credit-part">con mucho cariño desde</span>
+      <span class="credit-part credit-place"><a href="https://youtu.be/dGbyNi_Z25c" target="_blank" rel="noopener noreferrer" title="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)"><strong>Cuevas Bajas (Málaga)</strong><svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+      <span class="credit-part credit-emojis"><a href="https://youtu.be/dGbyNi_Z25c" target="_blank" rel="noopener noreferrer" title="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)" aria-label="Ver vídeo sobre Cuevas Bajas (se abre en nueva pestaña)"><span aria-hidden="true">🥕 💜 🫒 🏞️</span><svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+      <span class="credit-part credit-social-part"><a class="credit-social" href="https://x.com/fcallejah" target="_blank" rel="noopener noreferrer" aria-label="Perfil de @fcallejah en X (se abre en una pestaña nueva)" title="Perfil de @fcallejah en X (se abre en una pestaña nueva)"><span class="social-icon" aria-hidden="true">𝕏</span><span>@fcallejah</span></a></span>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

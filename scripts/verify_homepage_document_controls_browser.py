@@ -8,7 +8,7 @@ BASE = "http://localhost:8765"
 def verify():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(args=["--disable-gpu"])
-        for width in (320, 375, 1440):
+        for width in (320, 375, 768, 900, 901, 1024, 1440, 1920):
             page = browser.new_page(viewport={"width": width, "height": 900}, service_workers="block")
             page.goto(f"{BASE}/index.html")
             if width <= 620:
@@ -37,6 +37,32 @@ def verify():
                 parseFloat(getComputedStyle(element, side).width) > 0
                 && getComputedStyle(element, side).height === '1px'
             )""")
+            page.evaluate("document.fonts.ready")
+            if width > 900:
+                page.wait_for_function("document.querySelector('.hero-homework-width').style.getPropertyValue('--homework-width')")
+                assert homework.evaluate("""element => {
+                    const heading = document.querySelector('#inicio h1');
+                    const first = document.createRange();
+                    first.selectNodeContents(heading.firstChild);
+                    const andalucia = heading.querySelector('.andalucia-title').getBoundingClientRect();
+                    let target = andalucia.right;
+                    if (Math.abs(first.getBoundingClientRect().top - andalucia.top) > 1) {
+                        const range = document.createRange();
+                        range.setStart(heading.querySelector('em').firstChild, 0);
+                        range.setEnd(heading.querySelector('em').firstChild, 'Historia de'.length);
+                        target = range.getBoundingClientRect().right;
+                    }
+                    const button = element.querySelector('a').getBoundingClientRect();
+                    const lineEnd = button.right + parseFloat(getComputedStyle(element).columnGap)
+                        + parseFloat(getComputedStyle(element, '::after').width);
+                    return Math.abs(lineEnd - target) < 2;
+                }""")
+            else:
+                assert homework.evaluate("""element =>
+                    Math.abs(element.getBoundingClientRect().right
+                        - element.closest('.hero-homework-width').parentElement.getBoundingClientRect().right) < 2
+                """)
+            assert shortcuts.first.bounding_box()["y"] >= homework.bounding_box()["y"] + homework.bounding_box()["height"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
             page.goto(f"{BASE}/documentos.html")

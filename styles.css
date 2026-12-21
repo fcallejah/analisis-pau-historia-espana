@@ -172,7 +172,14 @@ kbd{padding:1px 5px;border:1px solid #dfded7;color:#8a8b83;font:10px var(--mono)
 .orientation-archive p{margin:8px 0;color:var(--muted);font-size:13px}
 .orientation-archive-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .orientation-archive-heading .annex-sources-title{margin:0}
+.orientation-archive-heading .annex-sources-title a{text-decoration:none}
+.orientation-archive-heading .annex-sources-title a:hover{color:var(--olive)}
 .archive-coverage{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+.archive-legend{display:flex;flex-wrap:wrap;gap:6px 14px}
+.archive-legend span{display:inline-flex;align-items:center;gap:5px}
+.archive-legend span::before{content:"";width:11px;height:11px;border:1px solid #789326;border-radius:3px;background:#e8f4bd}
+.archive-legend .archive-legend-complete::before{background:#c9e78b}
+.archive-legend .archive-legend-empty::before{border-color:#c8c9c4;background:#e2e2df}
 .orientation-current{display:grid;gap:4px;justify-self:end;padding:10px 14px;border:1px solid #789326;border-radius:8px;background:#d6ee7a;color:#26320c;text-decoration:none}
 .orientation-current>span{font-size:10px;font-weight:700}
 .orientation-current strong{font-size:20px;line-height:1.2}
@@ -182,6 +189,8 @@ kbd{padding:1px 5px;border:1px solid #dfded7;color:#8a8b83;font:10px var(--mono)
 .orientation-courses>li{min-width:0}
 .orientation-courses a,.orientation-courses button,.orientation-unavailable{box-sizing:border-box;display:flex;width:100%;height:54px;min-height:54px;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 13px var(--sans);text-decoration:none}
 .orientation-courses a,.orientation-courses button{border-color:#789326;background:#e8f4bd;color:#26320c}
+.orientation-courses button.archive-complete,.orientation-current.archive-complete{border-color:#789326;background:#c9e78b;color:#202e0c}
+.orientation-current:is(button):not(.archive-complete){background:#e8f4bd}
 .orientation-courses button.archive-no-material{border-color:#c8c9c4;background:#e2e2df;color:#666762}
 :root[data-theme=dark] .orientation-courses button.archive-no-material{border-color:#555a5e;background:#303438;color:#c0c2bd}
 .orientation-courses :is(a,button):hover,.orientation-courses :is(a,button):focus-visible{border-color:currentColor;text-decoration:underline}
@@ -545,9 +554,11 @@ html[data-theme="dark"] .hero-waves .w3{fill:rgba(205,232,110,.10)}
 .hero-actions a,.hero-orientaciones a{display:inline-flex;align-items:center;gap:5px;min-height:30px;max-width:100%;padding:5px 10px;border:1px solid #e4d9f1;border-radius:999px;background:#f6f1fc;color:var(--olive);text-decoration:none;font-size:11px;font-weight:500;line-height:1.4}
 .hero-actions a:hover,.hero-orientaciones a:hover{background:#e2d3f5;border-color:#b99cd9}
 .hero-actions .ext-icon,.hero-orientaciones .ext-icon{flex:none;margin:0}
-.hero-homework{align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.hero-homework-width{display:grid;width:100%;margin-bottom:12px}
+.hero-homework{grid-area:1/1;align-items:center;justify-content:center;gap:12px;margin:0}
 .hero-homework::before,.hero-homework::after{content:"";flex:1;max-width:130px;height:1px;background:#d6c6e8}
 .hero-homework .homework-icon{width:16px;height:16px;flex:none}
+@media(min-width:901px){.hero-homework-width{width:var(--homework-width,max-content);max-width:100%}.hero-homework-width::before{content:"Historia de";grid-area:1/1;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;font:italic 600 clamp(54px,7vw,88px)/.99 var(--serif);letter-spacing:-.055em}.hero-homework::before,.hero-homework::after{max-width:none}}
 :root[data-theme=dark] .hero-actions a,:root[data-theme=dark] .hero-orientaciones a{background:#30253f;border-color:#65507f;color:#dfc9fa}
 :root[data-theme=dark] .hero-actions a:hover,:root[data-theme=dark] .hero-orientaciones a:hover{background:#403052;border-color:#9876bc}
 :root[data-theme=dark] .hero-homework::before,:root[data-theme=dark] .hero-homework::after{background:#65507f}

@@ -1,10 +1,13 @@
-(() => {
+function initArchive() {
   const archive = document.getElementById("archivo-orientaciones");
+  if (!archive) return;
   const dialog = document.getElementById("archive-dialog");
   const title = document.getElementById("archive-dialog-title");
   const content = dialog.querySelector(".archive-dialog-content");
   const left = dialog.querySelector(".archive-left");
   const right = dialog.querySelector(".archive-right");
+  const coverage = archive.querySelector(".archive-coverage");
+  const coverageText = coverage.textContent;
   const courses = [archive.querySelector(".orientation-current"), ...archive.querySelectorAll(".orientation-courses > li > *")];
   const orientations = new Map();
   let documentsPromise;
@@ -19,6 +22,7 @@
         return response.json();
       }).then((data) => {
         if (!Array.isArray(data.documents)) throw new Error("El banco de documentos no tiene el formato esperado.");
+        updateCourseStatuses(data.documents);
         return data.documents;
       }).catch((error) => {
         documentsPromise = null;
@@ -234,4 +238,28 @@
     button.addEventListener("click", () => openCourse(year));
     element.replaceWith(button);
   });
-})();
+
+  function updateCourseStatuses(documents) {
+    coverage.textContent = coverageText;
+    courses.forEach((element) => {
+      const match = element.textContent.match(/((?:19|20)\d{2})[–-](\d{2})/);
+      if (!match) return;
+      const year = Number(match[1]) + 1;
+      const button = archive.querySelector(`[aria-label="Abrir histórico de ${year}"]`);
+      const count = getExams(documents, year).length;
+      const hasOrientation = Boolean(orientations.get(year));
+      const status = !hasOrientation && count === 0 ? "Sin material localizado"
+        : hasOrientation && count >= 6 ? "Curso completo" : "Curso parcialmente completo";
+      button.classList.toggle("archive-no-material", !hasOrientation && count === 0);
+      button.classList.toggle("archive-complete", hasOrientation && count >= 6);
+      button.setAttribute("aria-description", status);
+      button.title = status;
+    });
+  }
+
+  loadDocuments().catch((error) => {
+    coverage.textContent = `No se pudo comprobar el estado de los cursos (${error.message}).`;
+  });
+}
+
+if (document.getElementById("archivo-orientaciones")) initArchive();
