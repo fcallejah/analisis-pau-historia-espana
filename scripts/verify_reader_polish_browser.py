@@ -30,7 +30,7 @@ def check_compact_bank_header(browser, options):
         if path == "documentos.html":
             exams_count = len({appearance["pdfUrl"] for record in DATA["documents"] for appearance in record["appearances"]})
             assert page.locator("#document-scope").inner_text() == (
-                f"{DATA['coverage']['sourceDocumentOccurrences']} documentos recopilados · {exams_count} exámenes · Desde 2000-01 hasta 2026-27, ambos inclusive.")
+                f"{DATA['coverage']['sourceDocumentOccurrences']} documentos recopilados · {exams_count} exámenes · Desde 1993-94 hasta 2026-27, ambos inclusive.")
             assert page.locator(".documents-lead, .document-saving-hint").count() == 0
             assert page.locator(".document-topic-hint").is_visible()
             assert page.locator("#document-topic-label").text_content() == "Explora por temática"
@@ -1446,7 +1446,7 @@ def check_orientation_link_arrows(browser, options):
     page.goto(f"{BASE}/index.html#archivo-orientaciones")
     buttons = page.locator(".orientation-current, .orientation-courses button")
     assert buttons.count() == 34
-    assert page.locator(".archive-coverage").inner_text() == "28 de 34 cursos con material"
+    assert page.locator(".archive-coverage").inner_text() == "30 de 34 cursos con material"
     expected_years = [2027, *range(2026, 1993, -1)]
     for year, button in zip(expected_years, buttons.all()):
         assert button.inner_text().splitlines()[-1] == str(year)
@@ -1664,7 +1664,8 @@ def check_exam_order(browser, options):
         "2011": [f"Examen {i} {session}" for session in ("ordinaria", "extraordinaria") for i in range(1, 4)],
         "2013": titulars + ["Modelo orientaciones PAU", "Reserva A ordinaria", "Reserva B ordinaria",
                             "Reserva A extraordinaria", "Reserva B extraordinaria"],
-        "2014": titulars + ["Modelo orientaciones PAU", "Reserva A", "Reserva B", "Examen ?"],
+        "2014": titulars + ["Modelo orientaciones PAU", "Reserva A", "Reserva B", "Reserva C"],
+        "2015": [f"Modelo {i}" for i in range(1, 7)] + ["Modelo orientaciones PAU"],
         "2016": titulars + ["Modelo orientaciones PAU", "Reserva A 2", "Reserva B 3", "Suplente extraordinaria"],
         "2025": titulars + ["Modelo orientaciones PAU", "Suplente 1 A", "Suplente 1 B", "Suplente 2 A", "Suplente 2 B"],
         "2026": titulars + ["Modelo orientaciones PAU", "Suplente ordinaria", "Suplente extraordinaria"],
@@ -1677,6 +1678,21 @@ def check_exam_order(browser, options):
             assert page.locator("#document-exam option:enabled").all_text_contents() == [
                 "Todos los exámenes", *labels,
             ], (path, year)
+        if path == "documentos.html":
+            page.select_option("#document-year", "2015")
+            page.select_option("#document-exam", "modelo 1")
+            page.wait_for_function(
+                "JSON.parse(localStorage.getItem('pau-he.documents.filters.v1'))?.exam === 'modelo 1'"
+            )
+            page.evaluate("""() => {
+                const key = "pau-he.documents.filters.v1";
+                const filters = JSON.parse(localStorage.getItem(key));
+                filters.exam = "examen 1";
+                localStorage.setItem(key, JSON.stringify(filters));
+            }""")
+            page.reload()
+            ready(page)
+            assert page.locator("#document-exam").input_value() == "modelo 1"
         page.select_option("#document-year", "2010")
         page.select_option("#document-exam", "extraordinaria reserva a")
         page.reload()

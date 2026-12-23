@@ -9,6 +9,11 @@
   const includeCustomQuestions = document.getElementById("exam-custom-include-questions");
   const followGuidelines = document.getElementById("exam-custom-follow-guidelines");
   const schoolLogo = document.getElementById("exam-custom-school-logo");
+  const schoolLogos = new Map([
+    ["portada-alta", { name: "IES Portada Alta", src: "assets/ies-portada-alta.jpg?v=3" }],
+    ["pablo-picasso", { name: "IES Pablo Picasso", src: "assets/ies-pablo-picasso.png" }],
+    ["las-lagunas", { name: "IES Las Lagunas", src: "assets/ies-las-lagunas.jpg" }],
+  ]);
   const customQuestionFields = document.getElementById("exam-custom-question-fields");
   const saveButtons = [...document.querySelectorAll(".exam-save-pdf")];
   const saveFooter = document.getElementById("exam-save-footer");
@@ -317,6 +322,9 @@
   }
 
   function initializeCustomizer() {
+    populateSelect("exam-custom-school-logo", [...schoolLogos], ([, logo]) => logo.name, ([id]) => id);
+    schoolLogo.options[0].textContent = "Universidades Públicas de Andalucía";
+    bindSelectSearch("exam-custom-school-logo-search", "exam-custom-school-logo");
     questions.forEach(({ block, bank }) => {
       const selectId = `exam-custom-question-choice-${block}`;
       populateSelect(selectId, bank, (prompt) => prompt, (prompt) => prompt);
@@ -344,7 +352,7 @@
   function restoreCustomizer(exam) {
     if (exam.mode !== "custom") return;
     followGuidelines.checked = exam.followGuidelines;
-    schoolLogo.checked = exam.schoolLogo;
+    schoolLogo.value = exam.schoolLogo;
     updateCustomizerOptions();
     includeCustomQuestions.checked = exam.questions.length > 0;
     customQuestionFields.hidden = !includeCustomQuestions.checked;
@@ -608,8 +616,10 @@
         || (saved.version === 2 && (saved.mode !== "custom" || ![0, 4].includes(saved.questions.length)))) {
       throw new Error("El simulacro guardado tiene un formato no válido.");
     }
+    const savedLogo = saved.schoolLogo === true ? "portada-alta"
+      : saved.schoolLogo === false || saved.schoolLogo === undefined ? "" : saved.schoolLogo;
     if ((saved.followGuidelines !== undefined && typeof saved.followGuidelines !== "boolean")
-        || (saved.schoolLogo !== undefined && typeof saved.schoolLogo !== "boolean")) {
+        || typeof savedLogo !== "string" || (savedLogo && !schoolLogos.has(savedLogo))) {
       throw new Error("Las opciones del simulacro guardado no son válidas.");
     }
     const strict = saved.version === 1 || saved.followGuidelines !== false;
@@ -660,7 +670,7 @@
       return { ...specification, documents, documentVariantIds, themes };
     });
     return { version: saved.version, mode: saved.version === 2 ? "custom" : "random",
-      followGuidelines: strict, schoolLogo: saved.version === 2 && saved.schoolLogo === true,
+      followGuidelines: strict, schoolLogo: saved.version === 2 ? savedLogo : "",
       questions: selectedQuestions, routes };
   }
 
@@ -772,7 +782,7 @@
       return { route, documentGroup, themeGroup, documents, documentVariantIds, themes };
     });
     return { version: 2, mode: "custom", followGuidelines: followGuidelines.checked,
-      schoolLogo: schoolLogo.checked, questions: selectedQuestions, routes };
+      schoolLogo: schoolLogo.value, questions: selectedQuestions, routes };
   }
 
   function renderExam(exam) {
@@ -781,8 +791,9 @@
     paper.append(headerTemplate.content.cloneNode(true));
     if (exam.schoolLogo) {
       const logo = paper.querySelector(".exam-logo-cell img");
-      logo.src = "assets/ies-portada-alta.jpg?v=3";
-      logo.alt = "IES Portada Alta";
+      const selectedLogo = schoolLogos.get(exam.schoolLogo);
+      logo.src = selectedLogo.src;
+      logo.alt = selectedLogo.name;
       logo.classList.add("exam-school-logo");
     }
     const hasQuestions = exam.questions.length > 0;

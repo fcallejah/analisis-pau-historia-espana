@@ -22,17 +22,17 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>PAU Andalucía · Historia de España</title>
     <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=153">
+    <link rel="stylesheet" href="styles.css?v=155">
     <link rel="stylesheet" href="site-header.css?v=14">
-    <link rel="stylesheet" href="examen.css?v=54">
+    <link rel="stylesheet" href="examen.css?v=55">
     <script src="imagenes-apuntes.js?v=4" defer></script>
     <script src="mark-feedback.js?v=1" defer></script><script src="mis-preguntas.js?v=6" defer></script>
     <script src="site-header.js?v=3" defer></script>
     <script src="datos-examenes.js?v=1" defer></script>
     <script src="app.js?v=56" defer></script>
-    <script src="archivo-examenes.js?v=24" defer></script>
+    <script src="archivo-examenes.js?v=27" defer></script>
     <script     src="generador.js?v=29" defer></script>
-    <script src="examen.js?v=29" defer></script>
+    <script src="examen.js?v=30" defer></script>
   <link rel="stylesheet" href="site-footer.css?v=5">
 </head>
   <body>
@@ -348,12 +348,22 @@
         <details class="exam-customizer" id="exam-customizer">
           <summary>Personalizar un simulacro para imprimir</summary>
           <p>Busca preguntas de convocatorias anteriores o escribe las tuyas; filtra los documentos y subbloques por palabras. Sin las pautas puedes elegir materiales de ambas agrupaciones en cualquier itinerario.</p>
+          <fieldset>
+            <legend>Logotipo de la cabecera</legend>
+            <div class="exam-custom-logo-fields">
+              <label for="exam-custom-school-logo-search">Buscar instituto
+                <span class="exam-custom-logo-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input type="search" id="exam-custom-school-logo-search" autocomplete="off" placeholder="Nombre del instituto"></span>
+              </label>
+              <label for="exam-custom-school-logo">Instituto
+                <select id="exam-custom-school-logo"><option value="">Universidades Públicas de Andalucía</option></select>
+              </label>
+            </div>
+          </fieldset>
           <fieldset class="exam-custom-questions">
             <legend>Cuestiones cortas</legend>
             <div class="exam-custom-toggles">
               <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-include-questions" checked> Incluir las cuatro cuestiones</label>
               <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-follow-guidelines" checked> Seguir pautas 26-27</label>
-              <label class="exam-custom-toggle"><input type="checkbox" id="exam-custom-school-logo"> Logo del IES Portada Alta</label>
             </div>
             <div class="exam-custom-question-grid" id="exam-custom-question-fields">
               <div class="exam-custom-question-field">
@@ -570,7 +580,7 @@
         </div>
         <section class="orientation-archive" id="archivo-orientaciones" aria-labelledby="archivo-orientaciones-title">
           <div class="orientation-archive-heading">
-            <div><h3 class="annex-sources-title" id="archivo-orientaciones-title"><a href="almacen-examenes.html">Almacén de exámenes · Historia de España<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></h3><small class="archive-coverage">28 de 34 cursos con material</small></div>
+            <div><h3 class="annex-sources-title" id="archivo-orientaciones-title"><a href="almacen-examenes.html">Almacén de exámenes · Historia de España · Desde 1994 hasta 2026<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></h3><small class="archive-coverage">30 de 34 cursos con material</small></div>
             <a class="orientation-current" href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer" aria-label="Orientaciones vigentes 2026–27 (abre en otra pestaña)">
               <span>CURSO VIGENTE · PDF</span>
               <strong>2026–27 <svg class="ext-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></strong>

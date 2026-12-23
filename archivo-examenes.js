@@ -7,7 +7,6 @@ function initArchive() {
   const left = dialog.querySelector(".archive-left");
   const right = dialog.querySelector(".archive-right");
   const coverage = archive.querySelector(".archive-coverage");
-  const coverageText = coverage.textContent;
   const courses = [archive.querySelector(".orientation-current"), ...archive.querySelectorAll(".orientation-courses > li > *")];
   const orientations = new Map();
   let documentsPromise;
@@ -84,6 +83,7 @@ function initArchive() {
     if (/\breserva\b/i.test(label)) return 1;
     if (/^titular\b/i.test(label)) return 0;
     if (/^suplente\b/i.test(label)) return 2;
+    if (/^modelo orientaciones\b/i.test(label)) return 4;
     return 3;
   }
 
@@ -96,7 +96,7 @@ function initArchive() {
   function getExams(documents, year) {
     const exams = new Map();
     if (year === 1996) {
-      exams.set("https://drive.google.com/file/d/1iYh19iGteOgmvEAqhmlzXXa9epmcn2wL/view?usp=drive_link", "Titular ordinaria");
+      exams.set("https://drive.google.com/file/d/1LD_rqdIKvrJcGrW-OLUyFciTSTuIDAGi/view", "Titular ordinaria");
     }
     if (year === 2000) {
       exams.set("https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link", "Titular ordinaria");
@@ -120,7 +120,7 @@ function initArchive() {
     }
     return [...exams].map(([url, label]) => ({
       url,
-      label: `${label}${[2001, 2006].includes(year) ? " · reconstruido" : ""}`,
+      label: `${label}${[1996, 2001, 2006].includes(year) ? " · reconstruido" : ""}`,
     })).sort((a, b) => examOrder(a.label) - examOrder(b.label)
       || sessionOrder(a.label) - sessionOrder(b.label)
       || a.label.localeCompare(b.label, "es", { numeric: true }));
@@ -158,6 +158,26 @@ function initArchive() {
       }));
       addList([...exams, ...placeholders]);
       if (year === 2027) addNote("Los exámenes de esta convocatoria aún no están disponibles.");
+      if (year === 1994) {
+        addNote("Seis modelos atribuidos a 1994 por Academia Vélez y Scribd; fecha pendiente de cotejo con una convocatoria oficial. Sus materiales coinciden con la colección de 2004.");
+        const sources = document.createElement("p");
+        sources.append("Fuentes de la datación: ");
+        for (const [label, url] of [
+          ["Academia Vélez", "https://academiavelez.xyz/select_historia.php"],
+          ["Scribd · modelo 1", "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"],
+          ["Scribd · criterios", "https://es.scribd.com/document/491133178/Criterios-1994-1"],
+        ]) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = label;
+          if (sources.childElementCount) sources.append(" · ");
+          sources.append(link);
+        }
+        content.append(sources);
+      }
+      if (year === 1996) addNote("Reconstrucción para lectura con el contenido de 1996 y la maquetación del examen de 2000; no es un facsímil original.");
       if (year === 2001) addNote("Reconstrucciones para lectura a partir del escaneo; incluyen criterios de 2001–02 como referencia.");
       if (year === 2006) addNote("Reconstrucciones para lectura, no oficiales y pendientes de cotejo con los originales.");
       if ([2014, 2016, 2018, 2026].includes(year)) addNote("La colección de exámenes disponibles para este curso está incompleta.");
@@ -240,7 +260,7 @@ function initArchive() {
   });
 
   function updateCourseStatuses(documents) {
-    coverage.textContent = coverageText;
+    let withMaterial = 0;
     courses.forEach((element) => {
       const match = element.textContent.match(/((?:19|20)\d{2})[–-](\d{2})/);
       if (!match) return;
@@ -248,13 +268,20 @@ function initArchive() {
       const button = archive.querySelector(`[aria-label="Abrir histórico de ${year}"]`);
       const count = getExams(documents, year).length;
       const hasOrientation = Boolean(orientations.get(year));
+      const available = count + Number(hasOrientation);
+      const total = Math.max(6, count) + 1;
+      if (hasOrientation || count > 0) withMaterial++;
       const status = !hasOrientation && count === 0 ? "Sin material localizado"
         : hasOrientation && count >= 6 ? "Curso completo" : "Curso parcialmente completo";
+      const description = `${status} · ${available} de ${total} archivos localizados`;
       button.classList.toggle("archive-no-material", !hasOrientation && count === 0);
       button.classList.toggle("archive-complete", hasOrientation && count >= 6);
-      button.setAttribute("aria-description", status);
-      button.title = status;
+      button.classList.toggle("archive-partial", available > 0 && available < total);
+      button.style.setProperty("--archive-completion", `${available / total * 100}%`);
+      button.setAttribute("aria-description", description);
+      button.title = description;
     });
+    coverage.textContent = `${withMaterial} de ${courses.length} cursos con material`;
   }
 
   loadDocuments().catch((error) => {

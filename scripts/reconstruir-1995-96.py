@@ -1,5 +1,6 @@
 from base64 import b64encode
 from io import BytesIO
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -9,39 +10,40 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/documentos/1995-1996-titular-ordinaria.pdf"
-REFERENCE = ROOT / "assets/documentos/2000-2001-examen-1.pdf"
+REFERENCE = ROOT / "assets/documentos/1999-2000-titular-ordinaria.pdf"
 
 HTML = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 595.28pt; height: 841.89pt; }
-body { position: relative; color: #111; background: #fff; font: 9.5pt/1.18 "Arial Narrow", Arial, sans-serif; }
+body { position: relative; color: #000; background: #fff; font: 11pt/1.16 "Arial Narrow", Arial, sans-serif; }
 .option-a, .option-b { position: absolute; inset: 0; }
 .exam-header { position: absolute; top: 47.5pt; left: 52.5pt; width: 508.2pt; height: 57.2pt; border: .65pt solid #222; border-collapse: collapse; table-layout: fixed; }
 .exam-header td { padding: 0 6pt; vertical-align: middle; border: 0; }
 .logo-cell { width: 82pt; padding: 0 !important; vertical-align: top !important; }
-.logo-cell img { display: block; position: relative; top: 2pt; left: 6pt; width: 45.4pt; height: 49pt; object-fit: contain; }
-.institution { width: 332pt; text-align: center; font: bold 12pt/1.35 "Times New Roman", Times, serif; }
-.course { display: block; margin-top: 3pt; font: bold 8pt/1.1 "Arial Narrow", Arial, sans-serif; }
+.logo-cell img { display: block; position: relative; top: 6pt; left: 10pt; width: 39pt; height: 45pt; object-fit: contain; }
+.institution { width: 332pt; text-align: center; vertical-align: top !important; padding-top: 2pt !important; font: bold 12pt/1.35 "Times New Roman", Times, serif; }
+.course { display: block; margin-top: 2pt; font: bold 7pt/1.1 "Arial Narrow", Arial, sans-serif; }
 .exam-type { width: 94pt; text-align: center; vertical-align: top !important; padding-top: 3pt !important; font: bold 10pt/1.15 "Arial Narrow", Arial, sans-serif; }
-.instructions { position: absolute; top: 119pt; left: 52.5pt; width: 508.2pt; min-height: 88.5pt; border: .65pt solid #222; border-collapse: collapse; margin: 0; font: 8.2pt/1.1 "Arial Narrow", Arial, sans-serif; }
-.instructions th { width: 82pt; border-right: .65pt solid #222; padding: 4pt; text-align: center; vertical-align: top; font-size: 9pt; }
-.instructions td { padding: 4pt 10pt; vertical-align: top; }
-.instructions ol { margin: 0; padding-left: 18pt; }
-.instructions li { margin: 0 0 1pt; padding-left: 1pt; }
+.exam-type span { display: block; margin-top: 11pt; }
+.instructions { position: absolute; top: 118pt; left: 52.5pt; width: 508.2pt; height: 88.5pt; border: .8pt solid #000; border-collapse: collapse; margin: 0; font: bold 8.5pt/1.08 "Arial Narrow", Arial, sans-serif; }
+.instructions th { width: 82pt; border-right: .8pt solid #000; padding: 2pt; text-align: center; vertical-align: top; font-size: 9pt; }
+.instructions td { padding: 2pt 8pt; vertical-align: top; }
+.instructions ol { margin: 0; padding-left: 12pt; }
+.instructions li { margin: 0; padding-left: 0; }
 .exam-content { position: absolute; top: 218.4pt; left: 84pt; width: 427pt; }
-.option-title { margin: 0 0 7pt; font-weight: 700; font-size: 11pt; }
-.section-title { margin: 5pt 0 3pt; font-weight: 700; }
-.document { margin: 0 0 4pt; }
-.document p { margin: 0 0 5pt; text-align: justify; }
-.source { margin: 5pt 0 7pt; text-align: right; font-size: 8.5pt; }
-.questions { margin: 0 0 5pt; padding-left: 20pt; }
-.questions li { margin: 2pt 0; padding-left: 1pt; }
-.repertory-title { margin-top: 5pt; }
+.option-title { margin: 0 0 12pt; font-weight: 700; font-size: 11pt; }
+.section-title { margin: 8pt 0 6pt; font-weight: 700; }
+.document { margin: 0 0 5pt; }
+.document p { margin: 0 0 10pt; text-align: justify; }
+.source { margin: 8pt 0 10pt; text-align: right; font-size: 9pt; }
+.questions { margin: 0 0 8pt; padding-left: 28pt; }
+.questions li { margin: 5pt 0; padding-left: 0; }
+.repertory-title { margin-top: 8pt; }
 </style></head><body>
 <section class="option-a">
-<table class="exam-header"><tr><td class="logo-cell"><img src="__LOGO__" alt=""></td><td class="institution">UNIVERSIDADES DE ANDALUCÍA<br>PRUEBA DE ACCESO A LA UNIVERSIDAD<span class="course">CURSO 1995–1996 · TITULAR ORDINARIA</span></td><td class="exam-type">BACHILLERATO<br>COMPOSICIÓN DE<br>TEXTO HISTÓRICO</td></tr></table>
+<table class="exam-header"><tr><td class="logo-cell"><img src="__LOGO__" alt=""></td><td class="institution">UNIVERSIDADES DE ANDALUCÍA<br>PRUEBA DE ACCESO A LA UNIVERSIDAD<span class="course">CURSO 1995–1996 · TITULAR ORDINARIA</span></td><td class="exam-type">BACHILLERATO<span>COMPOSICIÓN DE<br>TEXTO HISTÓRICO</span></td></tr></table>
 <table class="instructions"><tr><th>Aclaraciones<br>previas:</th><td><ol>
 <li>Recuerde que el ejercicio tiene dos opciones (A y B) y que deberá elegir una de las dos.</li>
 <li>Cada opción tiene dos posibilidades: un comentario de texto y dos cuestiones, y un repertorio de cinco preguntas.</li>
@@ -56,7 +58,7 @@ body { position: relative; color: #111; background: #fff; font: 9.5pt/1.18 "Aria
 <p>En su virtud, DISPONGO:</p>
 <p>Art. 1.º Cuando las necesidades de la defensa o de la economía nacionales aconsejen el establecimiento en España de una industria y se haga preciso estimular la iniciativa particular para su implantación, podrá ser declarada, previos los informes técnicos y económicos correspondientes, de interés nacional. [...]</p>
 </div>
-<p class="source">BOE del 24-10-1939.</p>
+<p class="source"><em>BOE</em> del 24-10-1939.</p>
 <p class="section-title">Cuestiones:</p>
 <ol class="questions"><li>¿Cómo se vivió desde España la Segunda Guerra Mundial?</li><li>Establece un balance económico, social, político e ideológico de la Guerra Civil.</li></ol>
 <p class="section-title repertory-title">Repertorio de preguntas:</p>
@@ -69,7 +71,7 @@ body { position: relative; color: #111; background: #fff; font: 9.5pt/1.18 "Aria
 </ol></main>
 </section>
 <section class="option-b">
-<table class="exam-header"><tr><td class="logo-cell"><img src="__LOGO__" alt=""></td><td class="institution">UNIVERSIDADES DE ANDALUCÍA<br>PRUEBA DE ACCESO A LA UNIVERSIDAD<span class="course">CURSO 1995–1996 · TITULAR ORDINARIA</span></td><td class="exam-type">BACHILLERATO<br>COMPOSICIÓN DE<br>TEXTO HISTÓRICO</td></tr></table>
+<table class="exam-header"><tr><td class="logo-cell"><img src="__LOGO__" alt=""></td><td class="institution">UNIVERSIDADES DE ANDALUCÍA<br>PRUEBA DE ACCESO A LA UNIVERSIDAD<span class="course">CURSO 1995–1996 · TITULAR ORDINARIA</span></td><td class="exam-type">BACHILLERATO<span>COMPOSICIÓN DE<br>TEXTO HISTÓRICO</span></td></tr></table>
 <table class="instructions"><tr><th>Aclaraciones<br>previas:</th><td><ol>
 <li>Recuerde que el ejercicio tiene dos opciones (A y B) y que deberá elegir una de las dos.</li>
 <li>Cada opción tiene dos posibilidades: un comentario de texto y dos cuestiones, y un repertorio de cinco preguntas.</li>
@@ -107,7 +109,7 @@ def page_html(option):
 
 
 def logo_data_uri():
-    image = PdfReader(REFERENCE).pages[0].images[0].image.crop((360, 35, 630, 330))
+    image = PdfReader(REFERENCE).pages[0].images[0].image.crop((378, 54, 617, 326))
     output = BytesIO()
     image.save(output, format="PNG")
     return f"data:image/png;base64,{b64encode(output.getvalue()).decode('ascii')}"
@@ -115,14 +117,37 @@ def logo_data_uri():
 
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary_directory:
+    with tempfile.TemporaryDirectory(prefix=".reconstruir-1996-", dir=ROOT) as temporary_directory:
         page_paths = []
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(args=["--disable-gpu"])
+            browser = playwright.chromium.launch(
+                args=["--disable-gpu"], env={**os.environ, "TMPDIR": temporary_directory}
+            )
             page = browser.new_page()
             logo = logo_data_uri()
             for option in ("option-a", "option-b"):
                 page.set_content(page_html(option).replace("__LOGO__", logo), wait_until="load")
+                overflow = page.evaluate("""() => {
+                    const box = document.querySelector('.instructions').getBoundingClientRect();
+                    const instructions = document.querySelector('.instructions ol').getBoundingClientRect();
+                    const content = document.querySelector('.exam-content').getBoundingClientRect();
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    let node;
+                    while ((node = walker.nextNode())) {
+                        if (!node.textContent.trim()) continue;
+                        const range = document.createRange();
+                        range.selectNodeContents(node);
+                        for (const rect of range.getClientRects()) {
+                            if (rect.left < 0 || rect.top < 0 ||
+                                rect.right > 595.28 * 4 / 3 ||
+                                rect.bottom > 841.89 * 4 / 3) return true;
+                        }
+                    }
+                    return instructions.bottom > box.bottom || content.top < box.bottom ||
+                           content.bottom > 841.89 * 4 / 3;
+                }""")
+                if overflow:
+                    raise ValueError(f"{option} se desborda de la página o del recuadro de instrucciones.")
                 page_path = Path(temporary_directory) / f"{option}.pdf"
                 page.pdf(path=str(page_path), format="A4", print_background=True, prefer_css_page_size=True)
                 if len(PdfReader(page_path).pages) != 1:
@@ -132,6 +157,7 @@ def main():
         subprocess.run(
             ["swift", str(ROOT / "scripts/combinar-paginas-pdf.swift"), str(OUTPUT), *page_paths],
             check=True,
+            env={**os.environ, "TMPDIR": temporary_directory},
         )
 
 

@@ -26,6 +26,11 @@
 .exam-customizer legend{padding:0 6px;font:700 12px var(--sans)}
 .exam-custom-toggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}
 .exam-custom-toggle{display:flex;align-items:center;gap:8px;font-size:12px}
+.exam-custom-logo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
+.exam-custom-logo-search{position:relative;display:block}
+.exam-custom-logo-search svg{position:absolute;top:50%;left:10px;width:16px;height:16px;transform:translateY(-50%);color:#625f58;pointer-events:none}
+.exam-customizer .exam-custom-logo-search input{padding-left:34px}
+@media(max-width:620px){.exam-custom-logo-fields{grid-template-columns:1fr}}
 .exam-custom-question-grid,.exam-custom-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .exam-custom-question-grid[hidden]{display:none}
 .exam-custom-question-field,.exam-custom-searchable-field{display:grid;gap:6px;min-width:0}

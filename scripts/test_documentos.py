@@ -35,6 +35,43 @@ def image_dimensions(path):
 
 
 class DocumentCorpusTests(unittest.TestCase):
+    def test_1994_models_reuse_existing_records_and_preserve_secondary_dating(self):
+        data = json.loads((ROOT / "data/documentos.json").read_text())
+        appearances = {
+            appearance["sourceKey"]: (record, appearance)
+            for record in data["documents"]
+            for appearance in record["appearances"]
+        }
+        selected = [(record, appearance) for record, appearance in appearances.values()
+                    if appearance["year"] == 1994]
+        self.assertEqual(len(selected), 24)
+        self.assertEqual(len({record["id"] for record, _ in selected}), 24)
+        self.assertEqual({a["exam"] for _, a in selected}, {f"1994 Modelo {n}" for n in range(1, 7)})
+        self.assertEqual(sum(bool(a["sourceImages"]) for _, a in selected), 12)
+        for record, appearance in selected:
+            with self.subTest(source=appearance["sourceKey"]):
+                original_record, original = appearances[appearance["matchingSourceKey"]]
+                self.assertIs(record, original_record)
+                self.assertEqual(original["year"], 2004)
+                self.assertEqual(appearance["sourceReviewStatus"], "secondary-dating")
+                self.assertIn("pendiente de cotejo", appearance["sourceReviewNote"])
+                self.assertNotIn("officialFile", appearance)
+                self.assertIn("https://academiavelez.xyz/select_historia.php", appearance["datingSources"])
+                self.assertEqual((appearance["route"], appearance["document"], appearance["officialPage"]),
+                                 (original["route"], original["document"], original["officialPage"]))
+                self.assertRegex(appearance["sourceSha256"], r"^[0-9a-f]{64}$")
+        for number in range(1, 7):
+            entries = [a for _, a in selected if a["exam"] == f"1994 Modelo {number}"]
+            self.assertEqual({a["sourceOrdinal"] for a in entries}, {1, 2, 3, 4})
+            self.assertEqual(len({a["pdfUrl"] for a in entries}), 1)
+            self.assertTrue(all(any("scribd.com" in url for url in a["datingSources"]) for a in entries))
+        self.assertNotIn(1994, [entry["year"] for entry in data["coverage"]["officialExamAvailability"]])
+        secondary = data["coverage"]["secondaryPdfImport"]
+        self.assertEqual(len(secondary["files"]), 6)
+        self.assertEqual({f["pdfUrl"] for f in secondary["files"]}, {a["pdfUrl"] for _, a in selected})
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
+        self.assertEqual(data["coverage"]["sourceImageOccurrences"], 203)
+
     def test_map_layouts_preserve_routes_and_nested_legend(self):
         ns = {"s": "http://www.w3.org/2000/svg"}
         spec = importlib.util.spec_from_file_location(
@@ -421,11 +458,11 @@ class DocumentCorpusTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(
             original, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.assertEqual(len(original), 178)
-        self.assertEqual(digest, "b617988aa13e21cb51bd924ceb25b6ee5f8486c04b785712d85d746f7ebe761b")
+        self.assertEqual(digest, "e8b77b9576458b2292ae8cb7086c9acb2e1259c89c53266707aefb5a250055e2")
         self.assertEqual(len(imported), 144)
         self.assertEqual(len({a["pdfUrl"] for a in imported}), 36)
         self.assertEqual(data["coverage"]["sourceHeadingCount"], 101)
-        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 452)
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
         pending = data["coverage"]["pdfImport"]["pendingMaterials"]
         keys = {a["sourceKey"] for a in imported}
         self.assertEqual(len(pending), 0)
@@ -1283,8 +1320,8 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertTrue(all(appearance["sourceSha256"] == sample_hash
                             for _, appearance in appearances.values()))
         self.assertIn(2001, data["coverage"]["sourceYearsWithDocumentComment"])
-        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 452)
-        self.assertEqual(data["coverage"]["sourceImageOccurrences"], 191)
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
+        self.assertEqual(data["coverage"]["sourceImageOccurrences"], 203)
 
         speech = records["primer-mensaje-juan-carlos-1975-pdf-2001-1-3"]
         speech_text = " ".join(speech["text"])
@@ -1667,7 +1704,8 @@ class DocumentCorpusTests(unittest.TestCase):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         record = next(d for d in data["documents"] if d["id"] == "mural-constitucion-1812-cadiz")
         self.assertEqual(sorted((a["year"], a["exam"]) for a in record["appearances"]),
-                         [(2004, "2004 Examen 5"), (2005, "2005 Examen 3"), (2014, "2014 Reserva A")])
+                         [(1994, "1994 Modelo 5"), (2004, "2004 Examen 5"),
+                          (2005, "2005 Examen 3"), (2014, "2014 Reserva A")])
         image = record["image"]
         self.assertEqual(image_dimensions(ROOT / image["src"]), (2917, 1612))
         original = ROOT / image["originalSrc"]
@@ -1713,7 +1751,7 @@ class DocumentCorpusTests(unittest.TestCase):
         group = next(group for group in data["textGroups"] if group[0] == record["id"])
         appearances = [a for identity in group for a in records[identity]["appearances"]]
         self.assertEqual(sorted(a["year"] for a in appearances),
-                         [2001, 2003, 2004, 2006, 2007, 2008, 2010, 2012, 2012, 2015, 2016])
+                         [1994, 2001, 2003, 2004, 2006, 2007, 2008, 2010, 2012, 2012, 2015, 2016])
         model = records["constitucion-1812-articulos-1-4-modelo"]
         self.assertEqual({a["year"] for a in model["appearances"]}, {2010, 2012})
         self.assertEqual([p.split(". ")[1] for p in model["text"][1:]], ["1", "2", "3", "4"])
@@ -1751,7 +1789,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertNotIn("appearances", compilation)
         group = next(group for group in data["textGroups"] if group[0] == record["id"])
         self.assertEqual(sorted(a["year"] for identity in group for a in records[identity]["appearances"]),
-                         [2004, 2005, 2025])
+                         [1994, 2004, 2005, 2025])
 
     def test_four_digit_numbers_use_no_thousands_point(self):
         grouped_four_digits = re.compile(r"(?<![0-9.])[1-9]\.[0-9]{3}(?![0-9.])")
@@ -1835,7 +1873,7 @@ class DocumentCorpusTests(unittest.TestCase):
             self.assertEqual(image_dimensions(ROOT / image["src"]), dimensions)
             self.assertEqual(hashlib.sha256((ROOT / image["originalSrc"]).read_bytes()).hexdigest(), original_hash)
             self.assertNotIn("filter", image)
-            self.assertEqual(len(record["appearances"]), 1)
+            self.assertEqual(sorted(a["year"] for a in record["appearances"]), [1994, 2004])
             self.assertEqual(record["appearances"][0]["year"], 2004)
             self.assertEqual(record["examCaption"]["appearanceId"], record["appearances"][0]["id"])
         self.assertNotIn("crop", records["goya-carga-mamelucos"]["image"])
@@ -1949,7 +1987,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertEqual(person["name"], "Pablo Iglesias")
         self.assertTrue(480 <= person["x"] * image["width"] <= 500)
         self.assertTrue(1080 <= person["y"] * image["height"] <= 1110)
-        appearance, = record["appearances"]
+        appearance, = [a for a in record["appearances"] if a["year"] == 2004]
         self.assertEqual((appearance["year"], appearance["exam"], appearance["route"], appearance["document"]),
                          (2004, "2004 Examen 6", "Opción A", 2))
         for text in (record["title"], record["tags"][0], image["alt"], record["examCaption"]["text"]):
@@ -3021,7 +3059,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertEqual(len({item["heading"] for item in years}), 18)
         self.assertEqual(sum(len(item["images"]) for item in years), 20)
         self.assertEqual(len([item for item in manifest if item["year"] >= 2008]), 260)
-        self.assertEqual(data["coverage"]["sourceImageOccurrences"], 191)
+        self.assertEqual(data["coverage"]["sourceImageOccurrences"], 203)
         image_ids = [image_id for item in manifest if item["year"] >= 2008 for image_id in item["images"]]
         self.assertEqual(sorted(image_ids), list(range(1, 103)))
         self.assertEqual(len(image_ids), len(set(image_ids)))
@@ -3037,8 +3075,8 @@ class DocumentCorpusTests(unittest.TestCase):
                          [(2009, "Opción B", 2), (2014, "Opción B", 1), (2015, "Opción B", 1)])
         self.assertEqual([a["sourceKey"] for a in record["appearances"]],
                          ["h.y1u3euanbxcl:4", "h.yjixy43rc4v8:3", "h.nprbq3qsjt1l:3"])
-        self.assertIn("Examen ?", record["appearances"][1]["exam"])
-        self.assertIn("sin certificar una numeración", record["quality"])
+        self.assertEqual(record["appearances"][1]["exam"], "2014 Reserva C")
+        self.assertIn("identifica el PDF oficial de 2014 como Reserva C", record["quality"])
         for appearance in record["appearances"]:
             self.assertEqual(appearance["officialPage"], 2)
             self.assertTrue(appearance["officialFile"].endswith(".pdf"))
@@ -3174,7 +3212,8 @@ class DocumentCorpusTests(unittest.TestCase):
         })
         visits = records["primo-rivera-visita-tropas-marruecos"]["appearances"]
         self.assertEqual([a["year"] for a in visits if a["year"] >= 2008], [2008, 2011, 2013])
-        self.assertEqual([a["sourceKey"] for a in visits if a["year"] < 2008], ["pdf-2004-1:4"])
+        self.assertEqual([a["sourceKey"] for a in visits if a["year"] < 2008],
+                         ["pdf-2004-1:4", "pdf-1994-1:4"])
 
     def test_1931_election_table_preserves_its_official_figures_and_parties(self):
         data = json.loads((ROOT / "data/documentos.json").read_text())

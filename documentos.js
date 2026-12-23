@@ -117,11 +117,14 @@
   function compatibleView(value) {
     if (!value || value.version !== 1) return value;
     // Earlier v1 snapshots predate saved filters and opener tracking.
+    const exam = value.exam === undefined ? "" : value.exam;
+    const compatibleExam = typeof exam === "string" && value.year === "2015"
+      ? exam.replace(/^examen ([1-6])$/, "modelo $1") : exam;
     return {
       ...value,
       type: value.type === "propio" ? "grafico" : value.type,
       year: value.year === undefined ? "" : value.year,
-      exam: value.exam === undefined ? "" : value.exam,
+      exam: compatibleExam,
       savedFilter: value.savedFilter === undefined ? "all" : value.savedFilter,
       historicalVisible: value.historicalVisible === undefined ? false : value.historicalVisible,
       unit: value.unit === undefined ? "" : value.unit,
@@ -139,7 +142,7 @@
       && ["all", "favorite", "review"].includes(value.savedFilter)
       && ["", "4", "5", "6", "7", "8", "9", "10", "11", "12"].includes(value.block)
       && (value.year === "" || typeof value.year === "string" && /^\d{4}$/.test(value.year)
-        && Number(value.year) >= 2001 && Number(value.year) <= 2027)
+        && Number(value.year) >= 1994 && Number(value.year) <= 2027)
       && typeof value.exam === "string" && (value.year !== "" || value.exam === "")
       && typeof value.search === "string" && typeof value.topic === "string"
       && typeof value.topicSearch === "string" && typeof value.expanded === "boolean"
@@ -346,7 +349,8 @@
     ].filter((part) => part !== "").join(" · ");
     const pill = element("span", label, "exam-pill");
     const modelPage = appearance.sourceReviewStatus === "orientation-model" ? `p. ${appearance.officialPage}` : "";
-    pill.title = [appearance.year, exam, route, documentLabel, modelPage].filter(Boolean).join(" · ");
+    const dating = appearance.sourceReviewStatus === "secondary-dating" ? "Fecha atribuida por fuentes secundarias" : "";
+    pill.title = [appearance.year, exam, route, documentLabel, modelPage, dating].filter(Boolean).join(" · ");
     return pill;
   }
   function appearanceBadges(record, appearances = record.appearances) {
@@ -415,7 +419,9 @@
       : options.size ? "Todos los exámenes" : "Sin exámenes incorporados");
     placeholder.value = "";
     exam.replaceChildren(placeholder);
-    const numberedOrder = ["examen 1", "examen 2", "modelo orientaciones pau"];
+    const numberedOrder = examYear.value === "2015"
+      ? [...Array.from({ length: 6 }, (_, index) => `modelo ${index + 1}`), "modelo orientaciones pau"]
+      : ["examen 1", "examen 2", "modelo orientaciones pau"];
     const hasNumberedModel = numberedOrder.every((key) => options.has(key));
     const priority = (key) => {
       const position = hasNumberedModel ? numberedOrder.indexOf(key) : -1;
@@ -442,7 +448,7 @@
     else exam.removeAttribute("title");
     examHint.textContent = withoutDocumentExercise
       ? "Entre 2017-2024, ambos inclusive, el formato PAU era solo de cuestiones cortas y tema; no faltan comentarios de documentos porque no cayó ninguno."
-      : availability?.year === 2006 || availability?.year === 2027 ? availability.note : "";
+      : [1994, 2006, 2027].includes(availability?.year) ? availability.note : "";
     examHint.hidden = !examHint.textContent;
   }
   const star = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>';
@@ -1560,6 +1566,10 @@
     else meta.append(" · ", element("strong", `${total} ${total === 1 ? "aparición" : "apariciones"} en total`));
     if (filtered !== total) meta.append(` · ${filtered} con los filtros actuales`);
     content.append(meta, appearanceBadges(document), source(document));
+    const datingNotes = new Set(matchingAppearances(document)
+      .filter((appearance) => appearance.sourceReviewStatus === "secondary-dating")
+      .map((appearance) => appearance.sourceReviewNote));
+    for (const note of datingNotes) content.append(element("p", note, "document-reading-note"));
     if (document.textVersions && matchingAppearances(document).some((appearance) =>
       appearance.sourceReviewStatus === "transcription-copy" && !appearance.textReviewedByUser)) {
       content.append(element("p",
@@ -2432,12 +2442,14 @@
         reportStorage("homework", "No se pudieron leer los deberes guardados; no se han sobrescrito.", true);
       }
       renderHomework();
-      officialExams = new Map((coverage.officialExamAvailability || []).map((entry) => [entry.year, entry]));
+      officialExams = new Map([
+        ...(coverage.officialExamAvailability || []), ...(coverage.secondaryExamAvailability || []),
+      ].map((entry) => [entry.year, entry]));
       searchIndex.clear();
       documents.forEach((record) => searchIndex.set(record.id, indexText(searchableText(record))));
       examYear.replaceChildren(element("option", "Todos los años"));
       examYear.firstElementChild.value = "";
-      for (let year = 2001; year <= 2027; year++) {
+      for (let year = 1994; year <= 2027; year++) {
         const option = element("option", String(year));
         option.value = String(year);
         examYear.append(option);
@@ -2449,7 +2461,7 @@
           record.appearances.map((appearance) => appearance.pdfUrl))).size;
         scope.textContent =
           `${total} ${total === 1 ? "documento recopilado" : "documentos recopilados"} · `
-          + `${exams} ${exams === 1 ? "examen" : "exámenes"} · Desde 2000-01 hasta 2026-27, ambos inclusive.`;
+          + `${exams} ${exams === 1 ? "examen" : "exámenes"} · Desde 1993-94 hasta 2026-27, ambos inclusive.`;
       }
       const requestedBlock = new URLSearchParams(location.search).get("bloque");
       if (restoredView) {

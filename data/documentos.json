@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Banco del corpus aportado y de PDF identificados: 428 apariciones documentales y 179 apariciones visuales. Los modelos de orientaciones de 2010, 2012–2016 y 2025–2027 se identifican como modelos y cuentan en las frecuencias del banco. Entre 2017 y 2024 el formato no incluía comentario de documentos. Estos recuentos no predicen futuros exámenes.",
+  "scope": "Banco del corpus aportado y de PDF identificados: 476 apariciones documentales y 203 apariciones visuales. Los modelos de orientaciones de 2010, 2012–2016 y 2025–2027 se identifican como modelos y cuentan en las frecuencias del banco. Entre 2017 y 2024 el formato no incluía comentario de documentos. Estos recuentos no predicen futuros exámenes. 1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
   "source": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit",
   "curriculum": {
     "academicYear": "2026-27",
@@ -849,7 +849,7 @@
           "sourceKey": "h.nprbq3qsjt1l:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 6",
+          "exam": "2015 Modelo 6",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.nprbq3qsjt1l",
@@ -1165,7 +1165,12 @@
             "height": 740,
             "alt": "Reproducción de la pintura de Goya de los fusilamientos del 3 de mayo.",
             "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf#page=1",
-            "examCaption": {"text": "Goya: Fusilamientos del 3 de mayo", "emphasis": ["Fusilamientos del 3 de mayo"]}
+            "examCaption": {
+              "text": "Goya: Fusilamientos del 3 de mayo",
+              "emphasis": [
+                "Fusilamientos del 3 de mayo"
+              ]
+            }
           }
         ]
       },
@@ -1201,7 +1206,7 @@
           "sourceKey": "h.lxhnexopmiob:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 4",
+          "exam": "2015 Modelo 4",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.lxhnexopmiob",
@@ -1563,7 +1568,7 @@
           "sourceKey": "h.6q2fpngk2kwy:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 3",
+          "exam": "2015 Modelo 3",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.6q2fpngk2kwy",
@@ -2071,7 +2076,7 @@
           "sourceKey": "h.b7985lx4vkkc:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 5",
+          "exam": "2015 Modelo 5",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.b7985lx4vkkc",
@@ -3440,7 +3445,7 @@
           "sourceKey": "h.b7985lx4vkkc:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 5",
+          "exam": "2015 Modelo 5",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.b7985lx4vkkc",
@@ -3840,6 +3845,32 @@
           "sourceImages": [
             128
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-1-4",
+          "sourceKey": "pdf-1994-1:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 1",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "pdfUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "sourceFile": "1994. Examen 1.pdf",
+          "officialPage": 2,
+          "sourceSha256": "f972fa0fea76f50a177a29d7da9ad76709187e4839a55a4029d8394fd55cca79",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            192
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"
+          ],
+          "matchingSourceKey": "pdf-2004-1:4"
         }
       ],
       "image": {
@@ -4749,6 +4780,32 @@
           "sourceImages": [
             134
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-4-4",
+          "sourceKey": "pdf-1994-4:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 4",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "pdfUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "sourceFile": "1994. Examen 4.pdf",
+          "officialPage": 2,
+          "sourceSha256": "9831b9ab97535a709e7ac97b115d9ef60ea8749a472adb7d78ccf66afcefee5f",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            198
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491131068/Examen-LOGSE-AND-1994-4-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-4:4"
         }
       ],
       "image": {
@@ -5832,7 +5889,7 @@
           "sourceKey": "h.lxhnexopmiob:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 4",
+          "exam": "2015 Modelo 4",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.lxhnexopmiob",
@@ -6596,8 +6653,8 @@
       ],
       "date": "1936–1939",
       "type": "imagen",
-      "sourceCaption": "2009 Examen 3, opción B, documento 2; 2014 examen sin numerar (reserva C en el corpus) y 2015 Examen 6, opción B, documento 1.",
-      "quality": "Reproducción de la recopilación; la identidad y las tres apariciones se han contrastado con los PDF oficiales de 2009, 2014 y 2015. En 2014 el archivo oficial se llama Examen.pdf: se conserva la denominación incierta «Examen ? (reserva C)» del corpus, sin certificar una numeración. No se presenta como recorte exacto del examen; conserva el encuadre del archivo aportado.",
+      "sourceCaption": "2009 Examen 3, opción B, documento 2; 2014 Reserva C y 2015 Examen 6, opción B, documento 1.",
+      "quality": "Reproducción de la recopilación; la identidad y las tres apariciones se han contrastado con los PDF oficiales de 2009, 2014 y 2015. El índice de exámenes de Academia Vélez identifica el PDF oficial de 2014 como Reserva C. No se presenta como recorte exacto del examen; conserva el encuadre del archivo aportado.",
       "commentary": [
         {
           "title": "a) Analice el hecho histórico a que hace referencia el documento elegido.",
@@ -6631,7 +6688,7 @@
           "sourceKey": "h.yjixy43rc4v8:3",
           "sourceOrdinal": 3,
           "year": 2014,
-          "exam": "2014 Examen ? (reserva C)",
+          "exam": "2014 Reserva C",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.yjixy43rc4v8",
@@ -6648,7 +6705,7 @@
           "sourceKey": "h.nprbq3qsjt1l:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 6",
+          "exam": "2015 Modelo 6",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.nprbq3qsjt1l",
@@ -7472,7 +7529,7 @@
           "sourceKey": "h.eobmc0wj67qn:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 2",
+          "exam": "2015 Modelo 2",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.eobmc0wj67qn",
@@ -7886,7 +7943,7 @@
           "sourceKey": "h.yjixy43rc4v8:1",
           "sourceOrdinal": 1,
           "year": 2014,
-          "exam": "2014 Examen ? (reserva C)",
+          "exam": "2014 Reserva C",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.yjixy43rc4v8",
@@ -9997,7 +10054,7 @@
           "sourceKey": "h.purfh0dia234:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 1",
+          "exam": "2015 Modelo 1",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.purfh0dia234",
@@ -10455,7 +10512,7 @@
           "sourceKey": "h.yjixy43rc4v8:2",
           "sourceOrdinal": 2,
           "year": 2014,
-          "exam": "2014 Examen ? (reserva C)",
+          "exam": "2014 Reserva C",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.yjixy43rc4v8",
@@ -10757,7 +10814,7 @@
           "sourceKey": "h.nprbq3qsjt1l:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 6",
+          "exam": "2015 Modelo 6",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.nprbq3qsjt1l",
@@ -11056,6 +11113,32 @@
           "sourceImages": [
             143
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-5-2",
+          "sourceKey": "pdf-1994-5:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 5",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "pdfUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "sourceFile": "1994. Examen 5.pdf",
+          "officialPage": 1,
+          "sourceSha256": "3c709da778f7139132fb573fe87b16ce70f5a6bd7a66aec9e5d515e240ec85bb",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            200
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133123/Examen-LOGSE-AND-1994-5-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-5:2"
         }
       ],
       "image": {
@@ -12139,7 +12222,7 @@
           "sourceKey": "h.yjixy43rc4v8:4",
           "sourceOrdinal": 4,
           "year": 2014,
-          "exam": "2014 Examen ? (reserva C)",
+          "exam": "2014 Reserva C",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.yjixy43rc4v8",
@@ -12150,7 +12233,7 @@
           "pdfUrl": "https://drive.google.com/file/d/1cssJQsB4RU13wfROVkj5iQm2BVDFtH-C/view"
         }
       ],
-      "sourceCaption": "Selección de 2014 Examen ? (reserva C), opción b, documento 2.",
+      "sourceCaption": "Selección de 2014 Reserva C, opción b, documento 2.",
       "quality": "Transcripción de la recopilación aportada, identificada con su PDF oficial. Se mantiene como selección independiente cuando difiere de otras transcripciones; no se combinan sus palabras."
     },
     {
@@ -12400,7 +12483,7 @@
           "sourceKey": "h.purfh0dia234:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 1",
+          "exam": "2015 Modelo 1",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.purfh0dia234",
@@ -12451,7 +12534,7 @@
           "sourceKey": "h.purfh0dia234:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 1",
+          "exam": "2015 Modelo 1",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.purfh0dia234",
@@ -12506,7 +12589,7 @@
           "sourceKey": "h.purfh0dia234:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 1",
+          "exam": "2015 Modelo 1",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.purfh0dia234",
@@ -12560,7 +12643,7 @@
           "sourceKey": "h.eobmc0wj67qn:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 2",
+          "exam": "2015 Modelo 2",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.eobmc0wj67qn",
@@ -12608,7 +12691,7 @@
           "sourceKey": "h.eobmc0wj67qn:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 2",
+          "exam": "2015 Modelo 2",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.eobmc0wj67qn",
@@ -12663,7 +12746,7 @@
           "sourceKey": "h.eobmc0wj67qn:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 2",
+          "exam": "2015 Modelo 2",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.eobmc0wj67qn",
@@ -12720,7 +12803,7 @@
           "sourceKey": "h.6q2fpngk2kwy:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 3",
+          "exam": "2015 Modelo 3",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.6q2fpngk2kwy",
@@ -12778,7 +12861,7 @@
           "sourceKey": "h.6q2fpngk2kwy:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 3",
+          "exam": "2015 Modelo 3",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.6q2fpngk2kwy",
@@ -12842,7 +12925,7 @@
           "sourceKey": "h.6q2fpngk2kwy:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 3",
+          "exam": "2015 Modelo 3",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.6q2fpngk2kwy",
@@ -12899,7 +12982,7 @@
           "sourceKey": "h.lxhnexopmiob:2",
           "sourceOrdinal": 2,
           "year": 2015,
-          "exam": "2015 Examen 4",
+          "exam": "2015 Modelo 4",
           "route": "Opción A",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.lxhnexopmiob",
@@ -12959,7 +13042,7 @@
           "sourceKey": "h.lxhnexopmiob:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 4",
+          "exam": "2015 Modelo 4",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.lxhnexopmiob",
@@ -13011,7 +13094,7 @@
           "sourceKey": "h.b7985lx4vkkc:1",
           "sourceOrdinal": 1,
           "year": 2015,
-          "exam": "2015 Examen 5",
+          "exam": "2015 Modelo 5",
           "route": "Opción A",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.b7985lx4vkkc",
@@ -13060,7 +13143,7 @@
           "sourceKey": "h.b7985lx4vkkc:3",
           "sourceOrdinal": 3,
           "year": 2015,
-          "exam": "2015 Examen 5",
+          "exam": "2015 Modelo 5",
           "route": "Opción B",
           "document": 1,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.b7985lx4vkkc",
@@ -13110,7 +13193,7 @@
           "sourceKey": "h.nprbq3qsjt1l:4",
           "sourceOrdinal": 4,
           "year": 2015,
-          "exam": "2015 Examen 6",
+          "exam": "2015 Modelo 6",
           "route": "Opción B",
           "document": 2,
           "sourceUrl": "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit#heading=h.nprbq3qsjt1l",
@@ -16382,6 +16465,32 @@
           "sourceImages": [
             155
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-3-4",
+          "sourceKey": "pdf-1994-3:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 3",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "pdfUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "sourceFile": "1994. Examen 3.pdf",
+          "officialPage": 2,
+          "sourceSha256": "951ad2058c31e72a13c628eda2481c63e267c7f82b157ef0b0e31e0ba1268f16",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            196
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133120/Examen-LOGSE-AND-1994-3-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-3:4"
         }
       ],
       "image": {
@@ -17218,6 +17327,30 @@
           "officialPage": 1,
           "sourceSha256": "08c88ec57ee9f649c6790b128a53e088afc4cbb7737f6cbcb467cbaeffdbb7da",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-1-1",
+          "sourceKey": "pdf-1994-1:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 1",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "pdfUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "sourceFile": "1994. Examen 1.pdf",
+          "officialPage": 1,
+          "sourceSha256": "f972fa0fea76f50a177a29d7da9ad76709187e4839a55a4029d8394fd55cca79",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"
+          ],
+          "matchingSourceKey": "pdf-2004-1:1"
         }
       ],
       "text": [
@@ -17269,6 +17402,32 @@
           "sourceImages": [
             127
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-1-2",
+          "sourceKey": "pdf-1994-1:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 1",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "pdfUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "sourceFile": "1994. Examen 1.pdf",
+          "officialPage": 1,
+          "sourceSha256": "f972fa0fea76f50a177a29d7da9ad76709187e4839a55a4029d8394fd55cca79",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            193
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"
+          ],
+          "matchingSourceKey": "pdf-2004-1:2"
         }
       ],
       "image": {
@@ -17369,6 +17528,30 @@
           "officialPage": 2,
           "sourceSha256": "08c88ec57ee9f649c6790b128a53e088afc4cbb7737f6cbcb467cbaeffdbb7da",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-1-3",
+          "sourceKey": "pdf-1994-1:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 1",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "pdfUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "sourceFile": "1994. Examen 1.pdf",
+          "officialPage": 2,
+          "sourceSha256": "f972fa0fea76f50a177a29d7da9ad76709187e4839a55a4029d8394fd55cca79",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"
+          ],
+          "matchingSourceKey": "pdf-2004-1:3"
         }
       ]
     },
@@ -17421,6 +17604,30 @@
           "officialPage": 1,
           "sourceSha256": "d5be1f4d6a03a3523f912ef137e8837224041664f733f3871f6582fb5f231f0a",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-2-1",
+          "sourceKey": "pdf-1994-2:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 2",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "pdfUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "sourceFile": "1994. Examen 2.pdf",
+          "officialPage": 1,
+          "sourceSha256": "4507662ba63074c1b2b2bba95ce70d2ad2126e9b3bd69c8afc7ece2a1937573a",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133118/Examen-LOGSE-AND-1994-2-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-2:1"
         }
       ],
       "text": [
@@ -17475,6 +17682,32 @@
           "sourceImages": [
             129
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-2-2",
+          "sourceKey": "pdf-1994-2:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 2",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "pdfUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "sourceFile": "1994. Examen 2.pdf",
+          "officialPage": 1,
+          "sourceSha256": "4507662ba63074c1b2b2bba95ce70d2ad2126e9b3bd69c8afc7ece2a1937573a",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            194
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133118/Examen-LOGSE-AND-1994-2-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-2:2"
         }
       ],
       "image": {
@@ -17540,6 +17773,30 @@
           "officialPage": 2,
           "sourceSha256": "d5be1f4d6a03a3523f912ef137e8837224041664f733f3871f6582fb5f231f0a",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-2-3",
+          "sourceKey": "pdf-1994-2:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 2",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "pdfUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "sourceFile": "1994. Examen 2.pdf",
+          "officialPage": 2,
+          "sourceSha256": "4507662ba63074c1b2b2bba95ce70d2ad2126e9b3bd69c8afc7ece2a1937573a",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133118/Examen-LOGSE-AND-1994-2-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-2:3"
         }
       ]
     },
@@ -17586,6 +17843,32 @@
           "sourceImages": [
             130
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-2-4",
+          "sourceKey": "pdf-1994-2:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 2",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "pdfUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "sourceFile": "1994. Examen 2.pdf",
+          "officialPage": 2,
+          "sourceSha256": "4507662ba63074c1b2b2bba95ce70d2ad2126e9b3bd69c8afc7ece2a1937573a",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            195
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133118/Examen-LOGSE-AND-1994-2-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-2:4"
         }
       ],
       "image": {
@@ -17645,6 +17928,30 @@
           "officialPage": 1,
           "sourceSha256": "a9ce5044dfa18a15c65684304cbe12b8552671fdf6603d8cf2edf3abd289dbd3",
           "printedLabel": "1. Texto:"
+        },
+        {
+          "id": "fuente-pdf-1994-3-1",
+          "sourceKey": "pdf-1994-3:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 3",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "pdfUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "sourceFile": "1994. Examen 3.pdf",
+          "officialPage": 1,
+          "sourceSha256": "951ad2058c31e72a13c628eda2481c63e267c7f82b157ef0b0e31e0ba1268f16",
+          "printedLabel": "1. Texto:",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133120/Examen-LOGSE-AND-1994-3-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-3:1"
         }
       ],
       "text": [
@@ -17702,6 +18009,32 @@
           "sourceImages": [
             131
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-3-2",
+          "sourceKey": "pdf-1994-3:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 3",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "pdfUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "sourceFile": "1994. Examen 3.pdf",
+          "officialPage": 1,
+          "sourceSha256": "951ad2058c31e72a13c628eda2481c63e267c7f82b157ef0b0e31e0ba1268f16",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            197
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133120/Examen-LOGSE-AND-1994-3-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-3:2"
         }
       ],
       "image": {
@@ -17834,6 +18167,30 @@
           "officialPage": 2,
           "sourceSha256": "a9ce5044dfa18a15c65684304cbe12b8552671fdf6603d8cf2edf3abd289dbd3",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-3-3",
+          "sourceKey": "pdf-1994-3:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 3",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "pdfUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "sourceFile": "1994. Examen 3.pdf",
+          "officialPage": 2,
+          "sourceSha256": "951ad2058c31e72a13c628eda2481c63e267c7f82b157ef0b0e31e0ba1268f16",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133120/Examen-LOGSE-AND-1994-3-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-3:3"
         }
       ],
       "readingNote": "Se conservan los versos del PDF: canción republicana a la izquierda y falangista a la derecha. Cuando no caben ambas columnas, se muestran una debajo de la otra en ese mismo orden.",
@@ -17888,6 +18245,30 @@
           "officialPage": 1,
           "sourceSha256": "56b40e804b81cc1d053f42b6d6aa59a0b2708a87fe2fc9a3e86e9b79629ecd04",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-4-1",
+          "sourceKey": "pdf-1994-4:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 4",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "pdfUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "sourceFile": "1994. Examen 4.pdf",
+          "officialPage": 1,
+          "sourceSha256": "9831b9ab97535a709e7ac97b115d9ef60ea8749a472adb7d78ccf66afcefee5f",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491131068/Examen-LOGSE-AND-1994-4-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-4:1"
         }
       ],
       "text": [
@@ -17939,6 +18320,32 @@
           "sourceImages": [
             133
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-4-2",
+          "sourceKey": "pdf-1994-4:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 4",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "pdfUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "sourceFile": "1994. Examen 4.pdf",
+          "officialPage": 1,
+          "sourceSha256": "9831b9ab97535a709e7ac97b115d9ef60ea8749a472adb7d78ccf66afcefee5f",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            199
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491131068/Examen-LOGSE-AND-1994-4-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-4:2"
         }
       ],
       "image": {
@@ -18002,6 +18409,30 @@
           "officialPage": 2,
           "sourceSha256": "56b40e804b81cc1d053f42b6d6aa59a0b2708a87fe2fc9a3e86e9b79629ecd04",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-4-3",
+          "sourceKey": "pdf-1994-4:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 4",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "pdfUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "sourceFile": "1994. Examen 4.pdf",
+          "officialPage": 2,
+          "sourceSha256": "9831b9ab97535a709e7ac97b115d9ef60ea8749a472adb7d78ccf66afcefee5f",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491131068/Examen-LOGSE-AND-1994-4-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-4:3"
         }
       ],
       "attributionParagraphs": 1
@@ -18054,6 +18485,30 @@
           "officialPage": 1,
           "sourceSha256": "31ab61de101693ec9b632579ab8bfa70bf68db4f7a23c8a4fc45d828a1e64ec9",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-5-1",
+          "sourceKey": "pdf-1994-5:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 5",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "pdfUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "sourceFile": "1994. Examen 5.pdf",
+          "officialPage": 1,
+          "sourceSha256": "3c709da778f7139132fb573fe87b16ce70f5a6bd7a66aec9e5d515e240ec85bb",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133123/Examen-LOGSE-AND-1994-5-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-5:1"
         }
       ]
     },
@@ -18104,6 +18559,30 @@
           "officialPage": 2,
           "sourceSha256": "31ab61de101693ec9b632579ab8bfa70bf68db4f7a23c8a4fc45d828a1e64ec9",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-5-3",
+          "sourceKey": "pdf-1994-5:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 5",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "pdfUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "sourceFile": "1994. Examen 5.pdf",
+          "officialPage": 2,
+          "sourceSha256": "3c709da778f7139132fb573fe87b16ce70f5a6bd7a66aec9e5d515e240ec85bb",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133123/Examen-LOGSE-AND-1994-5-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-5:3"
         }
       ],
       "attributionParagraphs": 1
@@ -18151,6 +18630,32 @@
           "sourceImages": [
             136
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-5-4",
+          "sourceKey": "pdf-1994-5:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 5",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "pdfUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "sourceFile": "1994. Examen 5.pdf",
+          "officialPage": 2,
+          "sourceSha256": "3c709da778f7139132fb573fe87b16ce70f5a6bd7a66aec9e5d515e240ec85bb",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            201
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133123/Examen-LOGSE-AND-1994-5-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-5:4"
         }
       ],
       "image": {
@@ -18213,6 +18718,30 @@
           "officialPage": 1,
           "sourceSha256": "e1de4bdc61f7b604f3d83496d1150f6ea7d2a5a0f8730e758c171118b3adfd67",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-6-1",
+          "sourceKey": "pdf-1994-6:1",
+          "sourceOrdinal": 1,
+          "year": 1994,
+          "exam": "1994 Modelo 6",
+          "route": "Opción A",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "pdfUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "sourceFile": "1994. Examen 6.pdf",
+          "officialPage": 1,
+          "sourceSha256": "1a3f822515f66c4b0bf0331d68ca6d259f56cfe3988773913b27723271ce9a09",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133138/Examen-LOGSE-AND-1994-6-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-6:1"
         }
       ],
       "attributionParagraphs": 1
@@ -18260,6 +18789,32 @@
           "sourceImages": [
             137
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-6-2",
+          "sourceKey": "pdf-1994-6:2",
+          "sourceOrdinal": 2,
+          "year": 1994,
+          "exam": "1994 Modelo 6",
+          "route": "Opción A",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "pdfUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "sourceFile": "1994. Examen 6.pdf",
+          "officialPage": 1,
+          "sourceSha256": "1a3f822515f66c4b0bf0331d68ca6d259f56cfe3988773913b27723271ce9a09",
+          "printedLabel": "2. Imagen",
+          "sourceImages": [
+            202
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133138/Examen-LOGSE-AND-1994-6-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-6:2"
         }
       ],
       "image": {
@@ -18353,6 +18908,30 @@
           "officialPage": 2,
           "sourceSha256": "e1de4bdc61f7b604f3d83496d1150f6ea7d2a5a0f8730e758c171118b3adfd67",
           "printedLabel": "1. Texto"
+        },
+        {
+          "id": "fuente-pdf-1994-6-3",
+          "sourceKey": "pdf-1994-6:3",
+          "sourceOrdinal": 3,
+          "year": 1994,
+          "exam": "1994 Modelo 6",
+          "route": "Opción B",
+          "document": 1,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "pdfUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "sourceFile": "1994. Examen 6.pdf",
+          "officialPage": 2,
+          "sourceSha256": "1a3f822515f66c4b0bf0331d68ca6d259f56cfe3988773913b27723271ce9a09",
+          "printedLabel": "1. Texto",
+          "sourceImages": [],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133138/Examen-LOGSE-AND-1994-6-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-6:3"
         }
       ],
       "attributionParagraphs": 1
@@ -18400,6 +18979,32 @@
           "sourceImages": [
             138
           ]
+        },
+        {
+          "id": "fuente-pdf-1994-6-4",
+          "sourceKey": "pdf-1994-6:4",
+          "sourceOrdinal": 4,
+          "year": 1994,
+          "exam": "1994 Modelo 6",
+          "route": "Opción B",
+          "document": 2,
+          "sourceType": "pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "pdfUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "sourceFile": "1994. Examen 6.pdf",
+          "officialPage": 2,
+          "sourceSha256": "1a3f822515f66c4b0bf0331d68ca6d259f56cfe3988773913b27723271ce9a09",
+          "printedLabel": "2. Cuadro",
+          "sourceImages": [
+            203
+          ],
+          "sourceReviewStatus": "secondary-dating",
+          "sourceReviewNote": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133138/Examen-LOGSE-AND-1994-6-pdf"
+          ],
+          "matchingSourceKey": "pdf-2004-6:4"
         }
       ],
       "image": {
@@ -21686,14 +22291,48 @@
           "note": "Identificaciones de los cuatro dirigentes del comité de huelga, sobre la reproducción de la Fundación Francisco Largo Caballero.",
           "context": "El comité de la huelga general de agosto de 1917 reunió a estos cuatro dirigentes socialistas y sindicales. Fueron encarcelados y condenados a reclusión perpetua; elegidos diputados en 1918, recibieron una amnistía ese año.",
           "sources": [
-            {"title": "Fundación Francisco Largo Caballero: la huelga de 1917", "url": "https://fflc.ugt.org/la-huelga-del-1917-la-madurez-del-movimiento-obrero"},
-            {"title": "Retrato identificado de los cuatro miembros en el penal de Cartagena", "url": "https://commons.wikimedia.org/wiki/File:Daniel_Anguiano,_Francisco_Largo_Caballero,_Juli%C3%A1n_Besteiro_y_Andr%C3%A9s_Saborit_(1917)_en_el_Penal_de_Cartagena.png"}
+            {
+              "title": "Fundación Francisco Largo Caballero: la huelga de 1917",
+              "url": "https://fflc.ugt.org/la-huelga-del-1917-la-madurez-del-movimiento-obrero"
+            },
+            {
+              "title": "Retrato identificado de los cuatro miembros en el penal de Cartagena",
+              "url": "https://commons.wikimedia.org/wiki/File:Daniel_Anguiano,_Francisco_Largo_Caballero,_Juli%C3%A1n_Besteiro_y_Andr%C3%A9s_Saborit_(1917)_en_el_Penal_de_Cartagena.png"
+            }
           ],
           "people": [
-            {"name": "Francisco Largo Caballero", "role": "Dirigente de la UGT y del PSOE; miembro del comité de huelga de 1917.", "position": "De pie, a la izquierda.", "x": 0.225, "y": 0.177, "side": "left"},
-            {"name": "Daniel Anguiano", "role": "Dirigente socialista y sindicalista ferroviario; miembro del comité de huelga.", "position": "De pie, con gafas, en el centro.", "x": 0.433, "y": 0.19, "side": "left"},
-            {"name": "Julián Besteiro", "role": "Dirigente del PSOE y de la UGT; miembro del comité de huelga.", "position": "Sentado, en primer plano.", "x": 0.646, "y": 0.459, "side": "right"},
-            {"name": "Andrés Saborit", "role": "Dirigente socialista y sindicalista; miembro del comité de huelga.", "position": "De pie, a la derecha.", "x": 0.831, "y": 0.225, "side": "right"}
+            {
+              "name": "Francisco Largo Caballero",
+              "role": "Dirigente de la UGT y del PSOE; miembro del comité de huelga de 1917.",
+              "position": "De pie, a la izquierda.",
+              "x": 0.225,
+              "y": 0.177,
+              "side": "left"
+            },
+            {
+              "name": "Daniel Anguiano",
+              "role": "Dirigente socialista y sindicalista ferroviario; miembro del comité de huelga.",
+              "position": "De pie, con gafas, en el centro.",
+              "x": 0.433,
+              "y": 0.19,
+              "side": "left"
+            },
+            {
+              "name": "Julián Besteiro",
+              "role": "Dirigente del PSOE y de la UGT; miembro del comité de huelga.",
+              "position": "Sentado, en primer plano.",
+              "x": 0.646,
+              "y": 0.459,
+              "side": "right"
+            },
+            {
+              "name": "Andrés Saborit",
+              "role": "Dirigente socialista y sindicalista; miembro del comité de huelga.",
+              "position": "De pie, a la derecha.",
+              "x": 0.831,
+              "y": 0.225,
+              "side": "right"
+            }
           ]
         }
       },
@@ -23055,8 +23694,15 @@
       "id": "godoy-napoleon-montaje-apuntes",
       "title": "Godoy y Napoleón: la crisis de 1808",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Manuel Godoy", "Napoleón", "Tratado de Fontainebleau", "Crisis de 1808"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Manuel Godoy",
+        "Napoleón",
+        "Tratado de Fontainebleau",
+        "Crisis de 1808"
+      ],
       "date": "Reinado de Carlos IV; crisis de 1808.",
       "sourceCaption": "Composición con retratos de Manuel Godoy y Napoleón incluida en los apuntes del bloque 5.",
       "quality": "La composición reúne dos retratos; no representa un encuentro histórico entre ambos.",
@@ -23076,19 +23722,33 @@
           "top": -310
         },
         "alt": "Composición con retratos de Manuel Godoy y Napoleón Bonaparte.",
-        "examCaption": {"text": "Manuel Godoy y Napoleón Bonaparte: composición de los apuntes."}
+        "examCaption": {
+          "text": "Manuel Godoy y Napoleón Bonaparte: composición de los apuntes."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica a los dos personajes y distingue los retratos de una representación de un acontecimiento concreto."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la política de Godoy y el Tratado de Fontainebleau con la entrada de tropas francesas, la crisis de 1808 y la guerra de la Independencia."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica a los dos personajes y distingue los retratos de una representación de un acontecimiento concreto."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona la política de Godoy y el Tratado de Fontainebleau con la entrada de tropas francesas, la crisis de 1808 y la guerra de la Independencia."
+        }
       ]
     },
     {
       "id": "jose-i-retrato-apuntes",
       "title": "José I Bonaparte",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["José I Bonaparte", "Estatuto de Bayona", "Guerra de la Independencia"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "José I Bonaparte",
+        "Estatuto de Bayona",
+        "Guerra de la Independencia"
+      ],
       "date": "Reinado en Nápoles: 1806–1808; reinado en España: 1808–1813.",
       "sourceCaption": "Retrato de José Bonaparte como rey de Nápoles, según la composición de Jean-Baptiste Wicar.",
       "quality": "El retrato representa a José como rey de Nápoles, antes de su reinado en España. No se ha identificado la procedencia exacta de esta reproducción.",
@@ -23100,19 +23760,34 @@
         "width": 522,
         "height": 817,
         "alt": "Retrato de José Bonaparte de uniforme, junto a un trono y con un plano en la mano.",
-        "examCaption": {"text": "José Bonaparte como rey de Nápoles, según una composición de Jean-Baptiste Wicar."}
+        "examCaption": {
+          "text": "José Bonaparte como rey de Nápoles, según una composición de Jean-Baptiste Wicar."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica al monarca, representado como rey de Nápoles, y describe los elementos de representación del poder presentes en el retrato."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Sitúa su reinado después de las abdicaciones de Bayona y relaciónalo con el Estatuto de Bayona y la guerra de la Independencia."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica al monarca, representado como rey de Nápoles, y describe los elementos de representación del poder presentes en el retrato."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Sitúa su reinado después de las abdicaciones de Bayona y relaciónalo con el Estatuto de Bayona y la guerra de la Independencia."
+        }
       ]
     },
     {
       "id": "guerra-independencia-mapa-apuntes",
       "title": "Mapa de la guerra de la Independencia en los apuntes",
       "type": "grafico",
-      "blocks": [5],
-      "tags": ["Guerra de la Independencia", "Napoleón", "Batallas", "Ocupación francesa"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Guerra de la Independencia",
+        "Napoleón",
+        "Batallas",
+        "Ocupación francesa"
+      ],
       "date": "1808–1814",
       "sourceCaption": "Mapa de campañas y batallas de la guerra de la Independencia incluido en los apuntes del bloque 5.",
       "quality": "La imagen conserva el crédito «I.C.L.» visible en el mapa; no se ha identificado una fuente editorial más precisa.",
@@ -23124,20 +23799,37 @@
         "width": 736,
         "height": 552,
         "alt": "Mapa de la península ibérica con campañas y batallas de la guerra de la Independencia.",
-        "examCaption": {"text": "La guerra de la Independencia (1808–1814)."}
+        "examCaption": {
+          "text": "La guerra de la Independencia (1808–1814)."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Lee la leyenda y localiza las principales campañas y batallas. Distingue los movimientos señalados de un control territorial permanente."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona el mapa con la invasión napoleónica, la resistencia española y la intervención británica hasta la retirada francesa."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Lee la leyenda y localiza las principales campañas y batallas. Distingue los movimientos señalados de un control territorial permanente."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona el mapa con la invasión napoleónica, la resistencia española y la intervención británica hasta la retirada francesa."
+        }
       ]
     },
     {
       "id": "manifiesto-persas-portada-apuntes",
       "title": "Portada del Manifiesto de los Persas",
-      "titleEmphasis": ["Manifiesto de los Persas"],
+      "titleEmphasis": [
+        "Manifiesto de los Persas"
+      ],
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Manifiesto de los Persas", "Fernando VII", "Absolutismo", "1814"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Manifiesto de los Persas",
+        "Fernando VII",
+        "Absolutismo",
+        "1814"
+      ],
       "date": "1814",
       "sourceCaption": "Portada de una edición del Manifiesto de los Persas incluida en los apuntes del bloque 5.",
       "quality": "Esta ficha muestra la portada; el texto del manifiesto se conserva en una ficha independiente del banco.",
@@ -23149,19 +23841,37 @@
         "width": 429,
         "height": 605,
         "alt": "Portada impresa de la representación y manifiesto presentado a Fernando VII en 1814.",
-        "examCaption": {"text": "Portada del Manifiesto de los Persas (1814).", "emphasis": ["Manifiesto de los Persas"]}
+        "examCaption": {
+          "text": "Portada del Manifiesto de los Persas (1814).",
+          "emphasis": [
+            "Manifiesto de los Persas"
+          ]
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica la portada y su destinatario. Distingue la imagen de la portada del contenido íntegro del manifiesto."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la petición de los diputados absolutistas con el regreso de Fernando VII y la restauración del absolutismo en 1814."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica la portada y su destinatario. Distingue la imagen de la portada del contenido íntegro del manifiesto."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona la petición de los diputados absolutistas con el regreso de Fernando VII y la restauración del absolutismo en 1814."
+        }
       ]
     },
     {
       "id": "independencias-americanas-mapa-apuntes",
       "title": "Mapa de las independencias americanas",
       "type": "grafico",
-      "blocks": [5],
-      "tags": ["Independencia de América", "América Latina", "Fernando VII", "Imperio español"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Independencia de América",
+        "América Latina",
+        "Fernando VII",
+        "Imperio español"
+      ],
       "date": "Procesos de independencia de los siglos XIX y XX.",
       "sourceCaption": "Mapa de independencias en América Latina incluido en los apuntes del bloque 5.",
       "quality": "El mapa lleva el crédito Latin America Hoy. Abarca territorios y fechas que no se limitan a las antiguas posesiones españolas ni al reinado de Fernando VII. Sus fechas sintetizan procesos complejos.",
@@ -23173,20 +23883,37 @@
         "width": 550,
         "height": 635,
         "alt": "Mapa de América Latina con países y fechas asociadas a sus independencias.",
-        "examCaption": {"text": "Independencias en América Latina: mapa de los apuntes."}
+        "examCaption": {
+          "text": "Independencias en América Latina: mapa de los apuntes."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Localiza los territorios y compara las fechas indicadas. Distingue las antiguas posesiones españolas de los demás territorios representados."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la crisis de la monarquía española desde 1808 con las juntas y las guerras de independencia hispanoamericanas, sin reducirlas a una sola fecha."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Localiza los territorios y compara las fechas indicadas. Distingue las antiguas posesiones españolas de los demás territorios representados."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona la crisis de la monarquía española desde 1808 con las juntas y las guerras de independencia hispanoamericanas, sin reducirlas a una sola fecha."
+        }
       ]
     },
     {
       "id": "mariana-pineda-en-capilla",
       "title": "Mariana Pineda en capilla, de Juan Antonio Vera Calvo",
-      "titleEmphasis": ["Mariana Pineda en capilla"],
+      "titleEmphasis": [
+        "Mariana Pineda en capilla"
+      ],
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Mariana Pineda", "Liberalismo", "Fernando VII", "Represión"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Mariana Pineda",
+        "Liberalismo",
+        "Fernando VII",
+        "Represión"
+      ],
       "date": "Hecho representado: 1831; pintura del siglo XIX.",
       "sourceCaption": "Mariana Pineda en capilla, de Juan Antonio Vera Calvo, incluida en los apuntes del bloque 5.",
       "quality": "La pintura es una representación posterior del acontecimiento, no una fotografía de los hechos. Reproducción de Wikimedia Commons; obra en dominio público.",
@@ -23199,7 +23926,12 @@
         "height": 1758,
         "alt": "Mariana Pineda en capilla, pintura de Juan Antonio Vera Calvo.",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariana_Pineda_en_capilla_1862_Juan_Antonio_Vera_Calvo.jpg",
-        "examCaption": {"text": "Juan Antonio Vera Calvo, Mariana Pineda en capilla.", "emphasis": ["Mariana Pineda en capilla"]},
+        "examCaption": {
+          "text": "Juan Antonio Vera Calvo, Mariana Pineda en capilla.",
+          "emphasis": [
+            "Mariana Pineda en capilla"
+          ]
+        },
         "attribution": {
           "text": "Juan Antonio Vera Calvo · Congreso de los Diputados · Wikimedia Commons",
           "url": "https://commons.wikimedia.org/wiki/File:Mariana_Pineda_en_capilla_1862_Juan_Antonio_Vera_Calvo.jpg",
@@ -23208,16 +23940,31 @@
         }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Describe la escena e identifica a Mariana Pineda. Distingue el hecho representado de la interpretación del pintor."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la ejecución de Mariana Pineda en 1831 con la oposición liberal y la represión durante el reinado de Fernando VII."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Describe la escena e identifica a Mariana Pineda. Distingue el hecho representado de la interpretación del pintor."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona la ejecución de Mariana Pineda en 1831 con la oposición liberal y la represión durante el reinado de Fernando VII."
+        }
       ]
     },
     {
       "id": "sucesion-fernando-vii-montaje-apuntes",
       "title": "La sucesión de Fernando VII: María Cristina, Isabel y Carlos",
       "type": "imagen",
-      "blocks": [5, 6],
-      "tags": ["Fernando VII", "María Cristina", "Isabel II", "Carlos María Isidro", "Primera guerra carlista"],
+      "blocks": [
+        5,
+        6
+      ],
+      "tags": [
+        "Fernando VII",
+        "María Cristina",
+        "Isabel II",
+        "Carlos María Isidro",
+        "Primera guerra carlista"
+      ],
       "date": "Crisis sucesoria de 1830–1833 y regencia de María Cristina.",
       "sourceCaption": "Composición de María Cristina, Isabel y Carlos María Isidro incluida en los apuntes del bloque 5.",
       "quality": "La composición reúne figuras de la crisis sucesoria; no representa necesariamente una escena histórica concreta.",
@@ -23229,20 +23976,38 @@
         "width": 990,
         "height": 533,
         "alt": "Composición con María Cristina, la niña Isabel y Carlos María Isidro.",
-        "examCaption": {"text": "María Cristina, Isabel y Carlos María Isidro: la crisis sucesoria."}
+        "examCaption": {
+          "text": "María Cristina, Isabel y Carlos María Isidro: la crisis sucesoria."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica a los personajes y sus vínculos familiares. Reconoce que la composición sirve para explicar el conflicto sucesorio."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona la Pragmática Sanción y la muerte de Fernando VII con la regencia de María Cristina, la sucesión de Isabel II y la primera guerra carlista."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica a los personajes y sus vínculos familiares. Reconoce que la composición sirve para explicar el conflicto sucesorio."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona la Pragmática Sanción y la muerte de Fernando VII con la regencia de María Cristina, la sucesión de Isabel II y la primera guerra carlista."
+        }
       ]
     },
     {
       "id": "misa-campana-ejercito-norte-ferrer-dalmau",
       "title": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau",
-      "titleEmphasis": ["Misa de campaña del Ejército del Norte"],
+      "titleEmphasis": [
+        "Misa de campaña del Ejército del Norte"
+      ],
       "type": "imagen",
-      "blocks": [5, 6],
-      "tags": ["Primera guerra carlista", "Carlismo", "Augusto Ferrer-Dalmau", "Isabel II"],
+      "blocks": [
+        5,
+        6
+      ],
+      "tags": [
+        "Primera guerra carlista",
+        "Carlismo",
+        "Augusto Ferrer-Dalmau",
+        "Isabel II"
+      ],
       "date": "Primera guerra carlista: 1833–1840; pintura contemporánea.",
       "sourceCaption": "Misa de campaña del Ejército del Norte, de Augusto Ferrer-Dalmau, incluida en los apuntes del bloque 5.",
       "quality": "Es una pintura contemporánea que recrea el conflicto, no una imagen realizada durante la guerra. Se incluye también en el bloque 5 por su relación con la crisis sucesoria que precedió a la guerra.",
@@ -23254,20 +24019,40 @@
         "width": 1100,
         "height": 850,
         "alt": "Misa de campaña del Ejército del Norte, pintura de Augusto Ferrer-Dalmau sobre la primera guerra carlista.",
-        "examCaption": {"text": "Augusto Ferrer-Dalmau, Misa de campaña del Ejército del Norte.", "emphasis": ["Misa de campaña del Ejército del Norte"]}
+        "examCaption": {
+          "text": "Augusto Ferrer-Dalmau, Misa de campaña del Ejército del Norte.",
+          "emphasis": [
+            "Misa de campaña del Ejército del Norte"
+          ]
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Describe la ceremonia y los personajes representados. Identifica la pintura como una recreación posterior, no como testimonio visual contemporáneo."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el origen sucesorio y político de la primera guerra carlista, sus apoyos y su relación con la construcción del Estado liberal."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Describe la ceremonia y los personajes representados. Identifica la pintura como una recreación posterior, no como testimonio visual contemporáneo."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Explica el origen sucesorio y político de la primera guerra carlista, sus apoyos y su relación con la construcción del Estado liberal."
+        }
       ]
     },
     {
       "id": "familia-carlos-iv-goya",
-      "titleEmphasis": ["La familia de Carlos IV"],
+      "titleEmphasis": [
+        "La familia de Carlos IV"
+      ],
       "title": "La familia de Carlos IV, de Goya",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Carlos IV", "Fernando VII", "Goya", "Crisis de la monarquía"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Carlos IV",
+        "Fernando VII",
+        "Goya",
+        "Crisis de la monarquía"
+      ],
       "date": "Obra: 1800–1801; contexto: reinado de Carlos IV.",
       "sourceCaption": "La familia de Carlos IV, de Goya. Los apuntes señalan la distancia entre Carlos IV y el príncipe Fernando, y el autorretrato del pintor al fondo.",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. Archivo local sin modificaciones.",
@@ -23282,7 +24067,9 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_familia_de_Carlos_IV,_por_Francisco_de_Goya.jpg",
         "examCaption": {
           "text": "Francisco de Goya, La familia de Carlos IV (1800–1801).",
-          "emphasis": ["La familia de Carlos IV"]
+          "emphasis": [
+            "La familia de Carlos IV"
+          ]
         },
         "attribution": {
           "text": "Francisco de Goya · Museo del Prado · Wikimedia Commons",
@@ -23304,11 +24091,19 @@
     },
     {
       "id": "carlos-iv-goya-rojo",
-      "titleEmphasis": ["Carlos IV de rojo"],
+      "titleEmphasis": [
+        "Carlos IV de rojo"
+      ],
       "title": "Carlos IV de rojo, de Goya",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Carlos IV", "Goya", "Monarquía borbónica"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Carlos IV",
+        "Goya",
+        "Monarquía borbónica"
+      ],
       "date": "Retrato: 1789; reinado de Carlos IV: 1788–1808.",
       "sourceCaption": "Retrato de Carlos IV, identificado en la fuente de Wikimedia Commons como Carlos IV de rojo.",
       "quality": "La fecha de reinado que figura en los apuntes («1878–1808») es una errata; se corrige a 1788–1808. Reproducción de Wikimedia Commons, obra en dominio público.",
@@ -23323,7 +24118,9 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlos_IV_de_rojo.jpg",
         "examCaption": {
           "text": "Carlos IV de rojo, de Francisco de Goya (1789).",
-          "emphasis": ["Carlos IV de rojo"]
+          "emphasis": [
+            "Carlos IV de rojo"
+          ]
         },
         "attribution": {
           "text": "Francisco de Goya · Wikimedia Commons",
@@ -23345,11 +24142,20 @@
     },
     {
       "id": "manuel-godoy-bayeu",
-      "titleEmphasis": ["Retrato de Manuel Godoy"],
+      "titleEmphasis": [
+        "Retrato de Manuel Godoy"
+      ],
       "title": "Retrato de Manuel Godoy, de Francisco Bayeu",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Manuel Godoy", "Carlos IV", "Motín de Aranjuez", "Francisco Bayeu"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Manuel Godoy",
+        "Carlos IV",
+        "Motín de Aranjuez",
+        "Francisco Bayeu"
+      ],
       "date": "Reinado de Carlos IV (1788–1808); fecha del retrato no identificada.",
       "sourceCaption": "Manuel Godoy, primer ministro de Carlos IV, cuya caída precedió al motín de Aranjuez (1808).",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. Archivo local sin modificaciones.",
@@ -23387,8 +24193,14 @@
       "id": "pepe-botella",
       "title": "Caricatura de «Pepe Botella» (José I Bonaparte)",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["José I Bonaparte", "Guerra de la Independencia", "Caricatura política"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "José I Bonaparte",
+        "Guerra de la Independencia",
+        "Caricatura política"
+      ],
       "date": "Guerra de la Independencia (1808–1814); fecha de la caricatura no identificada.",
       "sourceCaption": "Caricatura de «Pepe Botella», sobrenombre satírico aplicado a José I Bonaparte.",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. Archivo local sin modificaciones.",
@@ -23426,8 +24238,14 @@
       "id": "fernando-vii-vicente-lopez",
       "title": "Fernando VII, «el Deseado»",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Fernando VII", "Restauración absolutista", "Vicente López"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Fernando VII",
+        "Restauración absolutista",
+        "Vicente López"
+      ],
       "date": "Reinado de Fernando VII: 1814–1833; fecha del retrato no identificada.",
       "sourceCaption": "Retrato de Fernando VII, conocido como «el Deseado».",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. Archivo local sin modificaciones.",
@@ -23463,11 +24281,20 @@
     },
     {
       "id": "duelo-a-garrotazos-goya",
-      "titleEmphasis": ["Duelo a garrotazos"],
+      "titleEmphasis": [
+        "Duelo a garrotazos"
+      ],
       "title": "Duelo a garrotazos, de Goya",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Francisco de Goya", "Pinturas negras", "Fernando VII", "Liberalismo y absolutismo"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Francisco de Goya",
+        "Pinturas negras",
+        "Fernando VII",
+        "Liberalismo y absolutismo"
+      ],
       "date": "Obra: c. 1820–1823.",
       "sourceCaption": "Duelo a garrotazos, de Goya, interpretado en los apuntes como imagen de las dos Españas enfrentadas.",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. La lectura como símbolo político es interpretativa.",
@@ -23482,7 +24309,9 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duelo_a_garrotazos,_por_Goya.jpg",
         "examCaption": {
           "text": "Duelo a garrotazos, de Goya (c. 1820–1823).",
-          "emphasis": ["Duelo a garrotazos"]
+          "emphasis": [
+            "Duelo a garrotazos"
+          ]
         },
         "attribution": {
           "text": "Francisco de Goya · Museo del Prado · Wikimedia Commons",
@@ -23506,8 +24335,14 @@
       "id": "rafael-riego",
       "title": "Rafael de Riego",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Rafael de Riego", "Pronunciamiento de 1820", "Trienio Liberal"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Rafael de Riego",
+        "Pronunciamiento de 1820",
+        "Trienio Liberal"
+      ],
       "date": "Pronunciamiento: 1820; fecha y autoría del retrato no identificadas.",
       "sourceCaption": "Rafael de Riego, líder del pronunciamiento de 1820 que permitió restaurar la Constitución de 1812 durante el Trienio Liberal.",
       "quality": "Reproducción digital de Wikimedia Commons; archivo señalado como de dominio público y autoría desconocida.",
@@ -23543,11 +24378,20 @@
     },
     {
       "id": "fusilamiento-torrijos-gisbert",
-      "titleEmphasis": ["Fusilamiento de Torrijos y sus compañeros en las playas de Málaga"],
+      "titleEmphasis": [
+        "Fusilamiento de Torrijos y sus compañeros en las playas de Málaga"
+      ],
       "title": "Fusilamiento de Torrijos y sus compañeros en las playas de Málaga",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Torrijos", "Década Ominosa", "Liberalismo", "Antonio Gisbert"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Torrijos",
+        "Década Ominosa",
+        "Liberalismo",
+        "Antonio Gisbert"
+      ],
       "date": "Hecho representado: 1831; pintura: 1888.",
       "sourceCaption": "Fusilamiento de Torrijos y sus compañeros en las playas de Málaga, tras el pronunciamiento fallido de 1831 contra el absolutismo.",
       "quality": "Reproducción digital de Wikimedia Commons; obra en dominio público. Se distingue la fecha del hecho de la realización del cuadro.",
@@ -23562,7 +24406,9 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fusilamiento_de_Torrijos_(Gisbert).jpg",
         "examCaption": {
           "text": "Fusilamiento de Torrijos y sus compañeros en las playas de Málaga (1888).",
-          "emphasis": ["Fusilamiento de Torrijos y sus compañeros en las playas de Málaga"]
+          "emphasis": [
+            "Fusilamiento de Torrijos y sus compañeros en las playas de Málaga"
+          ]
         },
         "attribution": {
           "text": "Antonio Gisbert · Museo del Prado · Wikimedia Commons",
@@ -23585,10 +24431,21 @@
     {
       "id": "muerte-miliciano-capa-1936",
       "title": "Muerte de un miliciano, de Robert Capa",
-      "titleEmphasis": ["Muerte de un miliciano"],
+      "titleEmphasis": [
+        "Muerte de un miliciano"
+      ],
       "type": "imagen",
-      "blocks": [10],
-      "tags": ["Guerra Civil", "Robert Capa", "Fotoperiodismo", "Milicianos", "CNT-FAI", "Antibelicismo"],
+      "blocks": [
+        10
+      ],
+      "tags": [
+        "Guerra Civil",
+        "Robert Capa",
+        "Fotoperiodismo",
+        "Milicianos",
+        "CNT-FAI",
+        "Antibelicismo"
+      ],
       "date": "1936",
       "sourceCaption": "Muerte de un miliciano, del fotógrafo Robert Capa, 1936.",
       "dataSourceUrl": "https://historia-arte.com/obras/muerte-de-un-miliciano",
@@ -23602,14 +24459,22 @@
         "sourceUrl": "https://historia-arte.com/obras/muerte-de-un-miliciano",
         "examCaption": {
           "text": "Muerte de un miliciano, del fotógrafo Robert Capa, 1936.",
-          "emphasis": ["Muerte de un miliciano"]
+          "emphasis": [
+            "Muerte de un miliciano"
+          ]
         },
         "annotations": {
           "layout": "margins",
           "note": "La marca señala al miliciano sin atribuirle una identidad confirmada.",
           "sources": [
-            {"title": "Historia/Arte: Muerte de un miliciano", "url": "https://historia-arte.com/obras/muerte-de-un-miliciano"},
-            {"title": "PBS: la hipótesis de identificación de Richard Whelan", "url": "https://www.pbs.org/wnet/americanmasters/robert-capa-in-love-and-war/47/"}
+            {
+              "title": "Historia/Arte: Muerte de un miliciano",
+              "url": "https://historia-arte.com/obras/muerte-de-un-miliciano"
+            },
+            {
+              "title": "PBS: la hipótesis de identificación de Richard Whelan",
+              "url": "https://www.pbs.org/wnet/americanmasters/robert-capa-in-love-and-war/47/"
+            }
           ],
           "people": [
             {
@@ -23638,8 +24503,15 @@
       "id": "fernando-vii-isabel-ii-montaje",
       "title": "Fernando VII y la infanta Isabel: montaje sobre la sucesión",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Fernando VII", "Isabel II", "Pragmática Sanción", "Sucesión dinástica"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Fernando VII",
+        "Isabel II",
+        "Pragmática Sanción",
+        "Sucesión dinástica"
+      ],
       "date": "Contexto: Pragmática Sanción de 1830; fecha del montaje no identificada.",
       "sourceCaption": "Fotomontaje entre Fernando VII y la infanta Isabel, en el contexto de la Pragmática Sanción de 1830.",
       "quality": "Reproducción local del montaje enlazado desde los apuntes; licencia de reutilización confirmada por el usuario.",
@@ -23671,8 +24543,16 @@
       "id": "canovas-sagasta-afectisimo",
       "title": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio»",
       "type": "imagen",
-      "blocks": [7],
-      "tags": ["Cánovas del Castillo", "Práxedes Mateo Sagasta", "Turnismo", "Pacto de El Pardo", "Fraude electoral"],
+      "blocks": [
+        7
+      ],
+      "tags": [
+        "Cánovas del Castillo",
+        "Práxedes Mateo Sagasta",
+        "Turnismo",
+        "Pacto de El Pardo",
+        "Fraude electoral"
+      ],
       "date": "1882",
       "sourceCaption": "Caricatura de Cánovas y Sagasta publicada en la revista satírica El Loro (1882), de autor desconocido. Línea central eliminada y palabra del pie reconstruida digitalmente.",
       "dataSourceUrl": "https://www.congreso.es/cem/restauracion",
@@ -23685,29 +24565,67 @@
         "width": 1089,
         "height": 613,
         "alt": "Cánovas, a la izquierda, y Sagasta, a la derecha, se estrechan la mano e inclinan la cabeza. El pie dice «Soy de V. afectísimo, D. Antonio».",
-        "examCaption": {"text": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio». Caricatura de la revista satírica El Loro (1882).", "emphasis": ["El Loro"]},
+        "examCaption": {
+          "text": "Cánovas y Sagasta: «Soy de V. afectísimo, D. Antonio». Caricatura de la revista satírica El Loro (1882).",
+          "emphasis": [
+            "El Loro"
+          ]
+        },
         "annotations": {
           "layout": "margins",
           "note": "La frase se lee en el pie de la caricatura de 1882. Es anterior al Pacto de El Pardo de 1885 y no lo documenta.",
           "context": "«Soy de V. [usted] afectísimo, D. Antonio». La fórmula combina respeto formal con una expresión de afecto. En la viñeta, Sagasta se dirige a Cánovas: la cortesía satiriza el entendimiento entre adversarios dinásticos. Permite explicar la continuidad del turnismo durante la regencia y el llamado Pacto de El Pardo (1885), vinculado a la estabilidad de la monarquía y la Constitución de 1876. La alternancia se sostuvo mediante el encasillado, el caciquismo y el fraude electoral. No es una carta auténtica ni una prueba de amistad personal, sino conveniencia y maquiavelismo político.",
-          "sources": [{"title": "Congreso de los Diputados: la Restauración", "url": "https://www.congreso.es/cem/restauracion"}],
+          "sources": [
+            {
+              "title": "Congreso de los Diputados: la Restauración",
+              "url": "https://www.congreso.es/cem/restauracion"
+            }
+          ],
           "people": [
-            {"name": "Antonio Cánovas del Castillo", "role": "Líder del Partido Conservador y principal artífice del sistema de la Restauración.", "position": "A la izquierda, inclinado para saludar.", "x": 0.39, "y": 0.225, "side": "left"},
-            {"name": "Práxedes Mateo Sagasta", "role": "Líder del Partido Liberal. La fórmula «Soy de V. afectísimo, D. Antonio» expresa, en la sátira, su cortesía hacia Cánovas y el entendimiento entre los partidos dinásticos.", "position": "A la derecha, estrechando la mano de Cánovas.", "x": 0.577, "y": 0.155, "side": "right"}
+            {
+              "name": "Antonio Cánovas del Castillo",
+              "role": "Líder del Partido Conservador y principal artífice del sistema de la Restauración.",
+              "position": "A la izquierda, inclinado para saludar.",
+              "x": 0.39,
+              "y": 0.225,
+              "side": "left"
+            },
+            {
+              "name": "Práxedes Mateo Sagasta",
+              "role": "Líder del Partido Liberal. La fórmula «Soy de V. afectísimo, D. Antonio» expresa, en la sátira, su cortesía hacia Cánovas y el entendimiento entre los partidos dinásticos.",
+              "position": "A la derecha, estrechando la mano de Cánovas.",
+              "x": 0.577,
+              "y": 0.155,
+              "side": "right"
+            }
           ]
         }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica la caricatura y los dos dirigentes. Describe el saludo y explica la ironía de la fórmula de cortesía sin confundir la escena satírica con una fotografía o una carta."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el sistema canovista, la Constitución de 1876, la alternancia de conservadores y liberales y su continuidad durante la regencia. Relaciónalos con El Pardo (1885), el caciquismo y las limitaciones de la representación política."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica la caricatura y los dos dirigentes. Describe el saludo y explica la ironía de la fórmula de cortesía sin confundir la escena satírica con una fotografía o una carta."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Explica el sistema canovista, la Constitución de 1876, la alternancia de conservadores y liberales y su continuidad durante la regencia. Relaciónalos con El Pardo (1885), el caciquismo y las limitaciones de la representación política."
+        }
       ]
     },
     {
       "id": "pronunciamiento-riego-1820",
       "title": "Pronunciamiento de Riego (1820)",
       "type": "imagen",
-      "blocks": [5],
-      "tags": ["Rafael de Riego", "Trienio Liberal", "Constitución de 1812", "Fernando VII", "Pronunciamientos"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Rafael de Riego",
+        "Trienio Liberal",
+        "Constitución de 1812",
+        "Fernando VII",
+        "Pronunciamientos"
+      ],
       "date": "Hecho representado: 1820; representación posterior.",
       "sourceCaption": "Representación del pronunciamiento de Riego (1820). Dibujo de Bielsa y grabado de J. Alaminos.",
       "dataSourceUrl": "https://dbe.rah.es/biografias/4336/rafael-del-riego-y-nunez",
@@ -23718,21 +24636,40 @@
         "width": 1304,
         "height": 945,
         "alt": "Escena de soldados, oficiales a caballo y civiles ante edificios, en una representación posterior del pronunciamiento de Riego.",
-        "examCaption": {"text": "Pronunciamiento de Riego (1820). Representación posterior: dibujo de Bielsa (firma a la izquierda) y grabado de J. Alaminos (firma a la derecha)."}
+        "examCaption": {
+          "text": "Pronunciamiento de Riego (1820). Representación posterior: dibujo de Bielsa (firma a la izquierda) y grabado de J. Alaminos (firma a la derecha)."
+        }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Describe los militares, los civiles y la escena pública. Distingue la fecha del pronunciamiento de la de esta representación posterior; no es una fotografía de 1820."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el pronunciamiento de Riego en Las Cabezas de San Juan el 1 de enero de 1820, la extensión de la insurrección y la aceptación de la Constitución de 1812 por Fernando VII. Relaciónalo con el Trienio Liberal (1820–1823) y su final tras la intervención francesa."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Describe los militares, los civiles y la escena pública. Distingue la fecha del pronunciamiento de la de esta representación posterior; no es una fotografía de 1820."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Explica el pronunciamiento de Riego en Las Cabezas de San Juan el 1 de enero de 1820, la extensión de la insurrección y la aceptación de la Constitución de 1812 por Fernando VII. Relaciónalo con el Trienio Liberal (1820–1823) y su final tras la intervención francesa."
+        }
       ]
     },
     {
       "id": "soldadito-espanol-1927",
       "title": "Soldadito español",
-      "titleEmphasis": ["Soldadito español"],
+      "titleEmphasis": [
+        "Soldadito español"
+      ],
       "type": "texto",
       "textLayout": "verse",
-      "blocks": [9],
-      "tags": ["Jacinto Guerrero", "Primo de Rivera", "Guerra de Marruecos", "Militarismo", "Canciones", "La bola negra"],
+      "blocks": [
+        9
+      ],
+      "tags": [
+        "Jacinto Guerrero",
+        "Primo de Rivera",
+        "Guerra de Marruecos",
+        "Militarismo",
+        "Canciones",
+        "La bola negra"
+      ],
       "date": "1927; versión cinematográfica: 2026.",
       "sourceCaption": "Fragmento de Soldadito español, con música de Jacinto Guerrero (1927). Versionado en la película La bola negra (2026).",
       "dataSourceUrl": "https://bibliotecavirtualmadrid.comunidad.madrid/bvmadrid_publicacion/es/consulta/registro.do?id=493742",
@@ -23744,18 +24681,36 @@
         "Soldadito español. Música de Jacinto Guerrero (1927). Versionado en la película La bola negra (2026)."
       ],
       "attributionParagraphs": 1,
-      "attributionEmphasis": ["Soldadito español", "La bola negra"],
+      "attributionEmphasis": [
+        "Soldadito español",
+        "La bola negra"
+      ],
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica la canción como fuente cultural y describe la voz de la novia, el orgullo militar, la victoria y la referencia religiosa. Distingue la letra de 1927 de su reinterpretación cinematográfica en 2026."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Relaciona el pasodoble con la cultura patriótica y militar del final de la guerra de Marruecos y de la dictadura de Primo de Rivera. Explica cómo una reinterpretación posterior puede cambiar su tono y significado; no la trates como una canción originada durante el franquismo."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica la canción como fuente cultural y describe la voz de la novia, el orgullo militar, la victoria y la referencia religiosa. Distingue la letra de 1927 de su reinterpretación cinematográfica en 2026."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Relaciona el pasodoble con la cultura patriótica y militar del final de la guerra de Marruecos y de la dictadura de Primo de Rivera. Explica cómo una reinterpretación posterior puede cambiar su tono y significado; no la trates como una canción originada durante el franquismo."
+        }
       ]
     },
     {
       "id": "proyecto-reparto-portugal-1807",
       "title": "Proyecto de reparto de Portugal: Tratado de Fontainebleau (1807)",
       "type": "grafico",
-      "blocks": [5],
-      "tags": ["Tratado de Fontainebleau", "Portugal", "Napoleón", "Manuel Godoy", "Carlos IV", "Lusitania Septentrional"],
+      "blocks": [
+        5
+      ],
+      "tags": [
+        "Tratado de Fontainebleau",
+        "Portugal",
+        "Napoleón",
+        "Manuel Godoy",
+        "Carlos IV",
+        "Lusitania Septentrional"
+      ],
       "date": "27 de octubre de 1807",
       "sourceCaption": "Proyecto de partición de Portugal según el Tratado de Fontainebleau. Mapa vectorial de Furfur (2021), con colores adaptados.",
       "dataSourceUrl": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
@@ -23768,7 +24723,9 @@
         "selectable": true,
         "openVector": true,
         "alt": "Tres zonas proyectadas: Lusitania Septentrional en Entre Duero y Miño; las provincias centrales, reservadas hasta la paz; y el Principado de los Algarves, con Alentejo y Algarve, para Godoy.",
-        "examCaption": {"text": "Proyecto de partición de Portugal acordado en Fontainebleau (1807); no llegó a constituirse en los tres Estados previstos."},
+        "examCaption": {
+          "text": "Proyecto de partición de Portugal acordado en Fontainebleau (1807); no llegó a constituirse en los tres Estados previstos."
+        },
         "attribution": {
           "text": "Furfur · Wikimedia Commons · original vectorial en español (2021), con colores adaptados",
           "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Fontainebleau_1807_es.svg",
@@ -23777,18 +24734,25 @@
         }
       },
       "commentary": [
-        {"title": "a) Análisis del documento", "text": "Identifica un mapa de un proyecto, no de fronteras efectivamente establecidas. El reino de Lusitania Septentrional (Entre Duero y Miño, con Oporto) se destinaba al rey de Etruria, Carlos Luis de Parma. El Principado de los Algarves (Alentejo y Algarve) se reservaba a Manuel Godoy. Beira, Trás-os-Montes y Estremadura quedaban en depósito hasta la paz; no se decretaba aquí su anexión definitiva a Francia ni se fija en esta ficha un porcentaje territorial no documentado."},
-        {"title": "b) Contexto histórico y consecuencias", "text": "Explica el bloqueo continental, la alianza luso-británica y el paso de tropas francesas por España. Portugal sí fue invadido en 1807, pero el reparto no se consolidó. Relaciónalo con la crisis de Carlos IV y Godoy, el motín de Aranjuez (marzo de 1808) y el inicio de la guerra de la Independencia en mayo de 1808, prolongada hasta 1814."}
+        {
+          "title": "a) Análisis del documento",
+          "text": "Identifica un mapa de un proyecto, no de fronteras efectivamente establecidas. El reino de Lusitania Septentrional (Entre Duero y Miño, con Oporto) se destinaba al rey de Etruria, Carlos Luis de Parma. El Principado de los Algarves (Alentejo y Algarve) se reservaba a Manuel Godoy. Beira, Trás-os-Montes y Estremadura quedaban en depósito hasta la paz; no se decretaba aquí su anexión definitiva a Francia ni se fija en esta ficha un porcentaje territorial no documentado."
+        },
+        {
+          "title": "b) Contexto histórico y consecuencias",
+          "text": "Explica el bloqueo continental, la alianza luso-británica y el paso de tropas francesas por España. Portugal sí fue invadido en 1807, pero el reparto no se consolidó. Relaciónalo con la crisis de Carlos IV y Godoy, el motín de Aranjuez (marzo de 1808) y el inicio de la guerra de la Independencia en mayo de 1808, prolongada hasta 1814."
+        }
       ]
     }
   ],
   "coverage": {
     "sourceSha256": "40abdd0f45253c3fd364bad6d351c02c3271c0bfaf6c1e1102d6b0c4f6abe300",
-    "supplementNote": "La huella sourceSha256 corresponde a la importación base. Se añaden puntualmente Esquilache (2013 Reserva B extraordinaria, reproducción de Commons aportada por el usuario), el abrazo de Vergara (2014 Reserva B, imagen extraída del PDF oficial) y dos apariciones de «¡No pasarán!» (2014, examen sin numerar identificado como reserva C en el corpus, y 2015 Examen 6, cotejadas con sus PDF oficiales). El resto de la ampliación del corpus 2008–2026 aún no está íntegramente importado. textGroups agrupa selecciones afines en la vista sin eliminar sus registros ni sus apariciones; paragraphStarts recompone renglones sin cambiar las palabras. Ampliación revisada de 2013–2016: se completan los seis exámenes de 2013, los cinco PDF de examen disponibles de 2014, los seis de 2015 y los cinco PDF disponibles de 2016. Las apariciones nuevas enlazan a su encabezado del corpus y conservan el archivo, PDF y página oficiales. En 2025 se distinguen Suplente 1 A, 1 B, 2 A y 2 B sin duplicar sus documentos. Se han abierto también los PDF de la carpeta aportada: los de 2013–2016 y 2025 son idénticos a los de los ZIP oficiales, incluidos sus criterios; la carpeta de 2026 contiene cuatro exámenes. Se incorporan los cuatro documentos de cada Modelo orientaciones PAU de 2025, 2026 y 2027, con sus PDF de Drive y sus itinerarios. Sus doce apariciones y seis imágenes cuentan en las frecuencias igual que las de titulares, reservas y suplentes. El modelo etiquetado como 2025 sigue el año de la carpeta y del encabezado aportados; su PDF conserva un pie que dice 2023-24. Se incorporan 144 materiales de 36 PDF individuales de 2002–2007, incluidos los 24 materiales de los seis PDF reconstruidos de 2006. Estas copias no originales siguen pendientes de cotejo: las dos imágenes del examen 5 proceden del banco y su toma original es desconocida. Las tablas de Cortes de Cádiz y divisas se agrupan con las fichas existentes por coincidir sus cifras. La compilación de 2005 no se duplica. sourceHeadingCount sigue refiriéndose exclusivamente a los encabezados de Google Docs.  Se incorporan los seis exámenes escaneados de 2000–01: 24 materiales con sus reconstrucciones y fuentes, incluidas las variantes de textos e imágenes. Las cifras de las tablas se conservan como aparecen en el escaneo.",
-    "sourceDocumentOccurrences": 452,
-    "sourceImageOccurrences": 191,
+    "supplementNote": "La huella sourceSha256 corresponde a la importación base. Se añaden puntualmente Esquilache (2013 Reserva B extraordinaria, reproducción de Commons aportada por el usuario), el abrazo de Vergara (2014 Reserva B, imagen extraída del PDF oficial) y dos apariciones de «¡No pasarán!» (2014 Reserva C y 2015 Modelo 6, cotejadas con sus PDF oficiales). El resto de la ampliación del corpus 2008–2026 aún no está íntegramente importado. textGroups agrupa selecciones afines en la vista sin eliminar sus registros ni sus apariciones; paragraphStarts recompone renglones sin cambiar las palabras. Ampliación revisada de 2013–2016: se completan los seis exámenes de 2013, los cinco PDF de examen disponibles de 2014, los seis de 2015 y los cinco PDF disponibles de 2016. Las apariciones nuevas enlazan a su encabezado del corpus y conservan el archivo, PDF y página oficiales. En 2025 se distinguen Suplente 1 A, 1 B, 2 A y 2 B sin duplicar sus documentos. Se han abierto también los PDF de la carpeta aportada: los de 2013–2016 y 2025 son idénticos a los de los ZIP oficiales, incluidos sus criterios; la carpeta de 2026 contiene cuatro exámenes. Se incorporan los cuatro documentos de cada Modelo orientaciones PAU de 2025, 2026 y 2027, con sus PDF de Drive y sus itinerarios. Sus doce apariciones y seis imágenes cuentan en las frecuencias igual que las de titulares, reservas y suplentes. El modelo etiquetado como 2025 sigue el año de la carpeta y del encabezado aportados; su PDF conserva un pie que dice 2023-24. Se incorporan 144 materiales de 36 PDF individuales de 2002–2007, incluidos los 24 materiales de los seis PDF reconstruidos de 2006. Estas copias no originales siguen pendientes de cotejo: las dos imágenes del examen 5 proceden del banco y su toma original es desconocida. Las tablas de Cortes de Cádiz y divisas se agrupan con las fichas existentes por coincidir sus cifras. La compilación de 2005 no se duplica. sourceHeadingCount sigue refiriéndose exclusivamente a los encabezados de Google Docs.  Se incorporan los seis exámenes escaneados de 2000–01: 24 materiales con sus reconstrucciones y fuentes, incluidas las variantes de textos e imágenes. Las cifras de las tablas se conservan como aparecen en el escaneo. 1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+    "sourceDocumentOccurrences": 476,
+    "sourceImageOccurrences": 203,
     "sourceHeadingCount": 101,
     "sourceYearsWithDocumentComment": [
+      1994,
       2001,
       2002,
       2003,
@@ -28006,6 +28970,246 @@
         "images": [
           191
         ]
+      },
+      {
+        "key": "pdf-1994-1:4",
+        "sourceId": "pdf-1994-1",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "primo-rivera-visita-tropas-marruecos",
+        "images": [
+          192
+        ]
+      },
+      {
+        "key": "pdf-1994-1:1",
+        "sourceId": "pdf-1994-1",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "manifiesto-persas-1814",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-1:2",
+        "sourceId": "pdf-1994-1",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "fernando-vii-jura-1820",
+        "images": [
+          193
+        ]
+      },
+      {
+        "key": "pdf-1994-1:3",
+        "sourceId": "pdf-1994-1",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "manifiesto-de-primo-de-rivera-pdf-2004-1-3",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-2:1",
+        "sourceId": "pdf-1994-2",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "blanco-white-1808",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-2:2",
+        "sourceId": "pdf-1994-2",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "goya-carga-mamelucos",
+        "images": [
+          194
+        ]
+      },
+      {
+        "key": "pdf-1994-2:3",
+        "sourceId": "pdf-1994-2",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "junta-democratica-1974-pdf-2004-2-3",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-2:4",
+        "sourceId": "pdf-1994-2",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "asamblea-estudiantes-barcelona-1966",
+        "images": [
+          195
+        ]
+      },
+      {
+        "key": "pdf-1994-3:4",
+        "sourceId": "pdf-1994-3",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "mapa-espana-julio-1936",
+        "images": [
+          196
+        ]
+      },
+      {
+        "key": "pdf-1994-3:1",
+        "sourceId": "pdf-1994-3",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "constitucion-1869",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-3:2",
+        "sourceId": "pdf-1994-3",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "primer-gobierno-republica-1873",
+        "images": [
+          197
+        ]
+      },
+      {
+        "key": "pdf-1994-3:3",
+        "sourceId": "pdf-1994-3",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "canciones-guerra-civil",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-4:4",
+        "sourceId": "pdf-1994-4",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "cartel-falange",
+        "images": [
+          198
+        ]
+      },
+      {
+        "key": "pdf-1994-4:1",
+        "sourceId": "pdf-1994-4",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "clarin-regenta-turno",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-4:2",
+        "sourceId": "pdf-1994-4",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "sagasta-embudo-electoral",
+        "images": [
+          199
+        ]
+      },
+      {
+        "key": "pdf-1994-4:3",
+        "sourceId": "pdf-1994-4",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "la-jefatura-del-estado-en-la-ley-organica-de-1967-pdf-2004-4-3",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-5:2",
+        "sourceId": "pdf-1994-5",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "mural-constitucion-1812-cadiz",
+        "images": [
+          200
+        ]
+      },
+      {
+        "key": "pdf-1994-5:1",
+        "sourceId": "pdf-1994-5",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "constitucion-1812-articulos-2008-pdf-2004-5-1",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-5:3",
+        "sourceId": "pdf-1994-5",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "azana-espana-ha-dejado-de-ser-catolica-1931-pdf-2004-5-3",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-5:4",
+        "sourceId": "pdf-1994-5",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "alegoria-republica-1931",
+        "images": [
+          201
+        ]
+      },
+      {
+        "key": "pdf-1994-6:1",
+        "sourceId": "pdf-1994-6",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "federacion-trabajadores-1883-pdf-2004-6-1",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-6:2",
+        "sourceId": "pdf-1994-6",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "pablo-iglesias-primero-mayo",
+        "images": [
+          202
+        ]
+      },
+      {
+        "key": "pdf-1994-6:3",
+        "sourceId": "pdf-1994-6",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 1,
+        "assignedTo": "constitucion-1978-articulos-suplente-a-pdf-2004-6-3",
+        "images": []
+      },
+      {
+        "key": "pdf-1994-6:4",
+        "sourceId": "pdf-1994-6",
+        "sourceType": "pdf",
+        "year": 1994,
+        "document": 2,
+        "assignedTo": "elecciones-1977-votos-escanos",
+        "images": [
+          203
+        ]
       }
     ],
     "officialExamAvailability": [
@@ -28389,6 +29593,103 @@
           "pdfUrl": "https://drive.google.com/file/d/1Nnxs_yMLVsWny7tFAIt1dd5LzxBdzymk/view"
         }
       ]
+    },
+    "secondaryExamAvailability": [
+      {
+        "year": 1994,
+        "exams": 6,
+        "sourceUrl": "https://academiavelez.xyz/select_historia.php",
+        "note": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco."
+      }
+    ],
+    "secondaryPdfImport": {
+      "year": 1994,
+      "exams": 6,
+      "documents": 24,
+      "images": 12,
+      "sourceReviewStatus": "secondary-dating",
+      "note": "1994 es la fecha atribuida por Academia Vélez y Scribd; queda pendiente de cotejo con una convocatoria oficial. Los materiales coinciden con los seis exámenes registrados como 2004. Se incluyen 24 apariciones atribuidas a 1994 en las frecuencias del banco.",
+      "sourceFolder": "https://drive.google.com/drive/folders/1HZ6azkh5mESSvA2KPgn8ONtjcfMg_EQ6",
+      "files": [
+        {
+          "file": "1994-examen-1.pdf",
+          "sourceFile": "1994. Examen 1.pdf",
+          "sha256": "f972fa0fea76f50a177a29d7da9ad76709187e4839a55a4029d8394fd55cca79",
+          "pdfUrl": "https://drive.google.com/file/d/1am-IgxsYaOtLHQgcmA56ft_5kqbTDPe3/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod1_1994.pdf",
+          "indexedSha256": "7de86debeab3121c5803efe85bdb72abb9746dc8277d9b61b01d6bf28e6d1ada",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133117/Examen-LOGSE-AND-1994-1"
+          ]
+        },
+        {
+          "file": "1994-examen-2.pdf",
+          "sourceFile": "1994. Examen 2.pdf",
+          "sha256": "4507662ba63074c1b2b2bba95ce70d2ad2126e9b3bd69c8afc7ece2a1937573a",
+          "pdfUrl": "https://drive.google.com/file/d/18hWYcbBGlUWiZpDdpvYfmIk-QbJXegMm/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod2_1994.pdf",
+          "indexedSha256": "056b655ff74948716f8e04cc29ea9a5f97b243f2edd0383d90d4a27adbff5a76",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133118/Examen-LOGSE-AND-1994-2-pdf"
+          ]
+        },
+        {
+          "file": "1994-examen-3.pdf",
+          "sourceFile": "1994. Examen 3.pdf",
+          "sha256": "951ad2058c31e72a13c628eda2481c63e267c7f82b157ef0b0e31e0ba1268f16",
+          "pdfUrl": "https://drive.google.com/file/d/1p0eo1b_grC56rHbsmCjWFrBIjsbo33xp/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod3_1994.pdf",
+          "indexedSha256": "22b94f0cc1fe12cdaf37b5ded51c1d7098ed81abe263c53a2ab423e2dca68a78",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133120/Examen-LOGSE-AND-1994-3-pdf"
+          ]
+        },
+        {
+          "file": "1994-examen-4.pdf",
+          "sourceFile": "1994. Examen 4.pdf",
+          "sha256": "9831b9ab97535a709e7ac97b115d9ef60ea8749a472adb7d78ccf66afcefee5f",
+          "pdfUrl": "https://drive.google.com/file/d/1dsrGE5ZNhdpqDFg4947hQw35kJ8QuMbE/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod4_1994.pdf",
+          "indexedSha256": "04d03018ba49662e84536315cb6f3bfc5a7cececc61ed136bfdaa28a88b4b29c",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491131068/Examen-LOGSE-AND-1994-4-pdf"
+          ]
+        },
+        {
+          "file": "1994-examen-5.pdf",
+          "sourceFile": "1994. Examen 5.pdf",
+          "sha256": "3c709da778f7139132fb573fe87b16ce70f5a6bd7a66aec9e5d515e240ec85bb",
+          "pdfUrl": "https://drive.google.com/file/d/18NjG30m833a7H8OdhP2zL1_UVJv4pd64/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod5_1994.pdf",
+          "indexedSha256": "796fd4a0cc74df96322a1fb20dac0c5744ff8680b6305b6e033267029c3539aa",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133123/Examen-LOGSE-AND-1994-5-pdf"
+          ]
+        },
+        {
+          "file": "1994-examen-6.pdf",
+          "sourceFile": "1994. Examen 6.pdf",
+          "sha256": "1a3f822515f66c4b0bf0331d68ca6d259f56cfe3988773913b27723271ce9a09",
+          "pdfUrl": "https://drive.google.com/file/d/1zh_zpfIeEfnCwgxoSD3UVnOc5n9vpDRS/view",
+          "indexedPdfUrl": "https://academiavelez.xyz/historia/Historia_mod6_1994.pdf",
+          "indexedSha256": "5526cc11676e6d439932f541fa9e3bbca9019d5b542163fa927a22439037ba7c",
+          "datingSources": [
+            "https://academiavelez.xyz/select_historia.php",
+            "https://es.scribd.com/document/491133138/Examen-LOGSE-AND-1994-6-pdf"
+          ]
+        }
+      ],
+      "criteriaSourceUrl": "https://es.scribd.com/document/491133178/Criterios-1994-1",
+      "comparison2004": {
+        "sourceUrl": "https://academiavelez.xyz/historia/Historia_2004.pdf",
+        "sha256": "6f1e6d6aebd84f5a36dc05a16eb98fe2a8b17698d4aa058216619366fdfa8ec2",
+        "note": "La colección de 2004 contiene los mismos doce textos y materiales visuales, con cabeceras Plan de 2002 y enunciados de tema diferentes. Se conservan las apariciones de ambas colecciones sin duplicar fichas."
+      }
     }
   }
 }

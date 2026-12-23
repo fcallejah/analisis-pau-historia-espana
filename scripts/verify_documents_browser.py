@@ -408,8 +408,8 @@ def check_grouped_texts_and_exam_filters(browser):
         return " ".join(normalize(re.sub(r"\s*\([^)]*\)\s*$", "", label)).split())
 
     years = page.locator("#document-year option").evaluate_all("(options)=>options.map(option=>option.value)")
-    assert years == [""] + [str(year) for year in range(2001, 2028)]
-    for year in range(2001, 2028):
+    assert years == [""] + [str(year) for year in range(1994, 2028)]
+    for year in range(1994, 2028):
         page.select_option("#document-year", str(year))
         options = page.locator("#document-exam option:not(:disabled)").evaluate_all("(options)=>options.map(option=>option.value)")
         expected_exams = {exam_key(appearance) for record in DATA["documents"] for appearance in record["appearances"]
@@ -774,7 +774,7 @@ def check_badges_without_repeated_exam_fields(browser):
         assert pill.get_attribute("title") == expected, (exam, route)
         card.locator(".document-open").click()
         assert page.locator("#document-dialog .exam-pill").inner_text() == expected
-        assert page.locator('script[src="documentos.js?v=118"]').count() == 1
+        assert page.locator('script[src="documentos.js?v=119"]').count() == 1
         assert page.locator('link[href="documentos.css?v=87"]').count() == 1
         context.close()
 
@@ -819,7 +819,7 @@ def check_image_credits(browser):
         assert image.evaluate("node => getComputedStyle(node).filter") == "none"
         page.keyboard.press("Escape")
         page.select_option("#document-year", "2015")
-        page.select_option("#document-exam", "examen 4")
+        page.select_option("#document-exam", "modelo 4")
         page.locator('.document-card[data-id="goya-tres-de-mayo"] .document-open').click()
         assert page.locator(".document-exam-caption").inner_text() == "Francisco de Goya, Los fusilamientos (Museo del Prado)"
         assert page.get_by_role("link", name="Ver en la recopilación", exact=True).get_attribute("href").endswith("#heading=h.lxhnexopmiob")
@@ -1743,7 +1743,7 @@ def run():
         exams = len({appearance["pdfUrl"] for record in DATA["documents"] for appearance in record["appearances"]})
         assert scope_text == (
             f"{DATA['coverage']['sourceDocumentOccurrences']} documentos recopilados · "
-            f"{exams} exámenes · Desde 2000-01 hasta 2026-27, ambos inclusive.")
+            f"{exams} exámenes · Desde 1993-94 hasta 2026-27, ambos inclusive.")
         assert "2017–2024" in page.locator("#cobertura").inner_text()
         assert page.locator("#document-block option").evaluate_all("(options) => options.map(option => option.value)") == ["", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
         page.select_option("#document-block", "4")

@@ -179,6 +179,7 @@ kbd{padding:1px 5px;border:1px solid #dfded7;color:#8a8b83;font:10px var(--mono)
 .archive-legend span{display:inline-flex;align-items:center;gap:5px}
 .archive-legend span::before{content:"";width:11px;height:11px;border:1px solid #789326;border-radius:3px;background:#e8f4bd}
 .archive-legend .archive-legend-complete::before{background:#c9e78b}
+.archive-legend .archive-legend-partial::before{background:linear-gradient(90deg,#e8f4bd 50%,#f1f3ea 50%)}
 .archive-legend .archive-legend-empty::before{border-color:#c8c9c4;background:#e2e2df}
 .orientation-current{display:grid;gap:4px;justify-self:end;padding:10px 14px;border:1px solid #789326;border-radius:8px;background:#d6ee7a;color:#26320c;text-decoration:none}
 .orientation-current>span{font-size:10px;font-weight:700}
@@ -191,6 +192,7 @@ kbd{padding:1px 5px;border:1px solid #dfded7;color:#8a8b83;font:10px var(--mono)
 .orientation-courses a,.orientation-courses button{border-color:#789326;background:#e8f4bd;color:#26320c}
 .orientation-courses button.archive-complete,.orientation-current.archive-complete{border-color:#789326;background:#c9e78b;color:#202e0c}
 .orientation-current:is(button):not(.archive-complete){background:#e8f4bd}
+.orientation-courses button.archive-partial,.orientation-current:is(button).archive-partial{background:linear-gradient(90deg,#e8f4bd var(--archive-completion),#f1f3ea var(--archive-completion))}
 .orientation-courses button.archive-no-material{border-color:#c8c9c4;background:#e2e2df;color:#666762}
 :root[data-theme=dark] .orientation-courses button.archive-no-material{border-color:#555a5e;background:#303438;color:#c0c2bd}
 .orientation-courses :is(a,button):hover,.orientation-courses :is(a,button):focus-visible{border-color:currentColor;text-decoration:underline}

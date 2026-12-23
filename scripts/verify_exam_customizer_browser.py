@@ -23,7 +23,15 @@ with sync_playwright() as playwright:
     )
     page.locator("#exam-customizer").locator("summary").click()
     assert page.locator("#exam-custom-follow-guidelines").is_checked()
-    assert not page.locator("#exam-custom-school-logo").is_checked()
+    assert page.locator("#exam-custom-school-logo").input_value() == ""
+    logo_search = page.locator("#exam-custom-school-logo-search")
+    logo_search.fill("PICASSO")
+    assert page.locator("#exam-custom-school-logo").locator("option").all_text_contents() == [
+        "Universidades Públicas de Andalucía", "IES Pablo Picasso"
+    ]
+    logo_search.fill("sin coincidencias")
+    assert page.locator("#exam-custom-school-logo").locator("option").count() == 1
+    logo_search.fill("")
     page.locator("#exam-generate-custom").click()
     assert "Escribe las cuatro cuestiones" in page.locator("#exam-generator-error").inner_text()
     assert not page.locator("#exam-generate").is_disabled()
@@ -96,7 +104,7 @@ with sync_playwright() as playwright:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
     assert page.locator("#exam-custom-follow-guidelines").is_checked()
-    assert not page.locator("#exam-custom-school-logo").is_checked()
+    assert page.locator("#exam-custom-school-logo").input_value() == ""
     for selector, value in selections.items():
         assert page.locator(selector).input_value() == value
     default_logo = page.locator(".exam-logo-cell img")
@@ -105,7 +113,7 @@ with sync_playwright() as playwright:
     default_logo_size = default_logo.bounding_box()
 
     page.locator("#exam-custom-follow-guidelines").uncheck()
-    page.locator("#exam-custom-school-logo").check()
+    page.locator("#exam-custom-school-logo").select_option("portada-alta")
     block_materials = page.evaluate("""async () => {
       const {curriculum} = await (await fetch("data/documentos.json")).json();
       return [6, 7].map(block => ({
@@ -139,7 +147,7 @@ with sync_playwright() as playwright:
                 f"nodes => nodes.map(node => node.dataset.{kind}Id)"
             ) == [free_selections[f"#exam-custom-{route}-{kind}-{number}"] for number in (1, 2)]
     saved = page.evaluate("() => JSON.parse(localStorage.getItem('pau-he-generated-exam-v1'))")
-    assert saved["followGuidelines"] is False and saved["schoolLogo"] is True
+    assert saved["followGuidelines"] is False and saved["schoolLogo"] == "portada-alta"
     page.emulate_media(media="print")
     assert page.locator(".exam-logo-cell img").evaluate("node => node.complete && node.naturalWidth > 0")
     assert page.pdf(prefer_css_page_size=True).startswith(b"%PDF-")
@@ -147,8 +155,31 @@ with sync_playwright() as playwright:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
     assert not page.locator("#exam-custom-follow-guidelines").is_checked()
-    assert page.locator("#exam-custom-school-logo").is_checked()
+    assert page.locator("#exam-custom-school-logo").input_value() == "portada-alta"
     assert page.locator(".exam-logo-cell img").get_attribute("alt") == "IES Portada Alta"
+    page.evaluate("""() => {
+      const saved = JSON.parse(localStorage.getItem('pau-he-generated-exam-v1'));
+      saved.schoolLogo = true;
+      localStorage.setItem('pau-he-generated-exam-v1', JSON.stringify(saved));
+    }""")
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
+    assert page.locator("#exam-custom-school-logo").input_value() == "portada-alta"
+    assert page.locator(".exam-logo-cell img").get_attribute("alt") == "IES Portada Alta"
+    for logo_id, name in (("pablo-picasso", "IES Pablo Picasso"), ("las-lagunas", "IES Las Lagunas")):
+        page.locator("#exam-custom-school-logo").select_option(logo_id)
+        page.locator("#exam-generate-custom").click()
+        page.locator("#exam-confirm-dialog").get_by_role("button", name="Sí, generar otro").click()
+        image = page.locator(".exam-logo-cell img")
+        assert image.get_attribute("alt") == name
+        page.wait_for_function("() => document.querySelector('.exam-logo-cell img').complete && document.querySelector('.exam-logo-cell img').naturalWidth > 0")
+        page.emulate_media(media="print")
+        assert page.pdf(prefer_css_page_size=True).startswith(b"%PDF-")
+        page.emulate_media(media="screen")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => !document.querySelector('#exam-generate-custom').disabled")
+        assert page.locator("#exam-custom-school-logo").input_value() == logo_id
+        assert page.locator(".exam-logo-cell img").get_attribute("alt") == name
     for selector, value in free_selections.items():
         assert page.locator(selector).input_value() == value
     page.locator("#exam-custom-follow-guidelines").check()
@@ -156,7 +187,7 @@ with sync_playwright() as playwright:
     assert page.locator("#exam-custom-b-document-1").input_value() == ""
     for selector, value in selections.items():
         page.locator(selector).select_option(value=value)
-    page.locator("#exam-custom-school-logo").uncheck()
+    page.locator("#exam-custom-school-logo").select_option("")
 
     page.locator("#exam-custom-include-questions").uncheck()
     assert page.locator("#exam-custom-question-fields").is_hidden()
@@ -184,6 +215,8 @@ with sync_playwright() as playwright:
         assert page.locator(selector).input_value() == value
     page.set_viewport_size({"width": 320, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    assert page.locator("#exam-custom-school-logo-search").is_visible()
+    assert page.locator("#exam-custom-school-logo").is_visible()
     page.locator("#exam-generate").click()
     page.locator("#exam-confirm-dialog").get_by_role("button", name="Sí, generar otro").click()
     assert page.locator(".exam-paper-status").inner_text() == "SIMULACRO ALEATORIO · MATERIAL DE PRÁCTICA"
