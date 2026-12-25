@@ -139,7 +139,11 @@ def run():
                 assert abs(fraction - 100 * available / total) < .001
                 if 0 < available < total:
                     background = button.evaluate("node => getComputedStyle(node).backgroundImage")
-                    assert "linear-gradient" in background and "rgb(232, 244, 189)" in background
+                    assert "linear-gradient" in background and "rgb(120, 147, 38)" in background
+                    assert "rgb(232, 244, 189)" in background
+                    assert "rgb(241, 243, 234)" in background
+                    assert " - 0.5px" in background and " + 0.5px" in background
+                    assert button.evaluate("node => getComputedStyle(node).borderTopWidth") == "1px"
                 elif available == total:
                     assert button.evaluate("node => getComputedStyle(node).backgroundColor") == "rgb(201, 231, 139)"
                 page.keyboard.press("Escape")

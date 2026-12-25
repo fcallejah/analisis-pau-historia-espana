@@ -11,6 +11,17 @@ def verify():
         for width in (320, 375, 768, 900, 901, 1024, 1440, 1920):
             page = browser.new_page(viewport={"width": width, "height": 900}, service_workers="block")
             page.goto(f"{BASE}/index.html")
+            assert page.locator("#inicio h1").inner_text() == "PÁUgina\nAndalucía\nHistoria de España"
+            assert page.title() == "PÁUgina · Andalucía · Historia de España"
+            assert page.locator("#bloques-cuestiones .section-head > div > .eyebrow").count() == 0
+            assert page.locator("#generador .section-head > div > .eyebrow").count() == 0
+            assert page.locator("#generador-examen .section-head > div > .eyebrow").count() == 0
+            assert page.evaluate("""() => {
+                const title = document.querySelector('.apuntes-title').getBoundingClientRect();
+                const chips = document.querySelector('.apuntes-chips').getBoundingClientRect();
+                const carousel = document.querySelector('.apuntes-carousel').getBoundingClientRect();
+                return Math.abs((chips.top - title.bottom) - (carousel.top - chips.bottom)) < 1;
+            }"""), width
             if width <= 620:
                 exam = page.locator(".exam-generator-nav").bounding_box()
                 saved = page.locator(".header-tools .saved-nav").bounding_box()
@@ -42,20 +53,11 @@ def verify():
                 page.wait_for_function("document.querySelector('.hero-homework-width').style.getPropertyValue('--homework-width')")
                 assert homework.evaluate("""element => {
                     const heading = document.querySelector('#inicio h1');
-                    const first = document.createRange();
-                    first.selectNodeContents(heading.firstChild);
                     const andalucia = heading.querySelector('.andalucia-title').getBoundingClientRect();
-                    let target = andalucia.right;
-                    if (Math.abs(first.getBoundingClientRect().top - andalucia.top) > 1) {
-                        const range = document.createRange();
-                        range.setStart(heading.querySelector('em').firstChild, 0);
-                        range.setEnd(heading.querySelector('em').firstChild, 'Historia de'.length);
-                        target = range.getBoundingClientRect().right;
-                    }
                     const button = element.querySelector('a').getBoundingClientRect();
                     const lineEnd = button.right + parseFloat(getComputedStyle(element).columnGap)
                         + parseFloat(getComputedStyle(element, '::after').width);
-                    return Math.abs(lineEnd - target) < 2;
+                    return Math.abs(lineEnd - andalucia.right) < 2;
                 }""")
             else:
                 assert homework.evaluate("""element =>
@@ -64,6 +66,27 @@ def verify():
                 """)
             assert shortcuts.first.bounding_box()["y"] >= homework.bounding_box()["y"] + homework.bounding_box()["height"]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.wait_for_function("!document.querySelector('.phase-nav').hidden")
+            page.evaluate("window.scrollTo({top:500,behavior:'instant'})")
+            page.wait_for_function("!document.querySelector('.to-top').hidden")
+            assert page.evaluate("""() => {
+                const prev = document.querySelector('.prev-phase').getBoundingClientRect();
+                const next = document.querySelector('.next-phase').getBoundingClientRect();
+                const top = document.querySelector('.to-top').getBoundingClientRect();
+                return top.height === 40 && prev.width === top.width && prev.height === top.height
+                    && next.height >= top.height && Math.abs(next.bottom - top.bottom) < 1
+                    && Math.abs(prev.bottom - top.bottom) < 1
+                    && prev.left >= 0 && next.right <= top.left;
+            }"""), width
+            page.locator(".np-name").evaluate("node => node.textContent = 'Datos adicionales (fuentes y recursos oficiales)'")
+            assert page.evaluate("""() => {
+                const prev = document.querySelector('.prev-phase').getBoundingClientRect();
+                const next = document.querySelector('.next-phase').getBoundingClientRect();
+                const top = document.querySelector('.to-top').getBoundingClientRect();
+                return prev.left >= 0 && next.right <= top.left
+                    && Math.abs(prev.bottom - top.bottom) < 1
+                    && Math.abs(next.bottom - top.bottom) < 1;
+            }"""), width
 
             page.goto(f"{BASE}/documentos.html")
             assert page.locator(".documents-links a[href='#practica-documentos-modelo']").count() == 0

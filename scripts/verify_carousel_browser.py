@@ -23,8 +23,8 @@ def check_section_navigation(browser, width):
         )
     page.locator(".prev-phase").click()
     page.wait_for_function("() => document.querySelector('.np-name').textContent === 'Almacén de exámenes'")
-    assert page.locator("#archivo-orientaciones-title").inner_text() == "Almacén de exámenes · Historia de España"
-    assert page.locator(".archive-coverage").inner_text() == "27 de 32 cursos con material"
+    assert page.locator("#archivo-orientaciones-title").inner_text() == "Almacén de exámenes · Historia de España · Desde 1994 hasta 2026"
+    assert page.locator(".archive-coverage").inner_text() == "30 de 34 cursos con material"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
 
@@ -47,12 +47,15 @@ def check_notes_availability(browser):
         page.route("**/app.js?*", lambda route: route.fulfill(
             content_type="application/javascript", body=prepare + source))
         page.goto("http://localhost:8765/", wait_until="domcontentloaded")
+        page.wait_for_function(
+            "(label) => document.querySelector('.study-cards [data-format=apuntes] .tag').textContent === label",
+            arg=label,
+        )
         notes = page.locator('.study-cards [data-format="apuntes"]')
         assert notes.locator(".tag").inner_text() == label, ready
         assert notes.locator(".card-body p").inner_text() == description, ready
         assert page.locator(".study-cards .card-top > span:not(.tag)").count() == 0
-        expected = "Los 12 bloques" if len(ready) == 12 else f"{len(ready)} de 12"
-        assert page.locator("#apuntes-count").inner_text() == expected
+        assert page.locator(".apuntes-lead").count() == 0
         page.close()
 
 
@@ -161,8 +164,8 @@ with sync_playwright() as p:
         page.locator(".note-dot").nth(11).click()
         page.wait_for_function("document.querySelectorAll('.note-dot')[11].getAttribute('aria-current') === 'true'")
         page.wait_for_timeout(800)
-        assert page.evaluate("""() => document.querySelector('.apuntes-controls').getBoundingClientRect().bottom
-            <= document.querySelector('.hero-caption').getBoundingClientRect().top"""), width
+        assert page.evaluate("""() => document.querySelector('.documents-cta').getBoundingClientRect().bottom
+            <= document.querySelector('.hero').getBoundingClientRect().bottom"""), width
         assert page.locator(".apunte-credit-toggle").count() == 0
         result = page.evaluate("""async () => {
             const track = document.querySelector('#apuntes-track');

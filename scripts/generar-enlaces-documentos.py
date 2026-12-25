@@ -40,12 +40,12 @@ def page_html(identity, record, target):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} · PAU Historia de España</title>
+  <title>{title} · la PÁUgina</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{page_url}">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="PAU Historia de España">
+  <meta property="og:site_name" content="PÁUgina">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{page_url}">

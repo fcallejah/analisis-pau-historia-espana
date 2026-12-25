@@ -10,9 +10,10 @@
     <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="PAU Historia">
+    <meta name="apple-mobile-web-app-title" content="la PÁUgina">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PAU 26-27 · Historia de España · Andalucía">
+    <meta property="og:title" content="PÁUgina · Andalucía · Historia de España">
+    <meta property="og:site_name" content="PÁUgina">
     <meta property="og:description" content="Preguntas de años anteriores, generador de práctica y orientaciones oficiales. Material de preparación, no una predicción oficial.">
     <meta property="og:url" content="https://fcallejah.github.io/analisis-pau-historia-espana/">
     <meta property="og:image" content="https://fcallejah.github.io/analisis-pau-historia-espana/assets/social-preview.png">
@@ -20,16 +21,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="H blanca sobre violeta, con PAU 26-27 debajo">
     <meta name="twitter:card" content="summary_large_image">
-    <title>PAU Andalucía · Historia de España</title>
+    <title>PÁUgina · Andalucía · Historia de España</title>
     <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-    <link rel="stylesheet" href="styles.css?v=155">
+    <link rel="stylesheet" href="styles.css?v=163">
     <link rel="stylesheet" href="site-header.css?v=14">
     <link rel="stylesheet" href="examen.css?v=55">
     <script src="imagenes-apuntes.js?v=4" defer></script>
     <script src="mark-feedback.js?v=1" defer></script><script src="mis-preguntas.js?v=6" defer></script>
     <script src="site-header.js?v=3" defer></script>
     <script src="datos-examenes.js?v=1" defer></script>
-    <script src="app.js?v=56" defer></script>
+    <script src="app.js?v=61" defer></script>
     <script src="archivo-examenes.js?v=27" defer></script>
     <script     src="generador.js?v=29" defer></script>
     <script src="examen.js?v=30" defer></script>
@@ -38,7 +39,7 @@
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header site-header-with-exam">
-      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">H</span><span class="brand-text">PAU Andalucía <span class="muted">/</span> Historia de España</span></a>
+      <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">H</span><span class="brand-text">PÁUgina Andalucía <span class="muted">/</span> Historia de España</span></a>
       <a href="#generador-examen" class="exam-generator-nav">Generar examen</a>
       <nav class="header-tools" aria-label="Listas personales, diccionario y RAE">
         <a href="mis-documentos.html" class="saved-nav">Mis guardados</a>
@@ -69,13 +70,12 @@
       </div>
       <div>
           <p class="eyebrow"><span class="dot"></span><a class="hero-guidelines-link" href="https://drive.google.com/file/d/1namjFwbxIfKvrgxFEKi5VWmSuj5wOFxa/view" target="_blank" rel="noopener noreferrer">Orientaciones oficiales 2026–27<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></p>
-          <h1>PAU <span class="andalucia-title">Andalucía</span><br><em>Historia de España</em></h1>
+          <h1>PÁUgina<br><span class="andalucia-title">Andalucía</span><br><em>Historia de España</em></h1>
           <div class="hero-homework-width"><p class="hero-actions hero-homework"><a href="documentos.html#deberes"><svg class="homework-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.5 3 5.5v13c3-1 6.5-1 9 1 2.5-2 6-2 9-1v-13c-3-1-6.5-1-9-1Zm0 0v13"/></svg>Deberes para casa</a></p></div>
           <p class="hero-actions hero-shortcuts"><a href="guia-comentario.html">Cómo hacer un comentario histórico de 10<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></p>
         </div>
         <div class="hero-apuntes" id="apuntes">
           <h2 class="apuntes-title">Apuntes completos</h2>
-          <p class="apuntes-lead">Pautas de estudio de cada bloque. <b id="apuntes-count">5 de 12</b> listos; el resto llegará pronto.</p>
           <div class="apuntes-chips" role="group" aria-label="Ir a un bloque">
             <div class="apuntes-chip-group" role="group" aria-label="Agrupación I: bloques 1 a 4">
 <button type="button" class="apunte-chip" data-g="I" data-go="1" aria-label="Bloque 1">1</button>
@@ -134,12 +134,11 @@
             <span>Banco de documentos PAU</span>
           </a>
         </div>
-        <div class="hero-caption"><span>CUESTIONES · DOCUMENTOS · TEMAS</span><span>CURSO 2026—27</span></div>
       </section>
 
       <section class="question-groups" id="bloques-cuestiones" aria-labelledby="questions-title">
         <div class="section-head">
-          <div><p class="eyebrow">PAU ANDALUCÍA · HISTORIA DE ESPAÑA / PREGUNTAS CORTAS · AGRUPACIÓN I</p><h2 id="questions-title">Todas las preguntas cortas PAU</h2><p class="questions-subtitle">Recopilación de las preguntas cortas PAU 2017–2026 del corpus disponible.</p></div>
+          <div><h2 id="questions-title">Todas las preguntas cortas PAU</h2><p class="questions-subtitle">Recopilación de las preguntas cortas PAU 2017–2026 del corpus disponible.</p></div>
         </div>
         <aside class="alert-warn" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-5.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0Z"/></svg><div><strong>Importante</strong><p><b>Que hayan aparecido antes no significa que vayan a repetirse</b>: es material de preparación, <b>no una predicción oficial</b>.</p></div></aside>
         <div class="question-total" role="group" aria-label="Preguntas recopiladas por bloque">
@@ -302,7 +301,7 @@
       </section>
 
       <section class="generator" id="generador">
-        <div class="section-head"><div><p class="eyebrow">PAU ANDALUCÍA · HISTORIA DE ESPAÑA / GENERADOR</p><h2>Generador preguntas cortas</h2></div><p>Cuatro cuestiones cortas de los bloques 1–4, tomadas de los apuntes, convocatorias y modelos PAU disponibles de 2017 a 2026.</p></div>
+        <div class="section-head"><div><h2>Generador preguntas cortas</h2></div><p>Cuatro cuestiones cortas de los bloques 1–4, tomadas de los apuntes, convocatorias y modelos PAU disponibles de 2017 a 2026.</p></div>
         <aside class="alert-warn" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-5.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0Z"/></svg><div><strong>Para practicar</strong><p>Las soluciones son orientativas. <b>El generador no predice el examen ni ofrece respuestas oficiales</b>.</p></div></aside>
         <aside class="alert-info" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg><div><strong>Formato PAU 2026–27</strong><p>Según las orientaciones oficiales, las cuatro cuestiones del examen son de la Agrupación I y <b>de bloques distintos</b>, y debes responder a dos. Por eso el modo "Aleatorio" genera una cuestión de cada bloque, ordenadas del 1 al 4.</p></div></aside>
         <div class="gen-controls" role="group" aria-label="Elegir bloque">
@@ -331,7 +330,7 @@
 
       <section class="exam-generator" id="generador-examen" aria-labelledby="exam-generator-title">
         <div class="section-head">
-          <div><p class="eyebrow">PAU ANDALUCÍA · HISTORIA DE ESPAÑA / SIMULACRO</p><h2 id="exam-generator-title">Generador de exámenes completos</h2></div>
+          <div><h2 id="exam-generator-title">Generador de exámenes completos</h2></div>
           <p>Siguiendo escrupulosamente los criterios de las orientaciones PAU 2026–27.</p>
         </div>
         <aside class="alert-warn" role="note"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.25-5.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0Z"/></svg><div><strong>Simulacro no oficial</strong><p>El modo aleatorio <b>no predice el examen</b>. La estructura sigue como referencia las orientaciones PAU 2026–27.</p></div></aside>
@@ -638,7 +637,7 @@
     </main>
     <footer class="site-footer">
   <div class="footer-inner">
-    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">H</span> PAU Andalucía <span class="muted">/</span> Historia de España</a>
+    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">H</span> PÁUgina Andalucía <span class="muted">/</span> Historia de España</a>
     <p class="credit">
       <span class="credit-part">Página web creada por <a href="https://github.com/fcallejah/analisis-pau-historia-espana" target="_blank" rel="noopener noreferrer">Francisco Calleja Hidalgo<svg class="ext-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
       <span class="credit-part">con mucho cariño desde</span>

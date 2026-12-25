@@ -269,13 +269,6 @@ const apCards = [...apTrack.querySelectorAll(".apunte")];
 {
   const available = apCards.filter((card) => !card.classList.contains("is-soon"));
   const ready = available.length;
-  const lead = document.querySelector(".apuntes-lead");
-  if (lead) {
-    lead.textContent = ready === apCards.length
-      ? `Pautas de estudio de cada bloque. Los ${ready} bloques están listos.`
-      : `Pautas de estudio de cada bloque. ${ready} de ${apCards.length} listos; el resto llegará pronto.`;
-    lead.innerHTML = lead.innerHTML.replace(/\d+ de \d+|Los \d+ bloques/, (m) => `<b id="apuntes-count">${m}</b>`);
-  }
   const ranges = [];
   for (const number of available.map((card) => Number(card.dataset.n)).sort((a, b) => a - b)) {
     const last = ranges[ranges.length - 1];
@@ -498,17 +491,7 @@ const homeworkWidth = document.querySelector(".hero-homework-width");
 if (heroHeading && homeworkWidth) {
   const alignHomework = () => {
     const andalucia = heroHeading.querySelector(".andalucia-title").getBoundingClientRect();
-    const firstLine = document.createRange();
-    firstLine.selectNodeContents(heroHeading.firstChild);
-    let right = andalucia.right;
-    if (Math.abs(firstLine.getBoundingClientRect().top - andalucia.top) > 1) {
-      const history = document.createRange();
-      const text = heroHeading.querySelector("em").firstChild;
-      history.setStart(text, 0);
-      history.setEnd(text, "Historia de".length);
-      right = history.getBoundingClientRect().right;
-    }
-    homeworkWidth.style.setProperty("--homework-width", `${right - homeworkWidth.parentElement.getBoundingClientRect().left}px`);
+    homeworkWidth.style.setProperty("--homework-width", `${andalucia.right - homeworkWidth.parentElement.getBoundingClientRect().left}px`);
   };
   new ResizeObserver(alignHomework).observe(heroHeading);
   document.fonts.ready.then(alignHomework);
@@ -543,6 +526,9 @@ if (phaseNav) {
   const anchorOf = (id) => {
     const el = document.getElementById(id);
     if (id === "apuntes") return el.querySelector(".apuntes-title") || el;
+    if (id === "bloques-cuestiones") return document.getElementById("questions-title");
+    if (id === "generador") return el.querySelector(".section-head h2");
+    if (id === "generador-examen") return document.getElementById("exam-generator-title");
     return el.matches("section") ? el.querySelector(".eyebrow") || el : el;
   };
   const topOf = (id) => anchorOf(id).getBoundingClientRect().top + window.scrollY - MARGIN;

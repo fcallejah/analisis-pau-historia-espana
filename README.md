@@ -1,4 +1,4 @@
-# 📚 PAU Historia de España · Andalucía
+# 📚 PÁUgina · Andalucía · Historia de España
 
 Recursos independientes para preparar Historia de España en la PAU de Andalucía: apuntes, preguntas, documentos y simulacros, reunidos en una web gratuita.
 
