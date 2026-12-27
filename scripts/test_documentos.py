@@ -458,7 +458,15 @@ class DocumentCorpusTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(
             original, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         self.assertEqual(len(original), 178)
-        self.assertEqual(digest, "e8b77b9576458b2292ae8cb7086c9acb2e1259c89c53266707aefb5a250055e2")
+        # Huella actualizada al corregir en la Constitución de 1845 la errata
+        # «limitado» -> «ilimitado» (art. 14), según la Gaceta de 23 de mayo de 1845.
+        self.assertEqual(digest, "15a0cd95b04040261a25b94b8877bcb2bbd43638b01605cd9279dfa167b9f972")
+        textos = {record["id"]: json.dumps(record.get("text"), ensure_ascii=False) for record in data["documents"]}
+        for identity in ("la-constitucion-moderada-de-1845",
+                         "constitucion-de-1845-corona-y-senado-2013-jpcfht5d51dt-2",
+                         "constitucion-de-1845-corona-y-senado-2015-eobmc0wj67qn-1",
+                         "constitucion-de-1845-corona-y-senado-pdf-2003-2-1"):
+            self.assertIn("ilimitado", textos[identity])
         self.assertEqual(len(imported), 144)
         self.assertEqual(len({a["pdfUrl"] for a in imported}), 36)
         self.assertEqual(data["coverage"]["sourceHeadingCount"], 101)
@@ -1287,8 +1295,8 @@ class DocumentCorpusTests(unittest.TestCase):
                                   appearance["officialPage"], appearance["sourceImages"]),
                                  (route, document, page, images))
                 self.assertEqual(appearance["exam"], "2001 Examen 1")
-                self.assertEqual(appearance["pdfUrl"], "assets/documentos/2000-2001-examen-1.pdf")
-                self.assertEqual(appearance["sourceUrl"], "assets/documentos/2000-2001-examen-1-fuentes.pdf")
+                self.assertEqual(appearance["pdfUrl"], "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view")
+                self.assertEqual(appearance["sourceUrl"], "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view")
         manifest = {item["key"]: item for item in data["coverage"]["sourceManifest"]}
         for key, (record_id, _, _, _, images) in expected.items():
             self.assertEqual(manifest[key]["assignedTo"], record_id)
@@ -1427,7 +1435,7 @@ class DocumentCorpusTests(unittest.TestCase):
                 self.assertEqual(manifest[appearance["sourceKey"]]["images"], appearance["sourceImages"])
                 self.assertEqual(bool(appearance["sourceImages"]), ordinal % 2 == 0)
                 self.assertEqual(appearance["sourceSha256"],
-                                 hashlib.sha256((ROOT / appearance["sourceUrl"]).read_bytes()).hexdigest())
+                                 hashlib.sha256((ROOT / f"assets/documentos/2000-2001-examen-{number}-fuentes.pdf").read_bytes()).hexdigest())
                 if number > 1 and ordinal % 2 == 0:
                     images = [record.get("image"), record.get("tableImage"),
                               *record.get("image", {}).get("additionalImages", []),
@@ -1539,20 +1547,14 @@ class DocumentCorpusTests(unittest.TestCase):
                     appearances.add(appearance["id"])
                     parsed = urlparse(appearance["sourceUrl"])
                     if appearance.get("sourceReviewStatus") == "user-scan":
-                        self.assertEqual(parsed.scheme, "")
-                        self.assertTrue((ROOT / parsed.path).is_file())
-                        pdf_url = urlparse(appearance["pdfUrl"])
-                        self.assertEqual(pdf_url.scheme, "")
-                        self.assertTrue((ROOT / pdf_url.path).is_file())
-                        self.assertRegex(appearance["pdfUrl"], r"^assets/documentos/[a-z0-9._-]+\.pdf$")
-                        if appearance["sourceUrl"] != appearance["pdfUrl"]:
-                            self.assertEqual(
-                                (appearance["sourceUrl"], appearance["pdfUrl"]),
-                                (
-                                    f"assets/documentos/2000-2001-examen-{appearance['exam'].split()[-1]}-fuentes.pdf",
-                                    f"assets/documentos/2000-2001-examen-{appearance['exam'].split()[-1]}.pdf",
-                                ),
-                            )
+                        # Exámenes y escaneos de 2001: se abren desde Google Drive.
+                        number = int(appearance["exam"].split()[-1])
+                        exam_url = {n: f"https://drive.google.com/file/d/{i}/view" for n, i in {1: '1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY', 2: '1kAvwMpcD63Ux-iiKOw43kXDcBm4MGexH', 3: '1Mmsp1K_-eO1IC_MyM2xyfLkEP07px2W3', 4: '1hqVCe4_VU2zu1jQZRj_EaPxefprStQgi', 5: '1b7AjjbXM0pVtilcpgLIBbN23UOZi75kf', 6: '14fU6DE5HRUPpRGtthPgdoN0lPoZSJunG'}.items()}[number]
+                        scan_url = {n: f"https://drive.google.com/file/d/{i}/view" for n, i in {1: '1f8G9Iz9o56d-qCkJX42P6H4EIudCircO', 2: '1Am9XIVxWLetAXeFxAY1H46OPUGi575yU', 3: '1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02', 4: '183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C', 5: '1W0bgXTSYqi2tbzyshG752frAI-UxXeiO', 6: '1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9'}.items()}[number]
+                        self.assertEqual(appearance["pdfUrl"], exam_url)
+                        self.assertIn(appearance["sourceUrl"], (exam_url, scan_url))
+                        for name in (f"2000-2001-examen-{number}.pdf", f"2000-2001-examen-{number}-fuentes.pdf"):
+                            self.assertTrue((ROOT / "assets/documentos" / name).is_file())
                     elif appearance.get("sourceType") == "pdf":
                         self.assertEqual(parsed.scheme, "https")
                         self.assertEqual(parsed.hostname, "drive.google.com")

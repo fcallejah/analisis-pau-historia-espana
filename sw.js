@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v776";
+const CACHE = "pau-he-v777";
 const CORE = [
   "./", "./index.html", "./almacen-examenes.html", "./licencias-almacen.html", "./almacen-examenes.css", "./almacen-examenes.js", "./datos-examenes.js", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./examen.css",
   "./site-footer.css",
@@ -22,7 +22,7 @@ const CORE = [
   "./anotaciones.js", "./videos-apuntes.js",
   "./mis-preguntas.html", "./mis-preguntas.js",
   "./mis-guardados.js",
-  "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./mejoras-movil.js", "./guia-comentario.html", "./guia-comentario.css", "./guia-comentario.js", "./data/documentos.json", "./data/documentos-propios.json",
+  "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./mejoras-movil.js", "./guia-comentario.html", "./guia-comentario.css", "./guia-comentario.js", "./data/documentos.json", "./data/documentos-propios.json", "./data/comentarios-resueltos.json",
   "./assets/documentos/2000-2001-examen-2-a-chart.png",
   "./assets/documentos/1995-1996-titular-ordinaria.pdf",
   "./assets/documentos/1999-2000-titular-ordinaria.pdf",
@@ -61,7 +61,7 @@ const CORE = [
   "./assets/documentos/pucherazo-aportada.png",
   "./assets/documentos/canovas-sagasta-afectisimo.png",
   "./assets/documentos/canovas-sagasta-restaurada.png",
-  "./assets/documentos/pronunciamiento-riego-1820.png",
+  "./assets/documentos/pronunciamiento-riego-1820.jpg",
   "./assets/documentos/tratado-fontainebleau-1807.svg",
   "./assets/documentos/mapa-ferrocarriles-siglo-xix-vector.svg",
   "./assets/documentos/goya-tres-de-mayo.png", "./assets/documentos/portada-constitucion-1812.png",

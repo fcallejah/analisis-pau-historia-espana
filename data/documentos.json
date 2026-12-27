@@ -1164,7 +1164,7 @@
             "width": 975,
             "height": 740,
             "alt": "Reproducción de la pintura de Goya de los fusilamientos del 3 de mayo.",
-            "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf#page=1",
+            "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view#page=1",
             "examCaption": {
               "text": "Goya: Fusilamientos del 3 de mayo",
               "emphasis": [
@@ -1228,8 +1228,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-5.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1b7AjjbXM0pVtilcpgLIBbN23UOZi75kf/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 9–10) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "203771d1270c0a3f0e32e6c187c364c8158c537c240e101e368fc73ee066d863",
@@ -1269,7 +1269,7 @@
             "width": 1060,
             "height": 720,
             "alt": "Gráfico de los miembros de las Cortes de Cádiz por ocupación.",
-            "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf#page=1"
+            "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view#page=1"
           }
         ]
       },
@@ -1455,8 +1455,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-3.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view",
+          "pdfUrl": "https://drive.google.com/file/d/1Mmsp1K_-eO1IC_MyM2xyfLkEP07px2W3/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 5–6) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "427c6798db81cb6117af9e27a5811ecad426fb25a4bb612c88da947f445d3d21",
@@ -2136,7 +2136,7 @@
     },
     {
       "id": "la-constitucion-moderada-de-1845",
-      "readingNote": "El examen de 2008 imprime «limitado» en el artículo 14, pero la Constitución de 1845 establece «ilimitado». Se conserva la redacción del examen; la otra transcripción puede consultarse en el desplegable.",
+      "readingNote": "El examen imprime «limitado» en el artículo 14. Aquí se ha corregido a «ilimitado», como dice el texto oficial (Gaceta de Madrid, 23 de mayo de 1845).",
       "attributionParagraphs": 1,
       "title": "La Constitución moderada de 1845",
       "type": "texto",
@@ -2190,7 +2190,7 @@
         "Doña Isabel II, por la gracia de Dios y de la Constitución de la Monarquía española, Reina de las Españas [...] hemos venido, en unión y de acuerdo con las Cortes actualmente reunidas, en decretar y sancionar la siguiente Constitución.",
         "Art.2, 4, 5, 7, 9, 12, 13. Idénticos a la Constitución de 1837.",
         "Art.11. La religión de la Nación española es la Católica, Apostólica, Romana. El Estado se obliga a mantener el culto y sus ministros.",
-        "Art.14. El número de senadores es limitado; su nombramiento pertenece al Rey.",
+        "Art.14. El número de senadores es ilimitado; su nombramiento pertenece al Rey.",
         "Art.15. Sólo podrán ser nombrados senadores los españoles que, además de tener treinta años cumplidos pertenezcan a las clases siguientes: Presidentes de alguno de los Cuerpos Colegisladores [...], Ministros de la Corona, Consejeros de Estado, Arzobispos, Obispos, Grandes de España, Capitanes Generales [...] Embajadores [...]. Los comprendidos en las categorías anteriores deberán además de disfrutar 30.000 reales de renta, procedentes de bienes propios o de sueldos [...], jubilación, retiro o cesantía.",
         "Art.45. Además de las prerrogativas que la Constitución señala al Rey, le corresponde [...] nombrar y separar libremente a los ministros.",
         "Constitución de 1845"
@@ -5604,8 +5604,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-1-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-1.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
@@ -11695,13 +11695,13 @@
         "Doña Isabel II, por la gracia de Dios y de la Constitución de la Monarquía española, Reina de las Españas [...] hemos venido, en unión y de acuerdo con las Cortes actualmente reunidas, en decretar y sancionar la siguiente Constitución.",
         "Art. 2, 4, 5, 7, 9, 12, 13. Idénticos a la Constitución de 1837.",
         "Art.11. La religión de la Nación española es la Católica, Apostólica, Romana. El Estado se obliga a mantener el culto y sus ministros.",
-        "Art.14. El número de senadores es limitado; su nombramiento pertenece al Rey.",
+        "Art.14. El número de senadores es ilimitado; su nombramiento pertenece al Rey.",
         "Art.15. Sólo podrán ser nombrados senadores los españoles que, además de tener treinta años cumplidos pertenezcan a las clases siguientes: Presidentes de alguno de los Cuerpos Colegisladores [...], Ministros de la Corona, Consejeros de Estado, Arzobispos, Obispos, Grandes de España, Capitanes Generales [...] Embajadores [...]. Los comprendidos en las categorías anteriores deberán además de disfrutar 30.000 reales de renta, procedentes de bienes propios o de sueldos [...], jubilación, retiro o cesantía.",
         "Art.45. Además de las prerrogativas que la Constitución señala al Rey, le corresponde [...] nombrar y separar libremente a los ministros.",
         "Constitución de 1845"
       ],
       "attributionParagraphs": 1,
-      "readingNote": "El examen reproduce «limitado» en el artículo 14. Se conserva esa lectura del documento; el texto de la Constitución de 1845 establece «ilimitado».",
+      "readingNote": "El examen imprime «limitado» en el artículo 14. Aquí se ha corregido a «ilimitado», como dice el texto oficial (Gaceta de Madrid, 23 de mayo de 1845).",
       "id": "constitucion-de-1845-corona-y-senado-2013-jpcfht5d51dt-2",
       "appearances": [
         {
@@ -12629,13 +12629,13 @@
         "Doña Isabel II, por la gracia de Dios y de la Constitución de la Monarquía española, Reina de las Españas [...] hemos venido, en unión y de acuerdo con las Cortes actualmente reunidas, en decretar y sancionar la siguiente Constitución de la Monarquía española.",
         "Art. 2, 4, 5, 7, 9, 12, 13. Idénticos a la Constitución de 1837.",
         "Art.11. La religión de la Nación española es la Católica, Apostólica, Romana. El Estado se obliga a mantener el culto y sus ministros.",
-        "Art.14. El número de senadores es limitado; su nombramiento pertenece al Rey.",
+        "Art.14. El número de senadores es ilimitado; su nombramiento pertenece al Rey.",
         "Art.15. Sólo podrán ser nombrados senadores los españoles que, además de tener treinta años cumplidos pertenezcan a las clases siguientes: Presidentes de alguno de los Cuerpos Colegisladores [...], Ministros de la Corona, Consejeros de Estado, Arzobispos, Obispos, Grandes de España, Capitanes Generales [...] Embajadores [...]. Los comprendidos en las categorías anteriores deberán además de disfrutar 30.000 reales de renta, procedentes de bienes propios o de sueldos [...], jubilación, retiro o cesantía.",
         "Art.45. Además de las prerrogativas que la Constitución señala al Rey, le corresponde [...] nombrar y separar libremente a los Ministros.",
         "Artículos de la Constitución de 1845"
       ],
       "attributionParagraphs": 1,
-      "readingNote": "El examen reproduce «limitado» en el artículo 14. Se conserva esa lectura del documento; el texto de la Constitución de 1845 establece «ilimitado».",
+      "readingNote": "El examen imprime «limitado» en el artículo 14. Aquí se ha corregido a «ilimitado», como dice el texto oficial (Gaceta de Madrid, 23 de mayo de 1845).",
       "id": "constitucion-de-1845-corona-y-senado-2015-eobmc0wj67qn-1",
       "appearances": [
         {
@@ -16059,7 +16059,7 @@
         "Doña Isabel II, por la gracia de Dios y de la Constitución de la Monarquía española, Reina de las Españas [...] hemos venido, en unión y de acuerdo con las Cortes actualmente reunidas, en decretar y sancionar la siguiente Constitución.",
         "Art.2, 4, 5, 7, 9, 12, 13. Idénticos a la Constitución de 1837.",
         "Art.11. La religión de la Nación española es la Católica, Apostólica, Romana. El Estado se obliga a mantener el culto y sus ministros.",
-        "Art.14. El número de senadores es limitado; su nombramiento pertenece al Rey.",
+        "Art.14. El número de senadores es ilimitado; su nombramiento pertenece al Rey.",
         "Art.15. Sólo podrán ser nombrados senadores los españoles que, además de tener treinta años cumplidos pertenezcan a las clases siguientes: Presidentes de alguno de los Cuerpos Colegisladores [...], Ministros de la Corona, Consejeros de Estado, Arzobispos, Obispos, Grandes de España, Capitanes Generales [...] Embajadores [...]. Los comprendidos en las categorías anteriores deberán además de disfrutar 30.000 reales de renta, procedentes de bienes propios o de sueldos [...], jubilación, retiro o cesantía.",
         "Art.45. Además de las prerrogativas que la Constitución señala al Rey, le corresponde [...] nombrar y separar libremente a los ministros.",
         "Constitución de 1845"
@@ -16099,7 +16099,8 @@
           "sourceSha256": "cc4163bac15705bd10fc8e6ca7e50ad952dd19224a1c5700a6dfdf87bc9adfcc"
         }
       ],
-      "attributionParagraphs": 1
+      "attributionParagraphs": 1,
+      "readingNote": "El examen imprime «limitado» en el artículo 14. Aquí se ha corregido a «ilimitado», como dice el texto oficial (Gaceta de Madrid, 23 de mayo de 1845)."
     },
     {
       "id": "espartero-librecambismo-1842",
@@ -17968,18 +17969,18 @@
     },
     {
       "id": "primer-gobierno-republica-1873",
-      "title": "Primer gobierno de la Primera República",
+      "title": "Gobierno republicano de Figueras (1873)",
       "type": "imagen",
       "blocks": [
         6
       ],
       "tags": [
-        "Primer gobierno de la Primera República",
+        "Gobierno de Figueras",
         "El Sexenio Democrático: el primer ensayo republicano y su fracaso"
       ],
       "date": "1873",
       "sourceCaption": "Material de 2004. Examen 3.pdf, Opción A.",
-      "quality": "Reproducción en color aportada, de 1226 × 1658 píxeles. El archivo se conserva íntegro, sin filtros, reescalado ni cambios de encuadre; mantiene la leyenda inferior y el crédito visible de la Biblioteca Nacional de España. Se conservan el recorte original del PDF, el pie del examen y su aparición.",
+      "quality": "Reproducción en color aportada, de 1226 × 1658 píxeles. El archivo se conserva íntegro, sin filtros, reescalado ni cambios de encuadre; mantiene la leyenda inferior y el crédito visible de la Biblioteca Nacional de España. Se conservan el recorte original del PDF y su aparición. El pie del examen decía «Gobierno de la Iª República Española»; se ha precisado según la leyenda impresa en la lámina.",
       "commentary": [
         {
           "title": "a) Lectura del material",
@@ -18122,7 +18123,7 @@
         }
       },
       "examCaption": {
-        "text": "Gobierno de la Iª República Española",
+        "text": "Poder Ejecutivo presidido por Figueras, que presentó su dimisión a las Cortes Constituyentes en junio de 1873.",
         "appearanceId": "fuente-pdf-2004-3-2"
       }
     },
@@ -21043,8 +21044,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-1-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-1.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
@@ -21074,7 +21075,7 @@
             "width": 722,
             "height": 520,
             "alt": "Mapa de las líneas ferroviarias construidas entre 1848 y 1868, agrupadas por periodos en la leyenda.",
-            "sourceUrl": "assets/documentos/2000-2001-examen-1-fuentes.pdf#page=1",
+            "sourceUrl": "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view#page=1",
             "examCaption": {
               "text": "Ferrocarriles construidos entre 1848 y 1868"
             }
@@ -21757,8 +21758,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-1-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-1.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
@@ -22437,8 +22438,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-1-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-1.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1f8G9Iz9o56d-qCkJX42P6H4EIudCircO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 1–2) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "d10df800ad116b9b30f5e1de2f18f7b446b9d6a9f3da9c8431a5ea0593b5ef43",
@@ -22493,8 +22494,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-2.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view",
+          "pdfUrl": "https://drive.google.com/file/d/1kAvwMpcD63Ux-iiKOw43kXDcBm4MGexH/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 3–4) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "94c578656b1709f171c14966b00a5f6087b36defd6d4f505d35a7e96aa2c6143",
@@ -22545,8 +22546,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-2.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view",
+          "pdfUrl": "https://drive.google.com/file/d/1kAvwMpcD63Ux-iiKOw43kXDcBm4MGexH/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 3–4) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "94c578656b1709f171c14966b00a5f6087b36defd6d4f505d35a7e96aa2c6143",
@@ -22569,7 +22570,7 @@
         "caption": "Redibujo del escaneo aportado, 2001 Examen 2, Opción A, documento 2.",
         "reproductionNote": "Redibujo vectorial · No es un facsímil.",
         "originalSrc": "assets/documentos/2000-2001-examen-2-a-chart.png",
-        "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf#page=1"
+        "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view#page=1"
       }
     },
     {
@@ -22608,8 +22609,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-2.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view",
+          "pdfUrl": "https://drive.google.com/file/d/1kAvwMpcD63Ux-iiKOw43kXDcBm4MGexH/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 3–4) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "94c578656b1709f171c14966b00a5f6087b36defd6d4f505d35a7e96aa2c6143",
@@ -22667,8 +22668,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-2.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view",
+          "pdfUrl": "https://drive.google.com/file/d/1kAvwMpcD63Ux-iiKOw43kXDcBm4MGexH/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 3–4) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "94c578656b1709f171c14966b00a5f6087b36defd6d4f505d35a7e96aa2c6143",
@@ -22684,7 +22685,7 @@
         "height": 610,
         "alt": "Caricatura de un vendedor de actas de diputado bajo un cartel de precio fijo.",
         "caption": "Recorte del escaneo aportado, 2001 Examen 2, Opción B, documento 2.",
-        "sourceUrl": "assets/documentos/2000-2001-examen-2-fuentes.pdf#page=2",
+        "sourceUrl": "https://drive.google.com/file/d/1Am9XIVxWLetAXeFxAY1H46OPUGi575yU/view#page=2",
         "examCaption": {
           "text": "Actas de diputado a precio fijo. Sátira publicada en la revista Blanco y Negro en 1919",
           "emphasis": [
@@ -22729,8 +22730,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-3.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view",
+          "pdfUrl": "https://drive.google.com/file/d/1Mmsp1K_-eO1IC_MyM2xyfLkEP07px2W3/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 5–6) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "427c6798db81cb6117af9e27a5811ecad426fb25a4bb612c88da947f445d3d21",
@@ -22786,8 +22787,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-3.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view",
+          "pdfUrl": "https://drive.google.com/file/d/1Mmsp1K_-eO1IC_MyM2xyfLkEP07px2W3/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 5–6) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "427c6798db81cb6117af9e27a5811ecad426fb25a4bb612c88da947f445d3d21",
@@ -22841,8 +22842,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-3.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view",
+          "pdfUrl": "https://drive.google.com/file/d/1Mmsp1K_-eO1IC_MyM2xyfLkEP07px2W3/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 5–6) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "427c6798db81cb6117af9e27a5811ecad426fb25a4bb612c88da947f445d3d21",
@@ -22929,7 +22930,7 @@
         "height": 580,
         "alt": "Tabla de habitantes, renta por habitante y saldos de la balanza de pagos entre 1960 y 1969.",
         "caption": "Recorte del escaneo aportado, 2001 Examen 3, Opción B, documento 2.",
-        "sourceUrl": "assets/documentos/2000-2001-examen-3-fuentes.pdf#page=2"
+        "sourceUrl": "https://drive.google.com/file/d/1NtB6yg_airIYM_QyNWpD0Y3Nkt5d5k02/view#page=2"
       }
     },
     {
@@ -22969,8 +22970,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-4.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view",
+          "pdfUrl": "https://drive.google.com/file/d/1hqVCe4_VU2zu1jQZRj_EaPxefprStQgi/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 7–8) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "2fb2ef669ca36ee54f32cc8e22fccd292e8fa5afa05cdbf5cabe265f80d54971",
@@ -23021,8 +23022,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-4.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view",
+          "pdfUrl": "https://drive.google.com/file/d/1hqVCe4_VU2zu1jQZRj_EaPxefprStQgi/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 7–8) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "2fb2ef669ca36ee54f32cc8e22fccd292e8fa5afa05cdbf5cabe265f80d54971",
@@ -23051,7 +23052,7 @@
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
         },
-        "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf#page=1"
+        "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view#page=1"
       }
     },
     {
@@ -23091,8 +23092,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-4.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view",
+          "pdfUrl": "https://drive.google.com/file/d/1hqVCe4_VU2zu1jQZRj_EaPxefprStQgi/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 7–8) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "2fb2ef669ca36ee54f32cc8e22fccd292e8fa5afa05cdbf5cabe265f80d54971",
@@ -23143,8 +23144,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-4.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view",
+          "pdfUrl": "https://drive.google.com/file/d/1hqVCe4_VU2zu1jQZRj_EaPxefprStQgi/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 7–8) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "2fb2ef669ca36ee54f32cc8e22fccd292e8fa5afa05cdbf5cabe265f80d54971",
@@ -23159,7 +23160,7 @@
         "height": 1937,
         "alt": "Caricatura de una manifestación de mujeres que pide el sufragio femenino.",
         "caption": "Reconstrucción vectorial de la caricatura del examen de 2001, con lemas rehechos.",
-        "sourceUrl": "assets/documentos/2000-2001-examen-4-fuentes.pdf#page=2",
+        "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view#page=2",
         "originalSrc": "assets/documentos/2000-2001-examen-4-b-cartoon.png",
         "openVector": true,
         "examCaption": {
@@ -23204,8 +23205,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-5.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1b7AjjbXM0pVtilcpgLIBbN23UOZi75kf/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 9–10) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "203771d1270c0a3f0e32e6c187c364c8158c537c240e101e368fc73ee066d863",
@@ -23256,8 +23257,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-5.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1b7AjjbXM0pVtilcpgLIBbN23UOZi75kf/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 9–10) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "203771d1270c0a3f0e32e6c187c364c8158c537c240e101e368fc73ee066d863",
@@ -23313,8 +23314,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-5.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view",
+          "pdfUrl": "https://drive.google.com/file/d/1b7AjjbXM0pVtilcpgLIBbN23UOZi75kf/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 9–10) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "203771d1270c0a3f0e32e6c187c364c8158c537c240e101e368fc73ee066d863",
@@ -23360,7 +23361,7 @@
         "height": 720,
         "alt": "Tabla de fondos estructurales europeos FEDER, FSE, FEOGA e IFOP, con destinatarios y finalidades.",
         "caption": "Recorte del escaneo aportado, 2001 Examen 5, Opción B, documento 2.",
-        "sourceUrl": "assets/documentos/2000-2001-examen-5-fuentes.pdf#page=2"
+        "sourceUrl": "https://drive.google.com/file/d/1W0bgXTSYqi2tbzyshG752frAI-UxXeiO/view#page=2"
       }
     },
     {
@@ -23399,8 +23400,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-6.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view",
+          "pdfUrl": "https://drive.google.com/file/d/14fU6DE5HRUPpRGtthPgdoN0lPoZSJunG/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 11–12) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "fac956c11b41c59986b7ef5c80e92c1d81fb0f61fa0e647ceea6cdca97bb481d",
@@ -23458,8 +23459,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-6.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view",
+          "pdfUrl": "https://drive.google.com/file/d/14fU6DE5HRUPpRGtthPgdoN0lPoZSJunG/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 11–12) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 1,
           "sourceSha256": "fac956c11b41c59986b7ef5c80e92c1d81fb0f61fa0e647ceea6cdca97bb481d",
@@ -23482,7 +23483,7 @@
         "hideExamCaption": true,
         "caption": "Redibujo del escaneo aportado, 2001 Examen 6, Opción A, documento 2.",
         "originalSrc": "assets/documentos/2000-2001-examen-6-a-chart.png",
-        "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf#page=1"
+        "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view#page=1"
       },
       "table": {
         "caption": "Composición de la Asamblea Constituyente en 1869",
@@ -23559,8 +23560,8 @@
           "document": 1,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-6.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view",
+          "pdfUrl": "https://drive.google.com/file/d/14fU6DE5HRUPpRGtthPgdoN0lPoZSJunG/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 11–12) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "fac956c11b41c59986b7ef5c80e92c1d81fb0f61fa0e647ceea6cdca97bb481d",
@@ -23611,8 +23612,8 @@
           "document": 2,
           "sourceType": "pdf",
           "sourceReviewStatus": "user-scan",
-          "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf",
-          "pdfUrl": "assets/documentos/2000-2001-examen-6.pdf",
+          "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view",
+          "pdfUrl": "https://drive.google.com/file/d/14fU6DE5HRUPpRGtthPgdoN0lPoZSJunG/view",
           "officialFile": "2000-2001 Exámenes.pdf (págs. 11–12) + 2002. Examen 2.pdf (p. 3, criterios comunes de 2001–02)",
           "officialPage": 2,
           "sourceSha256": "fac956c11b41c59986b7ef5c80e92c1d81fb0f61fa0e647ceea6cdca97bb481d",
@@ -23687,7 +23688,7 @@
         "height": 600,
         "alt": "Tabla de cifras aproximadas de víctimas y exiliados durante la guerra civil y la posguerra.",
         "caption": "Recorte del escaneo aportado, 2001 Examen 6, Opción B, documento 2.",
-        "sourceUrl": "assets/documentos/2000-2001-examen-6-fuentes.pdf#page=2"
+        "sourceUrl": "https://drive.google.com/file/d/1l3eBDjozGxhsgybZJFasTVPG5VB_uVB9/view#page=2"
       }
     },
     {
@@ -24614,7 +24615,7 @@
     },
     {
       "id": "pronunciamiento-riego-1820",
-      "title": "Pronunciamiento de Riego (1820)",
+      "title": "La columna revolucionaria de Riego (1820)",
       "type": "imagen",
       "blocks": [
         5
@@ -24626,28 +24627,35 @@
         "Fernando VII",
         "Pronunciamientos"
       ],
-      "date": "Hecho representado: 1820; representación posterior.",
-      "sourceCaption": "Representación del pronunciamiento de Riego (1820). Dibujo de Bielsa y grabado de J. Alaminos.",
+      "date": "Hecho representado: 1820; ilustración de 1890, publicada en 1891.",
+      "sourceCaption": "La columna revolucionaria del comandante Riego. Dibujo de J. Serra y Pausas (1890), en V. Blasco Ibáñez, Historia de la revolución española, t. II (Barcelona, 1891).",
       "dataSourceUrl": "https://dbe.rah.es/biografias/4336/rafael-del-riego-y-nunez",
       "origin": "propio",
       "appearances": [],
       "image": {
-        "src": "assets/documentos/pronunciamiento-riego-1820.png",
-        "width": 1304,
-        "height": 945,
-        "alt": "Escena de soldados, oficiales a caballo y civiles ante edificios, en una representación posterior del pronunciamiento de Riego.",
+        "src": "assets/documentos/pronunciamiento-riego-1820.jpg",
+        "width": 1441,
+        "height": 975,
+        "alt": "Ilustración en color de una columna de soldados en marcha por un camino cercano al mar, con un tambor y, en el centro, un oficial con bicornio sobre un caballo blanco; en el cielo se dibuja una figura entre las nubes.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PronunciamientoRiego.JPG",
         "examCaption": {
-          "text": "Pronunciamiento de Riego (1820). Representación posterior: dibujo de Bielsa (firma a la izquierda) y grabado de J. Alaminos (firma a la derecha)."
+          "text": "La columna revolucionaria de Riego (1820). Ilustración de Joan Serra y Pausas, firmada en 1890 y publicada en 1891 en la Historia de la revolución española de Vicente Blasco Ibáñez."
+        },
+        "attribution": {
+          "text": "Biblioteca Valenciana · vía Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:PronunciamientoRiego.JPG",
+          "license": "Dominio público",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.es"
         }
       },
       "commentary": [
         {
           "title": "a) Análisis del documento",
-          "text": "Describe los militares, los civiles y la escena pública. Distingue la fecha del pronunciamiento de la de esta representación posterior; no es una fotografía de 1820."
+          "text": "Describe la columna en marcha: el oficial a caballo, el tambor, los soldados, el paisaje y la figura del cielo. Distingue la fecha del hecho (1820) de la de la ilustración (1890), que no es un testimonio directo."
         },
         {
           "title": "b) Contexto histórico y consecuencias",
-          "text": "Explica el pronunciamiento de Riego en Las Cabezas de San Juan el 1 de enero de 1820, la extensión de la insurrección y la aceptación de la Constitución de 1812 por Fernando VII. Relaciónalo con el Trienio Liberal (1820–1823) y su final tras la intervención francesa."
+          "text": "Explica el pronunciamiento de Riego en Las Cabezas de San Juan el 1 de enero de 1820, la marcha de su columna por Andalucía, la extensión del movimiento y la aceptación de la Constitución de 1812 por Fernando VII. Relaciónalo con el Trienio Liberal (1820–1823) y su final tras la intervención francesa."
         }
       ]
     },

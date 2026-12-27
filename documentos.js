@@ -61,6 +61,7 @@
   window.visualViewport?.addEventListener("resize", syncPageZoom);
   let documents = [];
   let thematicUnits = [];
+  let solutions = {};
   let selectedUnit = "";
   let frequencyOrder = false;
   let recentOrder = false;
@@ -373,7 +374,7 @@
     [...appearances].sort((a, b) => a.year - b.year || priority(a) - priority(b)).forEach((appearance) => {
       const item = element("li");
       const pill = appearancePill(appearance, true);
-      const localPdf = appearance.sourceReviewStatus === "user-scan";
+      const localPdf = appearance.pdfUrl.startsWith("assets/");
       const pdfUrl = localPdf && appearance.officialPage
         ? `${appearance.pdfUrl}#page=${appearance.officialPage}` : appearance.pdfUrl;
       const anchor = link("", pdfUrl);
@@ -1607,6 +1608,7 @@
     } else {
       content.append(task, guide);
     }
+    if (solutions[document.id]) content.append(solutionDetails(solutions[document.id]));
     const sourceAppearance = historicalModel ? selectedAppearances[0] : document.examCaption
       ? document.appearances.find((appearance) => appearance.id === document.examCaption.appearanceId)
       : matchingAppearances(document)[0] || document.appearances[0];
@@ -2293,6 +2295,23 @@
     updateReaderCue();
     saveView();
   }
+  // Los **términos clave** de las soluciones se muestran en negrita.
+  function solutionParagraph(text) {
+    const paragraph = element("p");
+    text.split("**").forEach((piece, index) => {
+      if (piece) paragraph.append(index % 2 ? element("strong", piece) : piece);
+    });
+    return paragraph;
+  }
+  function solutionDetails(solution) {
+    const details = element("details", undefined, "document-solution");
+    details.append(element("summary", "Revelar posible solución"),
+      element("p", "Elaboración didáctica; no es una solución oficial y caben otros enfoques.", "document-meta"));
+    [["a) Análisis del hecho histórico", solution.a], ["b) Contexto histórico y consecuencias", solution.b]]
+      .forEach(([title, paragraphs]) => details.append(element("h3", title),
+        ...paragraphs.map(solutionParagraph)));
+    return details;
+  }
   async function load() {
     grid.setAttribute("aria-busy", "true");
     retry.hidden = true;
@@ -2305,6 +2324,11 @@
       const ownResponse = await fetch("data/documentos-propios.json");
       if (!ownResponse.ok) throw new Error(`Material propio: HTTP ${ownResponse.status}`);
       const ownData = await ownResponse.json();
+      // Las posibles soluciones son un complemento: si fallan, el banco se muestra igualmente.
+      solutions = await fetch("data/comentarios-resueltos.json")
+        .then((reply) => reply.ok ? reply.json() : {})
+        .then((payload) => payload.solutions || {})
+        .catch(() => ({}));
       if (!Array.isArray(data.documents) || !data.documents.length) throw new Error("El banco no contiene documentos");
       if (data.documents.some((record) => !Array.isArray(record.appearances)
         || record.appearances.some((appearance) =>

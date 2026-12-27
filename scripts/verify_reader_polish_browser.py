@@ -1313,7 +1313,7 @@ def check_first_republic_presidents(browser, options):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(f"{BASE}/documentos.html")
     ready(page)
-    page.locator("#document-search").fill("Primer gobierno de la Primera República")
+    page.locator("#document-search").fill("Gobierno republicano de Figueras")
     open_card(page, "primer-gobierno-republica-1873")
     figure = page.locator(".document-full-source .document-person-figure")
     toggle = figure.locator(".document-person-toggle")
@@ -1518,7 +1518,7 @@ def check_orientation_link_arrows(browser, options):
         assert dialog.locator(".archive-dialog-content ul").nth(1).locator("a").all_text_contents()[:len(expected)] == expected
         page.keyboard.press("Escape")
     dialog_size = None
-    for year, count in ((2001, 6), (2006, 6), (2014, 5), (2018, 5), (2025, 6), (2026, 4), (2027, 0)):
+    for year, count in ((2001, 6), (2006, 6), (2014, 5), (2018, 6), (2025, 6), (2026, 4), (2027, 0)):
         course = f"{year - 1}–{year}"
         page.get_by_role("button", name=f"Abrir histórico de {year}").click()
         page.wait_for_function(
@@ -1542,7 +1542,7 @@ def check_orientation_link_arrows(browser, options):
         if year == 2006:
             assert dialog.get_by_text("Reconstrucciones para lectura, no oficiales y pendientes de cotejo con los originales.").is_visible()
         if year == 2001:
-            assert exam_links.first.get_attribute("href") == "assets/documentos/2000-2001-examen-1.pdf"
+            assert exam_links.first.get_attribute("href") == "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view"
             assert dialog.locator(".archive-right").inner_text() == "1999–2000 →"
         if year == 2027:
             assert dialog.get_by_text("Los exámenes de esta convocatoria aún no están disponibles.").is_visible()

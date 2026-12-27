@@ -329,7 +329,7 @@ def check_grouped_texts_and_exam_filters(browser):
             canonical.get("studyCompilation") or primary)
         expected_sources = [
             f"{appearance['pdfUrl']}#page={appearance['officialPage']}"
-            if appearance.get("sourceReviewStatus") == "user-scan" and appearance.get("officialPage")
+            if appearance["pdfUrl"].startswith("assets/") and appearance.get("officialPage")
             else appearance["pdfUrl"]
             for identity in identities for appearance in raw_records[identity]["appearances"]
         ]
@@ -370,7 +370,7 @@ def check_grouped_texts_and_exam_filters(browser):
             )
             expected_version_sources = [
                 f"{appearance['pdfUrl']}#page={appearance['officialPage']}"
-                if appearance.get("sourceReviewStatus") == "user-scan" and appearance.get("officialPage")
+                if appearance["pdfUrl"].startswith("assets/") and appearance.get("officialPage")
                 else appearance["pdfUrl"]
                 for appearance in sorted(
                     main["appearances"],
@@ -437,11 +437,10 @@ def check_grouped_texts_and_exam_filters(browser):
             if year == 2001 and selected == options[1]:
                 assert len(actual) == 4
                 hrefs = page.locator(".document-exams a").evaluate_all(
-                    "(nodes)=>nodes.map(node=>node.href).filter(url=>url.includes('/assets/documentos/2000-2001-examen-1.pdf'))"
+                    "(nodes)=>nodes.map(node=>node.href).filter(url=>url.includes('1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY'))"
                 )
                 assert len(hrefs) == 4
-                assert {url.rsplit('#', 1)[-1] for url in hrefs} == {"page=1", "page=2"}
-                assert all(url.split('#', 1)[0].endswith("/assets/documentos/2000-2001-examen-1.pdf")
+                assert all(url.split('#', 1)[0] == "https://drive.google.com/file/d/1iMWHweOKkm4DcEBdHBrbd99r8zFPDTxY/view"
                            for url in hrefs)
             metadata = page.locator(".document-card").evaluate_all("""cards=>Object.fromEntries(cards.map(card=>[
                 card.dataset.id,card.querySelector('.document-meta').textContent]))""")
@@ -774,8 +773,8 @@ def check_badges_without_repeated_exam_fields(browser):
         assert pill.get_attribute("title") == expected, (exam, route)
         card.locator(".document-open").click()
         assert page.locator("#document-dialog .exam-pill").inner_text() == expected
-        assert page.locator('script[src="documentos.js?v=119"]').count() == 1
-        assert page.locator('link[href="documentos.css?v=88"]').count() == 1
+        assert page.locator('script[src="documentos.js?v=120"]').count() == 1
+        assert page.locator('link[href="documentos.css?v=89"]').count() == 1
         context.close()
 
 def check_image_credits(browser):
