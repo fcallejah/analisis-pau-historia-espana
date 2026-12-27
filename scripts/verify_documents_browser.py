@@ -775,7 +775,7 @@ def check_badges_without_repeated_exam_fields(browser):
         card.locator(".document-open").click()
         assert page.locator("#document-dialog .exam-pill").inner_text() == expected
         assert page.locator('script[src="documentos.js?v=119"]').count() == 1
-        assert page.locator('link[href="documentos.css?v=87"]').count() == 1
+        assert page.locator('link[href="documentos.css?v=88"]').count() == 1
         context.close()
 
 def check_image_credits(browser):
