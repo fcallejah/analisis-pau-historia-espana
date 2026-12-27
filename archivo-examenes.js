@@ -101,6 +101,9 @@ function initArchive() {
     if (year === 2000) {
       exams.set("https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link", "Titular ordinaria");
     }
+    if (year === 2018) {
+      exams.set("assets/documentos/2017-2018-suplente-ordinaria.pdf", "Suplente ordinaria · reconstruido");
+    }
     if (year >= 2017 && year <= 2026) {
       for (const [reference, id] of shortExamDriveIds) {
         if (!reference.startsWith(`${year} · `) || reference.endsWith("· Modelo PAU")) continue;
@@ -180,7 +183,8 @@ function initArchive() {
       if (year === 1996) addNote("Reconstrucción para lectura con el contenido de 1996 y la maquetación del examen de 2000; no es un facsímil original.");
       if (year === 2001) addNote("Reconstrucciones para lectura a partir del escaneo; incluyen criterios de 2001–02 como referencia.");
       if (year === 2006) addNote("Reconstrucciones para lectura, no oficiales y pendientes de cotejo con los originales.");
-      if ([2014, 2016, 2018, 2026].includes(year)) addNote("La colección de exámenes disponibles para este curso está incompleta.");
+      if (year === 2018) addNote("La Junta no publicó el suplente de junio: es una reconstrucción no oficial a partir de las fotografías del original que publicó el profesor J. E. Viola.");
+      if ([2014, 2016, 2026].includes(year)) addNote("La colección de exámenes disponibles para este curso está incompleta.");
       if (year >= 1994 && year <= 2001) addLogseArchiveNote(year, placeholders.length);
     } catch (error) {
       if (!dialog.open || sequence !== openSequence) return;
