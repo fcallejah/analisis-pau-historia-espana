@@ -25,7 +25,7 @@
     <script>try{if(localStorage.getItem("pau-he.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
     <link rel="stylesheet" href="styles.css?v=165">
     <link rel="stylesheet" href="site-header.css?v=14">
-    <link rel="stylesheet" href="examen.css?v=55">
+    <link rel="stylesheet" href="examen.css?v=56">
     <script src="imagenes-apuntes.js?v=4" defer></script>
     <script src="mark-feedback.js?v=1" defer></script><script src="mis-preguntas.js?v=6" defer></script>
     <script src="site-header.js?v=3" defer></script>
@@ -34,6 +34,7 @@
     <script src="archivo-examenes.js?v=29" defer></script>
     <script     src="generador.js?v=29" defer></script>
     <script src="examen.js?v=30" defer></script>
+    <script src="cronometro.js?v=1" defer></script>
   <link rel="stylesheet" href="site-footer.css?v=5">
 </head>
   <body>
@@ -343,6 +344,13 @@
             <button type="button" class="exam-save-pdf" id="exam-save-top" hidden><svg class="exam-save-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Guardar como PDF</button>
           </div>
           <p class="exam-generator-status" id="exam-generator-status" role="status" aria-live="polite">Cargando las preguntas y los documentos disponibles…</p>
+        </div>
+        <div class="exam-timer" id="exam-timer" role="group" aria-label="Cronómetro del simulacro">
+          <span class="exam-timer-clock" id="exam-timer-clock" role="timer" aria-live="off">90:00</span>
+          <label class="exam-timer-field" for="exam-timer-minutes"><input type="number" id="exam-timer-minutes" min="1" max="90" step="1" value="90" inputmode="numeric" autocomplete="off"> min</label>
+          <button type="button" class="exam-timer-main" id="exam-timer-toggle">Empezar</button>
+          <button type="button" class="exam-timer-reset" id="exam-timer-reset" hidden>Reiniciar</button>
+          <span class="exam-timer-notice" id="exam-timer-notice" role="alert"></span>
         </div>
         <details class="exam-customizer" id="exam-customizer">
           <summary>Personalizar un simulacro para imprimir</summary>

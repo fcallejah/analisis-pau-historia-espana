@@ -26,7 +26,7 @@ class CropTests(unittest.TestCase):
                 pattern = r'<footer class="site-footer">.*?</footer>'
                 self.assertEqual(re.findall(pattern, source, re.S), re.findall(pattern, updated, re.S))
                 self.assertEqual(updated.count('<footer class="site-footer">'), 1)
-                self.assertIn('href="../site-footer.css?v=2"', updated)
+                self.assertIn('href="../site-footer.css?v=5"', updated)
 
     def test_succession_war_lowercase_everywhere(self):
         source = ('<h3>La Guerra de Sucesión</h3>'
