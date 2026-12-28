@@ -34,3 +34,5 @@
   .site-footer{padding-left:6%;padding-right:6%}
 }
 @media print{.site-footer{display:none!important}}
+.footer-emojis{display:inline-flex;gap:5px;vertical-align:-4px}
+.footer-emojis img{display:block;width:20px;height:20px}

@@ -17,7 +17,7 @@ class FooterTests(unittest.TestCase):
         self.assertNotIn("Anterior", updated)
         self.assertEqual(updated.count("<footer"), 1)
         self.assertIn('href="../index.html#inicio"', updated)
-        self.assertIn('href="../site-footer.css?v=5"', updated)
+        self.assertIn('href="../site-footer.css?v=6"', updated)
         self.assertEqual(footer.update_page(updated, "../"), updated)
 
     def test_missing_footer_is_added_outside_dialog_and_main(self):
