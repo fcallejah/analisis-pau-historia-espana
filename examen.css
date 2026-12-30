@@ -21,7 +21,7 @@
 .exam-retry{min-height:34px;padding:6px 12px;border-color:#c9625a;background:#fff;color:#762d27}
 .exam-timer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 18px;padding:8px 12px;border:1px solid #4b2e83;border-radius:10px;background:#fff;color:#20231d;font:600 13px/1.3 var(--sans)}
 .exam-timer.is-running{position:sticky;top:10px;z-index:5;box-shadow:0 4px 14px #20231d30}
-.exam-timer-clock{min-width:3.2em;color:#4b2e83;font:700 24px/1 var(--mono);font-variant-numeric:tabular-nums}
+.exam-timer-clock{min-width:3.2em;color:#4b2e83;font:500 24px/1 var(--mono);font-variant-numeric:tabular-nums}
 .exam-timer-field{display:inline-flex;align-items:center;gap:6px}
 .exam-timer.is-running .exam-timer-field{display:none}
 .exam-timer input{box-sizing:border-box;width:62px;min-height:40px;padding:6px;border:1px solid #b9b5aa;border-radius:6px;background:#fff;color:#20231d;font:16px var(--sans);text-align:center}
