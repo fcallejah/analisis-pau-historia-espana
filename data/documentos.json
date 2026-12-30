@@ -23122,7 +23122,7 @@
       ],
       "date": "1931",
       "sourceCaption": "2001 Examen 4, Opción B, documento 2. Escaneo aportado por el usuario, página 2.",
-      "quality": "Reconstrucción vectorial a partir de una imagen ampliada mediante IA, con lemas rehechos editorialmente. Se conserva el recorte del escaneo aportado; el PDF de lectura es una reconstrucción no oficial.",
+      "quality": "Reconstrucción vectorial en negro, como en el escaneo del examen, a partir de una imagen ampliada mediante IA y con los lemas rehechos editorialmente. Se conserva el recorte del escaneo aportado; el PDF de lectura es una reconstrucción no oficial.",
       "commentary": [
         {
           "title": "a) Análisis del documento",
@@ -23160,6 +23160,7 @@
         "height": 1937,
         "alt": "Caricatura de una manifestación de mujeres que pide el sufragio femenino.",
         "caption": "Reconstrucción vectorial de la caricatura del examen de 2001, con lemas rehechos.",
+        "editorialNote": "Lemas en catalán: «Som dones que valem per dos homes» (Somos mujeres que valemos por dos hombres), «Volem votar» (Queremos votar) y, tapado en parte, «Visca Catalu[nya]» (Viva Cataluña).",
         "sourceUrl": "https://drive.google.com/file/d/183wOOMlG5I79SGzbZnBcCJkiuWrZTs3C/view#page=2",
         "originalSrc": "assets/documentos/2000-2001-examen-4-b-cartoon.png",
         "openVector": true,
