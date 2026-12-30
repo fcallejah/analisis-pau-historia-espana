@@ -21831,9 +21831,9 @@
         "Cartel francés de ayuda a la República española",
         "La Guerra Civil: la evolución política en ambos bandos y las relaciones internacionales (1936–1939)"
       ],
-      "date": "Guerra Civil, 1936–1939",
+      "date": "Julio de 1938",
       "sourceCaption": "Material de 2007. Examen 6.pdf, Bloque II · Opción B.",
-      "quality": "Reproducción completa del cartel, aportada por el usuario, con marca de Archivos Estatales. Brillo, contraste y saturación ajustados en pantalla; el archivo se conserva sin alterar y el recorte del examen de 2007 sigue enlazado.",
+      "quality": "Reproducción completa del cartel, restaurada digitalmente. El año se deduce del propio cartel: el 10 de julio cayó en domingo y el 18 en lunes en 1938. El recorte del examen de 2007 y la copia de Archivos Estatales siguen enlazados.",
       "commentary": [
         {
           "title": "a) Lectura del material",
@@ -21865,13 +21865,13 @@
         }
       ],
       "image": {
-        "src": "assets/documentos/cartel-ayuda-republica-recortado.png",
-        "width": 785,
-        "height": 1056,
+        "src": "assets/documentos/cartel-ayuda-republica-1938.jpg",
+        "width": 766,
+        "height": 1024,
         "alt": "Cartel francés de solidaridad con el pueblo español: dos figuras femeninas se dan la mano y llaman a ayudar a la España republicana.",
-        "sourceUrl": "https://conhdearte.wordpress.com/wp-content/uploads/2014/12/0167.jpg",
+        "sourceUrl": "https://www.flickr.com/photos/halloweenhjb/49828399552/",
         "corpusSrc": "assets/documentos/cartel-ayuda-republica-pares.jpg",
-        "corpusLabel": "Ver cartel completo · © MCU. Archivos Estatales",
+        "corpusLabel": "Ver la copia de Archivos Estatales · © MCU",
         "originalSrc": "assets/documentos/pdf-2007-6-4.jpeg"
       }
     },

@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v782";
+const CACHE = "pau-he-v783";
 const CORE = [
   "./", "./index.html", "./almacen-examenes.html", "./licencias-almacen.html", "./almacen-examenes.css", "./almacen-examenes.js", "./datos-examenes.js", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./cronometro.js", "./assets/emojis/zanahoria.png", "./assets/emojis/corazon.png", "./assets/emojis/aceituna.png", "./assets/emojis/parque.png", "./examen.css",
   "./site-footer.css",
@@ -236,6 +236,7 @@ const CORE = [
   "./assets/documentos/cartel-ayuda-republica-ajustado.png",
   "./assets/documentos/cartel-ayuda-republica-sin-borde.png",
   "./assets/documentos/cartel-ayuda-republica-recortado.png",
+  "./assets/documentos/cartel-ayuda-republica-1938.jpg",
   "./assets/documentos/guernica-reina-sofia.jpg",
   "./assets/documentos/peseta-1869-fuenterrebollo.jpg",
   "./assets/documentos/pablo-iglesias-retrato-efe.png",

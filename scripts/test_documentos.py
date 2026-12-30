@@ -1955,8 +1955,8 @@ class DocumentCorpusTests(unittest.TestCase):
             ("camino-exilio-1939", "2007 Examen 5", "Bloque II · Opción B", (1175, 933),
              "d95f070b2cee32606a845b065bcbf51badcf49d3ac988c631e0e95ae35465ebe",
              "d6df1cd96ed9cd91c8147645c068fc3d1da3b14e96a3ec6abf63fd0450973849"),
-            ("cartel-ayuda-republica-francia", "2007 Examen 6", "Bloque II · Opción B", (785, 1056),
-             "118b0bbcea64a9064b3e83194acd614c06ce55ab2cf6db3e142e96110a9c0704",
+            ("cartel-ayuda-republica-francia", "2007 Examen 6", "Bloque II · Opción B", (766, 1024),
+             "65135450a2fc8d5952b69f0bd9b0cb6b247531a3833f63c01bd6e1831b630f90",
              "1101f6e2750e6656511b27dc7cb77403d856b5aca6cfe4958f647a88fde436e9"),
         ):
             with self.subTest(document=identity):
@@ -1971,7 +1971,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertLessEqual(cavalry["crop"]["height"] - cavalry["crop"]["top"], 775)
         poster = records["cartel-ayuda-republica-francia"]["image"]
         self.assertNotIn("reproductionNote", poster)
-        self.assertEqual(poster["sourceUrl"], "https://conhdearte.wordpress.com/wp-content/uploads/2014/12/0167.jpg")
+        self.assertEqual(poster["sourceUrl"], "https://www.flickr.com/photos/halloweenhjb/49828399552/")
         self.assertNotIn("filter", poster)
         self.assertEqual(hashlib.sha256((ROOT / "assets/documentos/cartel-ayuda-republica-pares.jpg").read_bytes()).hexdigest(),
                          "0cb3234b32c2205b8ef4608315c158bf203815dfdf9144936cfd07554630a272")
