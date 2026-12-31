@@ -51,16 +51,16 @@
   // Un botón debajo del título de cada apartado
   const chips = [];
   eps.forEach((e) => e.s.forEach((s, i) => {
-    const titulo = s.id && document.getElementById(s.id);
+    const resumen = !s.id, titulo = resumen ? document.querySelector(`[data-recuerda="${e.f}"]`) : document.getElementById(s.id);
     if (!titulo) return;
     const chip = crea(`<button type="button" class="oir-chip"></button>`);
     chip.addEventListener("click", () => (chip.dataset.suena !== undefined ? alterna() : pon(e, i ? s[voz] : 0)));
-    titulo.after(chip); chips.push({ chip, e, i, titulo });
+    titulo.after(chip); chips.push({ chip, e, i, titulo, resumen });
   }));
   // Otros guiones añaden preguntas bajo el título: el botón vuelve a pegarse a él
   const junto = () => chips.forEach(({ chip, titulo }) => { if (titulo.nextElementSibling !== chip) titulo.after(chip); });
   if (chips.length) new MutationObserver(junto).observe(chips[0].titulo.closest(".reading-content"), { childList: true, subtree: true });
-  const tramo = (e, i) => (e.s[i + 1]?.id ? e.s[i + 1][voz] : e.s.at(-1)[voz]) - (i ? e.s[i][voz] : 0);
+  const tramo = (e, i) => (e.s[i + 1]?.[voz] ?? e[voz]) - (i ? e.s[i][voz] : 0);
   const segundo = () => (destino ?? audio.currentTime) || 0;
   const apartado = (e, t) => { let k = 0; e.s.forEach((s, i) => { if (i && t >= s[voz] - 0.5) k = i; }); return k; };
 
@@ -78,9 +78,9 @@
       const a = $("a", li); a.href = archivo(e); a.download = `${e.n} ${e.t} - voz ${VOZ[voz][0]}.mp3`; a.setAttribute("aria-label", `Descargar ${e.n}, ${e.t}`);
     });
     const k = actual ? apartado(actual, segundo()) : -1;
-    chips.forEach(({ chip, e, i }) => {
+    chips.forEach(({ chip, e, i, resumen }) => {
       const este = e === actual && i === k; chip.toggleAttribute("data-suena", este);
-      const texto = este ? (suena ? "Pausar" : "Seguir escuchando") : `Escuchar este apartado · ${minutos(tramo(e, i))}`;
+      const texto = este ? (suena ? "Pausar" : "Seguir escuchando") : `Escuchar este ${resumen ? "resumen" : "apartado"} · ${minutos(tramo(e, i))}`;
       if (chip.dataset.texto !== texto) { chip.dataset.texto = texto; chip.innerHTML = `${este && suena ? PAUSA : este ? PLAY : CASCO}<span>${texto}</span>`; }
     });
     $('[data-app="apple"]').href = canal().replace("https:", "podcast:");
