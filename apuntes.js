@@ -447,7 +447,7 @@ function setupExampleSolutions() {
   const block = Number(document.querySelector(".reading-number")?.textContent.trim());
   if (!content || !practiceAvailable(content)) return;
   const unpublished = [];
-  const headings = [...content.querySelectorAll("h2,h3,h4,h5")].filter((heading) => !heading.closest(".np-map,.ob-chart"));
+  const headings = [...content.querySelectorAll("h2,h3,h4,h5")].filter((heading) => !heading.closest(".np-map,.ob-chart,.recuerda"));
   headings.filter((heading) => /ejemplos de preguntas cortas del bloque/i.test(heading.textContent))
     .forEach((heading) => {
       if (heading.dataset.solutionsReady) return;
@@ -517,7 +517,7 @@ function setupRelatedPractice() {
   if (!content || !rules || content.dataset.relatedPractice || !practiceAvailable(content)) return;
   content.dataset.relatedPractice = "loading";
   const sourceUrl = "https://docs.google.com/document/d/1tLvTDk_3AdV7w-eoBB3InnzbTVsWmPbK_VL1z8dkyOk/edit?usp=sharing";
-  const headings = [...content.querySelectorAll("h2,h3,h4,h5")].filter((heading) => !heading.closest(".np-map,.ob-chart"));
+  const headings = [...content.querySelectorAll("h2,h3,h4,h5")].filter((heading) => !heading.closest(".np-map,.ob-chart,.recuerda"));
   const articleTitle = headings.find((heading) => heading.tagName === "H2");
 
   loadShortQuestions()
