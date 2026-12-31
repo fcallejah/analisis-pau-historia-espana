@@ -1,4 +1,4 @@
-const CACHE = "pau-he-v787";
+const CACHE = "pau-he-v788";
 const CORE = [
   "./", "./index.html", "./almacen-examenes.html", "./licencias-almacen.html", "./almacen-examenes.css", "./almacen-examenes.js", "./datos-examenes.js", "./styles.css", "./site-header.css", "./site-header.js", "./practice.css", "./app.js", "./archivo-examenes.js", "./generador.js", "./examen.js", "./cronometro.js", "./assets/emojis/zanahoria.png", "./assets/emojis/corazon.png", "./assets/emojis/aceituna.png", "./assets/emojis/parque.png", "./examen.css",
   "./site-footer.css",
@@ -19,7 +19,7 @@ const CORE = [
   "./assets/apuntes/bloque-06-amadeo-i.jpg",
   "./assets/apuntes/bloque-10-republica.jpg",
   "./apuntes.css", "./apuntes.js", "./imagenes-apuntes.js",
-  "./anotaciones.js", "./videos-apuntes.js",
+  "./anotaciones.js", "./escuchar.css", "./datos-escuchar.js", "./escuchar.js", "./assets/podcast/portada-mujer.jpg", "./assets/podcast/portada-hombre.jpg", "./videos-apuntes.js",
   "./mis-preguntas.html", "./mis-preguntas.js",
   "./mis-guardados.js",
   "./documentos.html", "./mis-documentos.html", "./documentos.css", "./documentos.js", "./mejoras-movil.js", "./guia-comentario.html", "./guia-comentario.css", "./guia-comentario.js", "./data/documentos.json", "./data/documentos-propios.json", "./data/comentarios-resueltos.json",
