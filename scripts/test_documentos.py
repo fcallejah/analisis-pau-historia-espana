@@ -2961,7 +2961,7 @@ class DocumentCorpusTests(unittest.TestCase):
                     self.assertNotIn(phrase, svg_text)
             self.assertFalse(svg.findall(f".//{namespace}text[@class='footnote']"))
 
-    def test_1977_tables_use_the_declared_sources_and_exam_grouping(self):
+    def test_1977_tables_use_the_declared_sources_and_official_seats(self):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         records = {record["id"]: record for record in data["documents"]}
         record = records["elecciones-1977-votos-escanos"]
@@ -2977,10 +2977,10 @@ class DocumentCorpusTests(unittest.TestCase):
         table = record["table"]
         self.assertEqual(table["caption"], caption)
         rows = {row[0]: row for row in table["rows"]}
-        self.assertEqual(rows["UCD"], ["UCD", "6 310 391", "166", "47,4"])
+        self.assertEqual(rows["UCD"], ["UCD", "6 310 391", "165", "47,1"])
         self.assertEqual(rows["PSOE + PSC"], ["PSOE + PSC", "5 338 107", "118", "33,7"])
         self.assertEqual(rows["PCE + PSUC"], ["PCE + PSUC", "1 711 906", "20", "5,7"])
-        self.assertEqual(rows["Otros"], ["Otros", "445 179", "5", "1,4"])
+        self.assertEqual(rows["Otros"], ["Otros", "445 179", "6", "1,7"])
         self.assertEqual(sum(int(row[2]) for row in table["rows"]), 350)
         self.assertEqual(sum(int(row[1].replace(" ", "")) for row in table["rows"]), 16904704)
         original_table = records["composicion-congreso-elecciones-1977"]["table"]

@@ -7,8 +7,6 @@ import textwrap
 from xml.sax.saxutils import escape
 
 from elecciones_1977 import (
-    EXAM_OTHER_SEATS,
-    EXAM_UCD_SEATS,
     MINISTRY_SOURCE,
     MINISTRY_UCD_VOTES,
     RESULTS,
@@ -189,11 +187,11 @@ TABLES = {
                  "Voto de UCD actualizado con la cifra consolidada del Ministerio del Interior; los demás votos se mantienen según la JEC."
              ),
              "reproductionNote": (
-                 "UCD y Otros siguen la agrupación de escaños del material del examen; las filas mantienen el desglose de candidaturas."
+                 "Los escaños siguen el resumen de la JEC; las filas mantienen el desglose de candidaturas."
              ),
         "rows": [
-            ["UCD", votes_text(MINISTRY_UCD_VOTES), str(EXAM_UCD_SEATS),
-             seats_percent(EXAM_UCD_SEATS)],
+            ["UCD", votes_text(MINISTRY_UCD_VOTES), str(RESULTS_1977["UCD"][3]),
+             seats_percent(RESULTS_1977["UCD"][3])],
             *[
                 [label, votes_text(RESULTS_1977[code][2]), str(RESULTS_1977[code][3]),
                  seats_percent(RESULTS_1977[code][3])]
@@ -203,18 +201,18 @@ TABLES = {
                 )
             ],
             ["Otros", votes_text(sum(row[2] for row in OTHERS_1977)),
-             str(EXAM_OTHER_SEATS - RESULTS_1977["PSP-US"][3]),
-             seats_percent(EXAM_OTHER_SEATS - RESULTS_1977["PSP-US"][3])],
+             str(sum(row[3] for row in OTHERS_1977)),
+             seats_percent(sum(row[3] for row in OTHERS_1977))],
         ],
         "notes": [
             "Voto de UCD: 6 310 391 según la cifra consolidada del Ministerio del Interior. Las restantes cifras de votos se mantienen según el resumen de la JEC.",
             "PSOE incluye PSC-PSOE; PCE incluye PSUC. Otros reúne UDC-CD, EC-FED, EE y dos candidaturas independientes de centro; no es un grupo parlamentario.",
-            "La distribución de escaños sigue la agrupación del material del examen: UCD 166; Otros 5 en esta tabla (11 junto con PSP-US en el diagrama). Porcentajes calculados sobre 350.",
+            "Los escaños son los de la JEC: UCD 165 (también en el examen de 2004) y Otros 6. Algunas fuentes dan 166 a UCD, como el diagrama del examen de 2007. Porcentajes calculados sobre 350.",
             f"Fuente: Junta Electoral Central, resumen de resultados, página 5: {SOURCE}",
             f"Voto de UCD: Ministerio del Interior, Infoelectoral: {MINISTRY_SOURCE}",
         ],
         "visibleNotes": 1,
-        "qualityText": "Tabla basada en el examen de 2004. UCD usa el dato consolidado de votos del Ministerio del Interior; el resto de los votos procede de la JEC y los escaños siguen el agrupamiento electoral del examen.",
+        "qualityText": "Tabla basada en el examen de 2004. UCD usa el dato consolidado de votos del Ministerio del Interior; el resto de los votos y los escaños proceden de la JEC.",
     },
     "ayuda-economica-americana-1953-1957": {
         "caption": "AYUDA ECONÓMICA AMERICANA (en dólares)",
