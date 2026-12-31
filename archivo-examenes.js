@@ -99,7 +99,7 @@ function initArchive() {
       exams.set("https://drive.google.com/file/d/1LD_rqdIKvrJcGrW-OLUyFciTSTuIDAGi/view", "Titular ordinaria");
     }
     if (year === 2000) {
-      exams.set("https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view?usp=drive_link", "Titular ordinaria");
+      exams.set("https://drive.google.com/file/d/1b27-cU4BjM-vtIeIV7t580joxLrYZ_Ss/view", "Titular ordinaria");
     }
     if (year === 2018) {
       exams.set("https://drive.google.com/file/d/1KPYRW_-LdPXI1OHrup0p1hfQ8RO5IrsL/view", "Suplente ordinaria · reconstruido");

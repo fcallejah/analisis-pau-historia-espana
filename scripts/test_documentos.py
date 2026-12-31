@@ -69,7 +69,7 @@ class DocumentCorpusTests(unittest.TestCase):
         secondary = data["coverage"]["secondaryPdfImport"]
         self.assertEqual(len(secondary["files"]), 6)
         self.assertEqual({f["pdfUrl"] for f in secondary["files"]}, {a["pdfUrl"] for _, a in selected})
-        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 480)
         self.assertEqual(data["coverage"]["sourceImageOccurrences"], 203)
 
     def test_map_layouts_preserve_routes_and_nested_legend(self):
@@ -457,10 +457,12 @@ class DocumentCorpusTests(unittest.TestCase):
             imported.extend(a for a in record["appearances"] if 2002 <= a["year"] <= 2007)
         digest = hashlib.sha256(json.dumps(
             original, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        self.assertEqual(len(original), 178)
+        self.assertEqual(len(original), 184)
         # Huella actualizada al corregir en la Constitución de 1845 la errata
         # «limitado» -> «ilimitado» (art. 14), según la Gaceta de 23 de mayo de 1845.
-        self.assertEqual(digest, "15a0cd95b04040261a25b94b8877bcb2bbd43638b01605cd9279dfa167b9f972")
+        # Y al cotejar el banco con los PDF (31-12-2026): diez apariciones reasignadas,
+        # opciones e itinerarios completados y textos ampliados.
+        self.assertEqual(digest, "0bc3c17f5f32a831d1ead5f2244d8de996663330cba74b3568e4dd780324e761")
         textos = {record["id"]: json.dumps(record.get("text"), ensure_ascii=False) for record in data["documents"]}
         for identity in ("la-constitucion-moderada-de-1845",
                          "constitucion-de-1845-corona-y-senado-2013-jpcfht5d51dt-2",
@@ -470,7 +472,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertEqual(len(imported), 144)
         self.assertEqual(len({a["pdfUrl"] for a in imported}), 36)
         self.assertEqual(data["coverage"]["sourceHeadingCount"], 101)
-        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 480)
         pending = data["coverage"]["pdfImport"]["pendingMaterials"]
         keys = {a["sourceKey"] for a in imported}
         self.assertEqual(len(pending), 0)
@@ -1328,7 +1330,7 @@ class DocumentCorpusTests(unittest.TestCase):
         self.assertTrue(all(appearance["sourceSha256"] == sample_hash
                             for _, appearance in appearances.values()))
         self.assertIn(2001, data["coverage"]["sourceYearsWithDocumentComment"])
-        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 476)
+        self.assertEqual(data["coverage"]["sourceDocumentOccurrences"], 480)
         self.assertEqual(data["coverage"]["sourceImageOccurrences"], 203)
 
         speech = records["primer-mensaje-juan-carlos-1975-pdf-2001-1-3"]
@@ -3000,7 +3002,7 @@ class DocumentCorpusTests(unittest.TestCase):
         data = json.loads((ROOT / "data/documentos.json").read_text())
         documents = {document["id"]: document for document in data["documents"]}
         expected = {
-            "desamortizacion-eclesiastica-civil-1834-1856": 4,
+            "desamortizacion-eclesiastica-civil-1834-1856": 3,
             "resultados-electorales-restauracion-1876-1886": 3,
             "composicion-congreso-elecciones-febrero-1936": 1,
             "composicion-congreso-elecciones-1977": 1,
